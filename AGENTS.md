@@ -213,8 +213,7 @@ python db/apply.py --status && python db/apply.py
 # frontend
 cd frontend && npm install && npm run dev
 # if port 8000 is taken: run the backend on 8010, then S2C_API_TARGET=http://127.0.0.1:8010 npm run dev
-# both
-./start.sh
+# (run the backend and the frontend in two terminals)
 # download all source pages into data/raw/homeoint/ (once per machine, ~20–25 min, resumable)
 python3 pipeline/fetch/homeoint.py
 # parse Kent from the cache (≈7 s) → data/processed/kent/ (git-ignored)
@@ -239,6 +238,7 @@ python3 -m pipeline.load.boericke_mm_to_db
 python3 -m pipeline.load.boericke_mm_to_db --dry-run --allow-below-link-threshold
 # tests
 python3 -m pytest                          # runs pipeline/tests + backend/tests (pytest.ini)
+# GitHub runs the tests and the frontend build on every PR: .github/workflows/checks.yml
 ```
 Update this section when commands change (e.g. when `server.py` moves to `backend/app/main.py`).
 
