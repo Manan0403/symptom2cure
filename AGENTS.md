@@ -64,6 +64,11 @@ frontend/        React 18 + Vite 6 + Tailwind 3; React Router and TS config adde
   RepertorizationResults, MateriaMedicaDrawer, DatabaseModal}.jsx
   src/components/ChapterNavigator.tsx + RubricTreeNode.tsx P2.6 ✅ → every rubric level of both books,
                  loaded on open; `src/lib/rubricPath.ts` adds the parent to deep rubric labels.
+  src/features/pathway/ P8.0 ✅ → `/` asks "I practise" or "I'm learning"; `/clinic` and `/learn` open
+                 only on their own side; the repertory workspace is at `/repertory`. Each side has its
+                 own browser storage key, so practice and clinic cases never mix.
+  src/features/clinic/ P7.0 ✅ → record types, storage, 10 made-up patients, "Reset demo". A patient is
+                 a saved case; clinic records point to it by `caseId`. Dates are Indian days, money is paise.
   src/features/cases/CaseWorkspaceContext.tsx keeps the active case above route changes; `/cases`
   stores coded demo cases, optional age/language/occupation, first/follow-up clinic visit notes,
   selected rubrics and analysis history in browser localStorage. Small clinics can use the

@@ -98,7 +98,7 @@ export default function MateriaMedicaPage() {
           </Link>
           <div className="flex shrink-0 items-center gap-2">
             <Link to="/cases" className="rounded-lg border border-archival bg-paper-100 px-3 py-2 text-xs font-medium hover:bg-paper-200">Case records</Link>
-            <Link to="/" className="rounded-lg border border-sage bg-sage px-3 py-2 text-xs font-medium text-paper-50 hover:bg-sage-hover">Return to active case</Link>
+            <Link to="/repertory" className="rounded-lg border border-sage bg-sage px-3 py-2 text-xs font-medium text-paper-50 hover:bg-sage-hover">Return to active case</Link>
           </div>
         </div>
       </header>
@@ -118,7 +118,7 @@ export default function MateriaMedicaPage() {
                   {monograph.abbreviation && <p className="mt-3 font-mono text-xs text-ink-subtle">Remedy abbreviation: {monograph.abbreviation}</p>}
                   <p className="mt-3 text-xs leading-5 text-ink-subtle">{monograph.attribution}</p>
                   {monograph.abbreviation && <div className="mt-4 flex flex-wrap gap-2">
-                    <button type="button" onClick={() => navigate('/', { state: { remedyId: monograph.remedy_id } })} className="inline-flex items-center gap-2 rounded-lg border border-archival bg-paper-100 px-3 py-2 text-xs font-medium hover:bg-paper-200"><LinkIcon className="h-3.5 w-3.5" /> In the repertory</button>
+                    <button type="button" onClick={() => navigate('/repertory', { state: { remedyId: monograph.remedy_id } })} className="inline-flex items-center gap-2 rounded-lg border border-archival bg-paper-100 px-3 py-2 text-xs font-medium hover:bg-paper-200"><LinkIcon className="h-3.5 w-3.5" /> In the repertory</button>
                   </div>}
                 </div>
 
@@ -150,7 +150,7 @@ export default function MateriaMedicaPage() {
                   <p className="mt-1 text-xs text-ink-muted">These entries connect this remedy to the symptom index. Add a specific rubric to the current case.</p>
                   {linkedRubrics.length ? <ul className="mt-3 grid gap-2 sm:grid-cols-2">{linkedRubrics.map((rubric) => <li key={rubric.rubric_id} className="rounded-xl border border-archival bg-paper-50 p-3">
                     <p className="text-sm leading-5">{rubric.path}</p><p className="mt-1 font-mono text-[10px] text-ink-subtle">Grade {rubric.grade}</p>
-                    <button type="button" onClick={() => navigate('/', { state: { addRubricId: rubric.rubric_id } })} className="mt-2 rounded-lg bg-sage px-3 py-2 text-xs font-medium text-paper-50 hover:bg-sage-hover">Add to case</button>
+                    <button type="button" onClick={() => navigate('/repertory', { state: { addRubricId: rubric.rubric_id } })} className="mt-2 rounded-lg bg-sage px-3 py-2 text-xs font-medium text-paper-50 hover:bg-sage-hover">Add to case</button>
                   </li>)}</ul> : <p className="mt-3 text-sm text-ink-subtle">No linked Kent rubrics found for this remedy.</p>}
                 </section>
               </article>

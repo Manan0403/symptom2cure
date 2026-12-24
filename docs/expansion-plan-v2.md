@@ -545,7 +545,7 @@ prescription → bill → follow-up.
 
 | ID | Task | Deps | Size | Owner | Status | Acceptance criteria |
 |---|---|---|---|---|---|---|
-| P7.0 | **Clinic demo foundation**: shared types and browser storage for appointments, prescriptions and bills; about 10 fictional patients; a "Reset demo" button. | P6.1 | S | 🤖 | ⬜ | Cases saved before this change still open; reset restores the same demo data every time and asks first; a full or blocked browser storage shows an error, not a blank page. |
+| P7.0 | **Clinic demo foundation**: shared types and browser storage for appointments, prescriptions and bills; about 10 fictional patients; a "Reset demo" button. | P6.1 | S | 🤖 | ✅ Claude 2026-12-24 — checked in the browser at 1440 px and 375 px | Cases saved before this change still open; reset restores the same demo data every time and asks first; a full or blocked browser storage shows an error, not a blank page. |
 | P7.1 | **Today's clinic** (`/clinic`): add a patient to today's list and move them through waiting → in consultation → done. | P7.0 | M | 🤖 | ⬜ | Opening a patient loads their case; only one patient is in consultation at a time; a wrong move can be undone; the list survives a refresh. |
 | P7.2 | **Prescription**: remedy (from the loaded list), potency, dose, duration and advice; print with a clinic letterhead. | P7.0 | M | 🤖👤 | ⬜ | Remedy starts empty; the patient's allergies are visible while prescribing; a saved prescription is not overwritten, a correction makes a new version; prints on one A4 page; the doctor approves the fields and wording. |
 | P7.3 | **Follow-up tracker**: due today, overdue and upcoming; better / same / worse at each follow-up, shown over time. | P7.0 | S | 🤖 | ⬜ | Dates are correct in Indian time, including the day boundary; a completed follow-up leaves the due list; earlier visits without a better/same/worse value still show. |
@@ -582,7 +582,7 @@ finish today's patients; students and interns want hands-on practice with feedba
 
 | ID | Task | Deps | Size | Owner | Status | Acceptance criteria |
 |---|---|---|---|---|---|---|
-| P8.0 | **Two pathways**: a start page at `/` with two equal choices, a remembered choice, a switch in the header, separate case storage. The repertory workspace moves to `/repertory`. | P6.1 | S | 🤖 | ⬜ | The choice survives a refresh; cases saved earlier still open for practitioners; a practice case never appears in the clinic or the reverse; "Add to case" from Materia Medica still works. |
+| P8.0 | **Two pathways**: a start page at `/` with two equal choices, a remembered choice, a switch in the header, separate case storage. The repertory workspace moves to `/repertory`. | P6.1 | S | 🤖 | ✅ Claude 2026-12-24 — checked in the browser at 1440 px and 375 px | The choice survives a refresh; cases saved earlier still open for practitioners; a practice case never appears in the clinic or the reverse; "Add to case" from Materia Medica still works. |
 | P8.1 | **Learning home and guided first case**. | P8.0 | S | 🤖 | ⬜ | A first-time learner can finish the guided case without help; progress survives a refresh. |
 | P8.2 | **3 practice cases with feedback**: read the story, choose rubrics, rank, compare with the doctor's answer. Reuses the demo cases of P5.3 and P4.8. | P8.0 | M | 🤖👤 | ⬜ | Shows found, missed and extra rubrics, with a reason for each expected one; the answer is hidden until the learner submits; every rubric exists in the database. |
 | P8.3 | **Progress**: cases tried, rubrics found and missed. | P8.2 | S | 🤖 | ⬜ (after the exhibit) | Figures match a hand count. |
@@ -906,3 +906,8 @@ Append-only. Format: `YYYY-MM-DD · who · finding/decision · impact`.
   clinic management as the route to income, so Phase 7 was added with a new schedule (§9.1) · P7.0–P7.10
 - 2026-12-24 · Team · Split the product into two pathways, practitioners and learners, on one engine.
   The landing page is parked · P8.0–P8.6
+- 2026-12-24 · Claude · A clinic patient is a saved case, not a second record, so name, allergies, visits
+  and next-review date are entered once. Demo patients are added only when asked for · P7.0, P7.1–P7.4
+- 2026-12-24 · Claude · The backend refuses requests (503) when more than 10 arrive at the same moment,
+  because the connection pool does not wait for a free one. Seen while testing with three browsers;
+  not fixed yet · P5.3

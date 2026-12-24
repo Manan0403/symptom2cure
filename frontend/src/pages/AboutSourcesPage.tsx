@@ -68,7 +68,7 @@ export default function AboutSourcesPage() {
             <p className="font-serif text-lg font-bold">Symptom2Cure</p>
             <p className="text-xs text-ink-subtle">About, sources, and methodology</p>
           </div>
-          <Link to="/" className="rounded-lg border border-archival bg-paper-100 px-3 py-2 text-xs font-medium hover:bg-paper-200">
+          <Link to="/repertory" className="rounded-lg border border-archival bg-paper-100 px-3 py-2 text-xs font-medium hover:bg-paper-200">
             Return to repertory
           </Link>
         </div>

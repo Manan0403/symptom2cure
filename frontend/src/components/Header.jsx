@@ -2,6 +2,7 @@ import { DEFAULT_GRADE_WEIGHTS } from '../features/cases/CaseWorkspaceContext'
 import React, { useState } from 'react'
 import { Search, Database, Sliders, Sparkles, BookOpen, RefreshCw } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import PathwaySwitch from '../features/pathway/PathwaySwitch'
 
 export default function Header({ 
   status, 
@@ -21,7 +22,7 @@ export default function Header({
         Study and reference tool only. It does not diagnose, prescribe, or replace professional medical care.
       </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="py-3.5 flex items-center justify-between gap-4">
+        <div className="py-3.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5 sm:flex-nowrap">
           
           {/* Masthead Branding */}
           <div className="flex items-center gap-3">
@@ -62,6 +63,7 @@ export default function Header({
 
           {/* Right Controls: Weights & Database Status */}
           <div className="flex items-center gap-2 sm:gap-3">
+            <PathwaySwitch />
 
             <Link to="/materia-medica" aria-label="Open Materia Medica library"
               className="flex items-center gap-1.5 rounded-lg border border-archival bg-paper-100 px-2.5 py-1.5 text-xs text-ink-muted transition-colors hover:bg-paper-200 hover:text-ink">

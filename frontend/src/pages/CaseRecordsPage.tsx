@@ -1,7 +1,7 @@
 import { FormEvent, useState } from 'react'
 import { ArrowLeft, BookOpen, ClipboardList, Plus, Save } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
-import { useCaseWorkspace, type CaseHistoryEntry, type PatientCase } from '../features/cases/CaseWorkspaceContext'
+import { hasCaseWork, useCaseWorkspace, type CaseHistoryEntry, type PatientCase } from '../features/cases/CaseWorkspaceContext'
 
 function formatDate(value: string) {
   return new Date(value).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })
@@ -48,7 +48,7 @@ export default function CaseRecordsPage() {
   }
 
   const startNewCase = () => {
-    const hasWork = activeCase.caseLabel !== 'Working case' || activeCase.age.trim() || activeCase.preferredLanguage.trim() || activeCase.occupation.trim() || activeCase.history.length || activeCase.basket.length
+    const hasWork = hasCaseWork(activeCase)
     if (hasWork && !saveActiveCase()) {
       setMessage('Add a case label and patient code, then save this case before starting another.')
       return
@@ -58,7 +58,7 @@ export default function CaseRecordsPage() {
   }
 
   const openSaved = (row: PatientCase) => {
-    const hasWork = activeCase.caseLabel !== 'Working case' || activeCase.age.trim() || activeCase.preferredLanguage.trim() || activeCase.occupation.trim() || activeCase.history.length || activeCase.basket.length
+    const hasWork = hasCaseWork(activeCase)
     if (activeCase.id !== row.id && hasWork && !saveActiveCase()) {
       setMessage('Add a case label and patient code, then save the current case before switching.')
       return
@@ -80,14 +80,14 @@ export default function CaseRecordsPage() {
             <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-sage text-paper-50"><ClipboardList className="h-5 w-5" /></span>
             <div><p className="font-serif text-lg font-bold">Case Records</p><p className="text-xs text-ink-subtle">Local study workspace</p></div>
           </div>
-          <Link to="/" className="rounded-lg border border-archival bg-paper-100 px-3 py-2 text-xs font-medium hover:bg-paper-200">Return to repertory</Link>
+          <Link to="/repertory" className="rounded-lg border border-archival bg-paper-100 px-3 py-2 text-xs font-medium hover:bg-paper-200">Return to repertory</Link>
         </div>
       </header>
 
       <main className="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6 sm:py-9">
         <div className="flex flex-wrap items-end justify-between gap-3 border-b border-archival pb-5">
           <div>
-            <Link to="/" className="mb-3 inline-flex items-center gap-1.5 text-xs text-ink-muted hover:text-ink"><ArrowLeft className="h-3.5 w-3.5" /> Back to current case</Link>
+            <Link to="/repertory" className="mb-3 inline-flex items-center gap-1.5 text-xs text-ink-muted hover:text-ink"><ArrowLeft className="h-3.5 w-3.5" /> Back to current case</Link>
             <h1 className="font-serif text-3xl font-bold tracking-tight">Patient case workspace</h1>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-ink-muted">Keep an active symptom basket, save study cases, and record symptom notes and repertorization sessions.</p>
           </div>
@@ -187,7 +187,7 @@ export default function CaseRecordsPage() {
         </div>
 
         <section className="rounded-2xl border border-archival bg-paper-50 p-5 shadow-paper">
-          <div className="flex flex-wrap items-end justify-between gap-3"><div><p className="font-mono text-[10px] uppercase tracking-widest text-sage">Past symptoms & work</p><h2 className="mt-1 font-serif text-xl font-bold">{activeCase.caseLabel} timeline</h2></div><Link to="/" className="text-xs font-medium text-cobalt underline underline-offset-2">Continue repertorization</Link></div>
+          <div className="flex flex-wrap items-end justify-between gap-3"><div><p className="font-mono text-[10px] uppercase tracking-widest text-sage">Past symptoms & work</p><h2 className="mt-1 font-serif text-xl font-bold">{activeCase.caseLabel} timeline</h2></div><Link to="/repertory" className="text-xs font-medium text-cobalt underline underline-offset-2">Continue repertorization</Link></div>
           {history.length ? <ol className="mt-4 space-y-3">{history.map((entry) => (
             <li key={entry.id} className="rounded-xl border border-archival bg-paper-100 p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2"><span className="font-mono text-[10px] uppercase tracking-wider text-sage">{entry.kind === 'analysis' ? `${entry.repertoryCode === 'KENT' ? 'Kent' : 'Boericke'} repertorization` : entry.kind === 'visit' ? `${entry.visitType === 'follow-up' ? 'Follow-up' : 'First'} clinic visit` : 'Symptom note'}</span><time className="text-[10px] text-ink-subtle">{formatDate(entry.createdAt)}</time></div>
