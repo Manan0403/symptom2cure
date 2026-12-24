@@ -1,10 +1,10 @@
 # Symptom2Cure
 ## Expansion Implementation Plan v2 — Multi-Repertory Analysis & Materia Medica Library
 
-**Version:** 2.1  
+**Version:** 2.2 (adds Phase 7 clinic management, Phase 8 two pathways and learning; new event date)  
 **Status:** Approved, in implementation  
 **Date:** 29 October 2026 (v2.1: MakerFest date fixed at first week of December 2026; a BHMS doctor is the domain reviewer; Kent scope approved and committed as `data/curated/*.yaml`)  
-**Deadline:** feature freeze **Thu 26 Nov 2026**, demo-ready **Mon 30 Nov 2026**  
+**Deadline:** exhibit at MakerFest Vadodara **Sat 9 – Sun 10 Jan 2027**; feature freeze **end of Wed 6 Jan 2027** (§9.1). The November dates below are kept as history  
 **Audience:** Development team, faculty advisor, and every AI coding agent working on the repo  
 **Read first:** `AGENTS.md` (conventions), `docs/data-source-specification.md` (source formats)
 
@@ -24,7 +24,8 @@
 ## 1.2 Explicitly out of scope (for now)
 
 - Copyrighted modern repertories and MM (Synthesis, Complete, Murphy, Phatak, Vermeulen, Scholten).
-- Patient management and case history beyond what already exists.
+- Real patient data. Clinic management (Phase 7) is in scope since 24 Dec 2026, but only as a demo
+  with fictional patients until P7.8 (logins, secure storage) is done.
 - Translations, live transcription, photo analysis.
 - **Cut for the December deadline:** semantic (AI) search (P5.4) and auto-linking remedy names
   inside MM text (P3.11). Allen's Keynotes (P3.10) is a stretch goal, done only if Week 4 finishes
@@ -495,7 +496,7 @@ are turned into links using the alias table.
 | P3.6 | **MM search UI** (filters, grouped results, highlighting, deep link into the reader). | P3.5 | M | 🤖 | ✅ Codex 2026-10-30 — phrase/exclusion queries, book/section filters, safe highlights, grouping, reader links, and empty state verified against live API at 375 px | Query syntax works (phrase, exclusion); section filter works; empty state shown. |
 | P3.7 | **Compare UI** (both modes, aligned sections). | P3.5 | M | 🤖 | ✅ Codex 2026-10-30 — two comparison modes, section alignment and explicit missing-section/monograph labels; mobile layout and production build checked | 3 remedies × Boericke aligned correctly; missing sections labelled. |
 | P3.8 | **Repertory↔MM linking**: drawer backed by the API; "In the repertory" panel; "Add to case" from the MM page. | P1.7, P3.5 | M | 🤖 | ✅ Codex 2026-10-30 — drawer shows linked Kent rubrics and source monograph availability; MM reader lists Kent rubrics with working add-to-case actions; production build passes | `MATERIA_MEDICA_ARCHIVE` deleted from the code; every remedy in results opens a real monograph or shows "No monograph in loaded books". |
-| P3.9 | Kent's Lectures parser and load (`section_key='lecture'`, split on red sub-headings). | P3.3 | M | 🤖 | ⬜ | At least 95% of lectures linked to remedies; author comparison works for Acon. |
+| P3.9 | Kent's Lectures parser and load (`section_key='lecture'`, split on red sub-headings). | P3.3 | M | 🤖 | ⬜ (after the exhibit) | At least 95% of lectures linked to remedies; author comparison works for Acon. |
 | P3.10 | *Stretch (only if Week 4 is ahead):* Allen's Keynotes parser and load (multiple entries per file, anchors, two emphasis levels). | P3.3 | M | 🤖 | ⬜ | 185 entries loaded; at least 98% linked. |
 | P3.11 | *Cut for December:* auto-link remedy mentions inside MM text. | P3.8 | M | 🤖 | ✂️ | No false links in a 30-paragraph manual sample. |
 
@@ -528,6 +529,67 @@ are turned into links using the alias table.
 |---|---|---|---|---|---|---|
 | P6.1 | Keep an active case through Materia Medica navigation; add local coded case records, basic non-identifying details, symptom notes, and repertorization history. | P0.4, P3.8 | M | 🤖 | ✅ Codex 2026-12-07 — route-level case state, `/cases`, browser-local save/open, clinic-local patient codes, optional language/occupation and structured first/follow-up visit timeline; no sign-in or database changes | Basket, source, weights and results survive route changes and refresh; saved cases reopen with symptom and analysis history; first/follow-up visits store complaint, duration/progression, medicines/allergies and (for follow-ups) response/next review; UI clearly says browser-local and demo/anonymized only. |
 
+## Phase 7 — Clinic management (added 24 Dec 2026)
+
+**Why:** a judge in the MakerFest scrutiny round suggested clinic management as the way to make the
+project earn money. The aim is one place for the whole visit: queue → case → explained ranking →
+prescription → bill → follow-up.
+
+**Rules for every task in this phase**
+- Fictional patients only, saved in the browser, clearly labelled as demo data.
+- The doctor chooses the remedy. The app never fills in or suggests a prescription from the ranking.
+- Reuse the patient code, visits, allergies and next-review date from P6.1. Do not ask twice.
+- Clinic data stays separate from the reference data (Kent, Boericke, Materia Medica).
+
+**For the exhibit**
+
+| ID | Task | Deps | Size | Owner | Status | Acceptance criteria |
+|---|---|---|---|---|---|---|
+| P7.0 | **Clinic demo foundation**: shared types and browser storage for appointments, prescriptions and bills; about 10 fictional patients; a "Reset demo" button. | P6.1 | S | 🤖 | ⬜ | Cases saved before this change still open; reset restores the same demo data every time and asks first; a full or blocked browser storage shows an error, not a blank page. |
+| P7.1 | **Today's clinic** (`/clinic`): add a patient to today's list and move them through waiting → in consultation → done. | P7.0 | M | 🤖 | ⬜ | Opening a patient loads their case; only one patient is in consultation at a time; a wrong move can be undone; the list survives a refresh. |
+| P7.2 | **Prescription**: remedy (from the loaded list), potency, dose, duration and advice; print with a clinic letterhead. | P7.0 | M | 🤖👤 | ⬜ | Remedy starts empty; the patient's allergies are visible while prescribing; a saved prescription is not overwritten, a correction makes a new version; prints on one A4 page; the doctor approves the fields and wording. |
+| P7.3 | **Follow-up tracker**: due today, overdue and upcoming; better / same / worse at each follow-up, shown over time. | P7.0 | S | 🤖 | ⬜ | Dates are correct in Indian time, including the day boundary; a completed follow-up leaves the due list; earlier visits without a better/same/worse value still show. |
+| P7.4 | **Billing (simple)**: consultation and medicine fees, cash or UPI recorded by hand, paid or due, printed receipt. | P7.0 | S | 🤖 | ⬜ | Totals are exact to the paisa; part payments and dues add up; receipt numbers never repeat; a cancelled bill stays visible as cancelled. No online payment is taken. |
+| P7.6 | **Exhibit check**: automatic browser test of the full visit, from queue to follow-up, plus the doctor's walkthrough. | P7.1–P7.4 | S | 🤖👤 | ⬜ | The test passes offline and fails when a bill total or grade weight is broken on purpose; the walkthrough takes under 3 minutes. |
+
+**After the exhibit** (not started before 11 Jan 2027)
+
+| ID | Task | Deps | Size | Owner | Status | Acceptance criteria |
+|---|---|---|---|---|---|---|
+| P7.5 | **Clinic dashboard**: patients seen, income received, dues, and share of patients who returned. | P7.1, P7.3, P7.4 | S | 🤖 | ⬜ | Every figure matches a hand count of the demo data; each has a one-line explanation; an empty clinic shows zeros. |
+| P7.7 | **WhatsApp reminders** for appointments and follow-ups. | P7.8 | M | 🤖👤 | ⬜ | Sent only to patients who agreed; patients can opt out; no symptoms or remedy names in the message. |
+| P7.8 | **Logins, roles and secure storage**. Required before any real patient. | D11 | L | 🤖👤 | ⬜ | Doctor and receptionist see only what their role allows, and one clinic can never read another's data (both tested); patient consent, export and deletion work; a backup is restored successfully. |
+| P7.9 | **Medicine stock**: remedies by potency, batch and expiry, with low-stock alerts. | P7.2, P7.8 | M | 🤖 | ⬜ | Dispensing reduces stock once; stock cannot go below zero; expired batches cannot be dispensed. |
+| P7.10 | **Several branches**: shared records and reports per branch. | P7.8 | L | 🤖 | ⬜ | Staff see only their own branches; combined reports equal the sum of the branches. |
+
+## Phase 8 — Two pathways and learning (added 24 Dec 2026)
+
+**Why:** practitioners and learners need different things from the same engine. Practitioners want to
+finish today's patients; students and interns want hands-on practice with feedback.
+
+| | I practise | I'm learning |
+|---|---|---|
+| For | New and senior licensed practitioners | Students and interns |
+| Opens | `/clinic` | `/learn` |
+| Main job | Finish today's patients | Solve a case and see why |
+| Records | Case workspace and clinic records | Separate practice records |
+
+**Rules for every task in this phase**
+- Repertory, ranking and Materia Medica are shared. Practice cases and clinic cases never mix.
+- Choosing a pathway is not a licence check. Verification belongs with logins (P7.8).
+- Feedback is about choosing rubrics. It never says that a remedy cures or is the right treatment.
+- Answers come from the doctor. Until approved, a case is labelled "sample, awaiting doctor review".
+
+| ID | Task | Deps | Size | Owner | Status | Acceptance criteria |
+|---|---|---|---|---|---|---|
+| P8.0 | **Two pathways**: a start page at `/` with two equal choices, a remembered choice, a switch in the header, separate case storage. The repertory workspace moves to `/repertory`. | P6.1 | S | 🤖 | ⬜ | The choice survives a refresh; cases saved earlier still open for practitioners; a practice case never appears in the clinic or the reverse; "Add to case" from Materia Medica still works. |
+| P8.1 | **Learning home and guided first case**. | P8.0 | S | 🤖 | ⬜ | A first-time learner can finish the guided case without help; progress survives a refresh. |
+| P8.2 | **3 practice cases with feedback**: read the story, choose rubrics, rank, compare with the doctor's answer. Reuses the demo cases of P5.3 and P4.8. | P8.0 | M | 🤖👤 | ⬜ | Shows found, missed and extra rubrics, with a reason for each expected one; the answer is hidden until the learner submits; every rubric exists in the database. |
+| P8.3 | **Progress**: cases tried, rubrics found and missed. | P8.2 | S | 🤖 | ⬜ (after the exhibit) | Figures match a hand count. |
+| P8.4 | **More practice**: more cases, a grade quiz, remedy comparison exercises. | P8.2 | M | 🤖👤 | ⬜ (after the exhibit) | Every answer is approved by the doctor. |
+| P8.5 | **College edition**: teachers set cases and mark answers. | P7.8, P8.2 | L | 🤖👤 | ⬜ (after the exhibit) | Students cannot see the model answer before submitting; a teacher sees only their own classes. |
+| P8.6 | **Landing page** that leads into the two pathways, with fonts stored in the project. | P8.0 | M | 🤖👤 | ⬜ (parked until the team starts it) | Works offline, at 375 px and 1440 px, by keyboard, and with reduced motion; no invented testimonials or user numbers. |
+
 ---
 
 # 9. Schedule to MakerFest (first week of December 2026)
@@ -556,6 +618,25 @@ Rules for keeping the date:
 - Plan around any Diwali or exam break: if a teammate or the doctor is away in W2, move the alias
   review earlier into W1 rather than later.
 
+## 9.1 Schedule to the exhibit (24 Dec 2026 – 10 Jan 2027)
+
+This replaces the dates in the table above, which are kept as history.
+
+| Dates | Pathways, clinic and learning | Repertory and combined analysis | Doctor / team |
+|---|---|---|---|
+| Thu 24 – Sun 27 Dec | P8.0 and P7.0 first, then P7.1, P7.2, P8.1 in parallel | P4.6 (**on hold until the team starts it**) | Trim the matching scope to 400 rubrics or fewer; approve the prescription fields |
+| Mon 28 – Thu 31 Dec | P7.2, P7.3, P7.4, P8.2 | P4.2, P4.4, once P4.6 is released | Write or approve the 3 practice cases; start reviewing matches |
+| Fri 1 – Sat 2 Jan | Join the parts together, fixes | P4.7 with P2.5, once P4.6 is released | Approve the demo cases |
+| Sun 3 – Wed 6 Jan | P7.6, fixes | P0.3 offline copy, P5.2, P5.3, P5.5 | Walkthrough with the doctor (P4.8). **Feature freeze at the end of Wed 6 Jan** |
+| Thu 7 – Fri 8 Jan | Rehearsal with Wi-Fi off, on the exhibit laptop | Serious fixes only | Practise the 3-minute demo |
+| **Sat 9 – Sun 10 Jan** | **Exhibit** | | |
+
+**If time runs short,** cut in this order: P5.1 → P7.3 follow-up history (keep the due list) → P4.7
+combined screen → the third practice case. P3.9, P7.5 and P8.6 are already outside this window. Never
+cut P8.0, P7.0–P7.2, the tests, the disclaimer or the offline rehearsal. Unreviewed Kent–Boericke
+matches are never scored; if none are approved in time,
+combined analysis is shown only as a labelled preview using the made-up example in §4.4.
+
 ---
 
 # 10. Quality gates and Definition of Done
@@ -575,6 +656,8 @@ accessible, existing tokens only.
    300 ms; compare and repertory↔MM links working.
 5. The demo runs offline on the presentation laptop.
 6. Attribution and disclaimer are visible.
+7. One fictional patient can go from queue to follow-up offline, and P7.6 passes.
+8. A learner can finish a practice case and see feedback offline.
 
 ---
 
@@ -619,7 +702,11 @@ doctor has time.
 | homeoint.org down or changed | Low | High | Fetch everything in week 1 (P0.5); parsers use only the cache |
 | Venue Wi-Fi fails | Medium | High | Offline local Postgres demo (P0.3, P5.3) |
 | Agents diverge in style or decisions | Medium | Medium | `AGENTS.md`, task protocol, Decisions log below |
-| Rights question from judges | Low | Medium | Public-domain texts, attribution, raw HTML not redistributed, optional Médi-T email |
+| Clinic work crowds out the combined analysis | High | High | Only the tasks in §9.1 before the exhibit; cut order and freeze in §9.1 |
+| Real patient details typed into the demo | Medium | High | Fictional data and a visible label; no real patients before P7.8 |
+| Prescription screen read as the app prescribing | Medium | High | Doctor chooses the remedy; nothing is pre-filled from the ranking |
+| Source pages used in a paid product without permission | Medium | High | D10 decided before any paid launch |
+| Rights question from judges | Medium | Medium | Public-domain texts, attribution, raw HTML not redistributed, optional Médi-T email |
 
 ---
 
@@ -627,7 +714,7 @@ doctor has time.
 
 | ID | Decision | Default if undecided |
 |---|---|---|
-| D1 | MakerFest date | ✅ **Decided 29 Oct:** first week of December 2026 → freeze 26 Nov, rehearsal 30 Nov (§9) |
+| D1 | MakerFest date | ✅ **Updated 24 Dec:** exhibit 9–10 Jan 2027 → freeze 6 Jan, rehearsal 7–8 Jan (§9.1). Earlier: first week of December 2026 |
 | D2 | Final Kent and Boericke scope | ✅ **Decided 29 Oct:** §11 proposal, committed as `data/curated/*.yaml` |
 | D3 | Repertory weights ρ and agreement bonus β | ρ = 1.0 for both, β = 0.25, adjustable in the UI; doctor may revise after P4.8 |
 | D4 | Who is the domain reviewer? | ✅ **Decided 29 Oct:** a BHMS doctor (schedule in §5) |
@@ -635,7 +722,10 @@ doctor has time.
 | D6 | Colour tokens: current editorial palette vs the Design System doc's navy/teal | Keep the current `tailwind.config.js` palette |
 | D7 | Remove the Streamlit prototype? | ✅ **Decided 29 Oct:** yes, archived to `legacy/` |
 | D9 | Development database | ✅ **Decided 29 Oct:** Supabase project `symptom2cure` (Mumbai, free plan) in HetSagar's Org; offline copy for the demo in W5 (P0.3) |
-| D8 | MM books beyond Boericke | Kent's Lectures for December; Allen's Keynotes only as a stretch |
+| D8 | MM books beyond Boericke | Kent's Lectures after the exhibit; Allen's Keynotes only as a stretch |
+| D10 | Rights for paid use: the books are public domain, but the web pages used carry a Médi-T copyright notice | No paid launch until permission is given or the text is re-sourced from the original books |
+| D11 | Where real patient data would be stored, and who is responsible for it | No real patient data |
+| D12 | Clinic name and letterhead for the demo | A made-up clinic name |
 
 ---
 
@@ -812,3 +902,7 @@ Append-only. Format: `YYYY-MM-DD · who · finding/decision · impact`.
 - 2026-12-24 · Claude · Repo restructured: long documents moved to `docs/` with short names, the old
   root CSVs to `data/legacy/`, the Streamlit prototype to `legacy/`. `requirements*.txt`,
   `pytest.ini` and `server.py` stay in the root because setup, tests and CI expect them there
+- 2026-12-24 · Team · Selected for the MakerFest Vadodara exhibit on 9–10 Jan 2027. A judge suggested
+  clinic management as the route to income, so Phase 7 was added with a new schedule (§9.1) · P7.0–P7.10
+- 2026-12-24 · Team · Split the product into two pathways, practitioners and learners, on one engine.
+  The landing page is parked · P8.0–P8.6
