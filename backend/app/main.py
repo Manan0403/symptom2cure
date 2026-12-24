@@ -10,10 +10,13 @@ from __future__ import annotations
 import logging
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
+from .api.v1.analysis_routes import router as analysis_router
 from .api.v1.repertory_routes import router as repertory_router
 from .api.v1.materia_medica_routes import router as materia_medica_router
 from .core.database import close_database_pools, warm_database_pool
@@ -48,8 +51,15 @@ def create_app() -> FastAPI:
         allow_methods=["*"],
         allow_headers=["*"],
     )
+    @app.exception_handler(RequestValidationError)
+    async def refuse_request(_request: Request, exc: RequestValidationError):
+        # The default reply repeats the bad value, and fails with a 500 when that value is NaN or infinite.
+        return JSONResponse(status_code=422, content={"detail": [
+            {"type": error["type"], "loc": error["loc"], "msg": error["msg"]} for error in exc.errors()]})
+
     app.include_router(repertory_router, prefix="/api/v1")
     app.include_router(materia_medica_router, prefix="/api/v1")
+    app.include_router(analysis_router, prefix="/api/v1")
 
     # Serve the production frontend build, if present. Must be mounted last.
     if settings.frontend_dist.exists():
