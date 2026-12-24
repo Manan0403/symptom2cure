@@ -47,3 +47,17 @@ def test_scope_validation_and_alias_hold_prevent_bad_load(tmp_path, monkeypatch)
     assert len(result["load_links"]) == 1
     assert result["unresolved"] == {"Unknown.": 1}
     assert any("unresolved in-scope remedy aliases" in error for error in result["errors"])
+
+
+def test_continuation_pages_belong_to_their_section():
+    """The book splits long sections over respiratory.htm, respiratory2.htm, respiratory3.htm."""
+    def rubric(chapter, name, page, depth="1"):
+        return {"chapter": chapter, "main_key": name, "name": name, "depth": depth, "source_page": page}
+
+    rubrics = [rubric("respiratory", "", "respiratory.htm", "0"), rubric("respiratory", "LARYNX", "respiratory.htm"),
+               rubric("respiratory", "COUGH", "respiratory2.htm"), rubric("respiratory", "TRACHEA", "respiratory3.htm"),
+               rubric("eyes", "LIDS", "eyes2.htm")]
+    everything = loader.select_scope(rubrics, {"sections": {"respiratory": {"include": "all"}}})
+    assert [row["name"] for row in everything] == ["", "LARYNX", "COUGH", "TRACHEA"]
+    named = loader.select_scope(rubrics, {"sections": {"respiratory": {"include": ["COUGH"]}}})
+    assert [row["name"] for row in named] == ["", "COUGH"]

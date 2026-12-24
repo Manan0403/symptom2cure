@@ -1,0 +1,65 @@
+# Words that mean the same in the two repertories. Used only to suggest matches (plan §5).
+# Each phrase on the left is replaced by the words on the right before two headings are compared.
+# Write the left side in lower case, without accents or ligatures (diarrhœa -> diarrhoea).
+replace:
+  headache: head pain
+  earache: ear pain
+  cephalalgia: head pain
+  stomachache: stomach pain
+  aching: pain
+  ache: pain
+  neuralgia: pain
+  tussis: cough
+  coryza: coryza cold
+  rhinitis: coryza
+  dyspnoea: breathing difficult
+  respiration: breathing
+  asthmatic: asthma
+  oppression: oppression difficult
+  dizziness: vertigo
+  hyperaemia: congestion
+  dyspepsia: indigestion
+  pyrosis: heartburn
+  eructation: eructations
+  belching: eructations
+  retching: vomiting
+  qualmishness: nausea
+  enteritis: diarrhoea
+  costiveness: constipation
+  pruritus: itching
+  itch: itching
+  eruption: eruptions
+  melancholy: sadness
+  despondency: sadness
+  depression: sadness
+  tearful: weeping
+  tears: weeping
+  irascible: irritability
+  irritable: irritability
+  fretful: irritability
+  apprehension: anxiety
+  anxious: anxiety
+  fears: fear
+  dread: fear
+  restless: restlessness
+  fidgety: restlessness
+  tinnitus: noises
+  deafness: hearing impaired
+  hardness of hearing: hearing impaired
+  otalgia: ear pain
+  otorrhoea: ear discharge
+  discharges: discharge
+  arthritis: joints inflammation
+  rheumatism: joints pain
+  stiff: stiffness
+  swollen: swelling
+  agg: aggravation
+  worse: aggravation
+  amel: amelioration
+  better: amelioration
+  nocturnal: night
+  evening: evening
+  loose: loose
+  rattling: rattling loose
+  tickle: tickling
+ignore: [a, an, and, as, at, by, etc, for, from, if, in, of, on, or, so, the, to, with, when, general, system, conditions, kind, type]

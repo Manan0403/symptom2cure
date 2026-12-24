@@ -8,7 +8,8 @@ Offline data pipeline: `fetch → parse → normalize → validate → load` (se
 | `fetch/` | ✅ P0.5 | Download homeoint.org pages into `data/raw/homeoint/` (git-ignored) |
 | `parsers/` | ✅ P1.3, P2.3, P3.1 | Turn cached Kent, Boericke Repertory, and Boericke MM HTML into rows |
 | `normalize/` | 🔄 P2.2, P3.2 | Match remedy aliases and draft the MM section map for human review |
-| `validate/`, `load/`, `concordance/` | later | Validate, load, and align repertory data |
+| `load/` | ✅ P1.4, P2.4 | Validate and load the books into the database |
+| `concordance/` | 🔄 P4.2, P4.4 | Suggest Kent–Boericke links, collect the doctor's answers, import them |
 | `tests/` | ✅ | pytest, **no network**; fixtures in `tests/fixtures/` |
 
 ## Download the sources (run once, ~20–25 min)
@@ -63,4 +64,18 @@ in `data/curated/mm_section_map.csv`.
 ```bash
 pip install pytest      # once
 python3 -m pytest pipeline/tests
+```
+
+## Link Kent and Boericke entries
+
+```bash
+python3 -m pipeline.concordance.generate_candidates --depth 0   # main headings only
+```
+
+This writes `data/processed/concordance/review.html`, a single page that works offline. The doctor answers
+in the browser and saves `rubric_links.csv`. Check that file, then import it:
+
+```bash
+python3 -m pipeline.concordance.import_links rubric_links.csv            # check only, changes nothing
+python3 -m pipeline.concordance.import_links rubric_links.csv --commit   # after a backup and approval
 ```

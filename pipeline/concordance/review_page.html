@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Kent and Boericke: link review</title>
+<style>
+:root { --ink:#22302a; --soft:#56645c; --line:#d3dad5; --sage:#2f5d4a; --tint:#e8f0eb; --page:#f7f9f7; --warn:#8a3b12; }
+* { box-sizing:border-box }
+body { margin:0; background:var(--page); color:var(--ink); font:16px/1.5 system-ui,sans-serif }
+header { position:sticky; top:0; z-index:2; background:#fff; border-bottom:1px solid var(--line); padding:12px 20px; display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center }
+h1 { font-size:18px; margin:0 }
+main { max-width:900px; margin:0 auto; padding:20px 20px 90px }
+button,input,select,textarea { font:inherit; color:inherit }
+button { background:#fff; border:1px solid #87958c; border-radius:6px; padding:7px 12px; cursor:pointer; min-height:40px }
+button:hover { background:var(--tint) }
+button[aria-pressed=true], button.main { background:var(--sage); color:#fff; border-color:var(--sage) }
+:focus-visible { outline:3px solid #b0561f; outline-offset:2px }
+input,select,textarea { border:1px solid #87958c; border-radius:6px; padding:7px 10px; background:#fff; max-width:100% }
+.push { margin-left:auto }
+.row { display:flex; flex-wrap:wrap; gap:8px; align-items:center }
+.kent { background:var(--sage); color:#fff; padding:16px 20px; border-radius:8px }
+.kent h2 { margin:2px 0 6px; font-size:24px; line-height:1.25; overflow-wrap:anywhere }
+.card { background:#fff; border:1px solid var(--line); border-radius:8px; padding:14px 16px; margin:12px 0 }
+.card.answered { border:2px solid var(--sage) }
+.card h3 { font-size:17px; margin:0 0 4px; overflow-wrap:anywhere }
+.small { font-size:14px; color:var(--soft); margin:4px 0 }
+.kent .small { color:#dfeae4 }
+#jump { flex:1 1 260px; min-width:0; min-height:40px }
+summary { cursor:pointer; font-size:14px; padding:4px 0 }
+.warn { color:var(--warn); font-weight:600 }
+.help { background:var(--tint); padding:12px 16px; border-radius:8px; margin-bottom:16px }
+.help p { margin:4px 0 }
+#results button { display:block; width:100%; text-align:left; margin:6px 0; overflow-wrap:anywhere }
+@media (max-width:600px) { header { position:static } .push { margin-left:0 } .kent h2 { font-size:20px } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Kent and Boericke: link review</h1>
+  <label class="row">Reviewer <input id="reviewer" autocomplete="off" size="16" placeholder="Name or initials"></label>
+  <span id="progress" role="status"></span>
+  <span class="row push"><button id="open">Open saved answers</button><button id="save" class="main">Save answers to a file</button></span>
+  <input id="file" type="file" accept=".csv" hidden aria-label="Saved answers file">
+</header>
+<main>
+  <div class="help">
+    <p><strong>For each Kent entry, say how the Boericke entries relate to it.</strong> Only "Same symptom" changes the ranking.
+    Skip anything you are unsure of. The order of the list is a computer's guess, not an opinion.</p>
+    <p>Answers stay in this browser on this computer. Save them to a file when you finish.</p>
+  </div>
+  <p id="message" class="warn" role="alert"></p>
+  <div class="row" style="margin-bottom:12px">
+    <button id="previous">Previous</button>
+    <select id="jump" aria-label="Go to a Kent entry"></select>
+    <button id="next">Next</button>
+    <button id="unanswered">Next unanswered</button>
+  </div>
+  <section class="kent" id="kent" tabindex="-1" aria-live="polite"></section>
+  <div id="cards"></div>
+  <div class="card">
+    <h3>Not in the list?</h3>
+    <label>Search this part of Boericke <input id="search" type="search" autocomplete="off"></label>
+    <div id="results"></div>
+  </div>
+  <div class="card" id="nomatch"></div>
+  <div class="card"><label>Note (optional, saved even without an answer)<br><textarea id="note" rows="2" cols="60"></textarea></label></div>
+</main>
+<script id="data" type="application/json">__REVIEW_DATA__</script>
+<script>
+'use strict'
+const DATA = JSON.parse(document.getElementById('data').textContent)
+const KEY = 'symptom2cure.link-review.v1'
+const COLUMNS = ['kent_key', 'boericke_key', 'relation', 'reviewed_by', 'reviewed_on', 'note']
+const RELATIONS = [['equivalent', 'Same symptom'], ['a_broader', 'Kent is broader'], ['a_narrower', 'Kent is narrower'],
+  ['related', 'Related only'], ['rejected', 'Not a match']]
+const $ = id => document.getElementById(id)
+const byKey = new Map(DATA.entries.map(entry => [entry.key, entry]))
+const blank = () => ({ links: {}, none: false, note: '' })
+let state = { reviewer: '', at: DATA.entries[0].key, answers: {} }
+let unsaved = false
+
+function make(tag, text, props = {}) { const node = document.createElement(tag); node.textContent = text; return Object.assign(node, props) }
+function say(text) { $('message').textContent = text }
+function answer(key) { return state.answers[key] || blank() }
+function finished(key) { const a = answer(key); return a.none || Object.values(a.links).some(link => link.relation !== 'rejected') }
+function today() { const d = new Date(); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, '0')).join('-') }
+function store() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)) }
+  catch { say('This browser is not keeping your answers. Save them to a file before closing the page.') }
+}
+function change(edit) {
+  const key = state.at
+  const next = JSON.parse(JSON.stringify(answer(key)))
+  delete next.by
+  edit(next)
+  state.answers[key] = next
+  unsaved = true
+  store()
+}
+function grades(packed) { const map = new Map(); for (let i = 0; i < packed.length; i += 2) map.set(packed[i], packed[i + 1]); return map }
+function list(map, minimum, limit) {
+  const names = [...map].filter(([, grade]) => grade >= minimum).map(([id, grade]) => `${DATA.remedies[id]} ${grade}`)
+  return names.slice(0, limit).join(', ') + (names.length > limit ? `, and ${names.length - limit} more` : '')
+}
+function details(label, map) { const box = make('details', ''); box.append(make('summary', label), make('p', list(map, 1, 9999), { className: 'small' })); return box }
+
+function setRelation(key, relation) {
+  change(a => {
+    if (a.links[key]?.relation === relation) delete a.links[key]
+    else { a.links[key] = { relation, on: today() }; if (relation !== 'rejected') a.none = false }
+  })
+  drawAnswers()
+}
+function card(key, kent) {
+  const row = DATA.boericke[key], own = grades(row.remedies)
+  const shared = [...own.keys()].filter(id => kent.has(id))
+  const box = make('article', '', { className: 'card' })
+  box.dataset.key = key
+  box.append(make('h3', row.path), make('p', `${own.size} remedies, ${shared.length} also in the Kent entry`, { className: 'small' }))
+  const strong = shared.filter(id => kent.get(id) === 3 && own.get(id) === 2).map(id => DATA.remedies[id])
+  if (strong.length) box.append(make('p', `Top grade in both: ${strong.slice(0, 15).join(', ')}${strong.length > 15 ? ', …' : ''}`, { className: 'small' }))
+  const buttons = make('div', '', { className: 'row' })
+  buttons.setAttribute('role', 'group'); buttons.setAttribute('aria-label', `How ${row.path} relates to the Kent entry`)
+  for (const [relation, label] of RELATIONS) {
+    const button = make('button', label, { onclick: () => setRelation(key, relation) })
+    button.dataset.relation = relation
+    buttons.append(button)
+  }
+  box.append(buttons, details('All Boericke remedies', own))
+  return box
+}
+function drawAnswers() {
+  const a = answer(state.at)
+  for (const box of $('cards').children) {
+    const relation = a.links[box.dataset.key]?.relation
+    box.classList.toggle('answered', Boolean(relation))
+    for (const button of box.querySelectorAll('[data-relation]')) button.setAttribute('aria-pressed', button.dataset.relation === relation)
+  }
+  $('nomatch').firstChild?.setAttribute('aria-pressed', Boolean(a.none))
+  $('progress').textContent = `${DATA.entries.filter(e => finished(e.key)).length} of ${DATA.entries.length} answered`
+  for (const option of $('jump').options) option.textContent = (finished(option.value) ? '✓ ' : '   ') + byKey.get(option.value).path
+}
+function draw(focus) {
+  const entry = byKey.get(state.at), kent = grades(DATA.kent[entry.key]), a = answer(entry.key)
+  const number = DATA.entries.indexOf(entry) + 1
+  $('kent').replaceChildren(make('p', `Kent entry ${number} of ${DATA.entries.length}`, { className: 'small' }), make('h2', entry.path),
+    make('p', `${kent.size} remedies. Strongest: ${list(kent, 3, 20) || 'none in the top grade'}`, { className: 'small' }), details('All Kent remedies', kent))
+  const keys = entry.suggestions.map(item => item.key)
+  for (const key of Object.keys(a.links)) if (!keys.includes(key) && DATA.boericke[key]) keys.push(key)
+  $('cards').replaceChildren(...keys.map(key => card(key, kent)))
+  $('nomatch').replaceChildren(make('button', 'Boericke has no matching entry', { onclick: () => {
+    if (!answer(state.at).none && Object.values(answer(state.at).links).some(link => link.relation !== 'rejected')) {
+      say('You already linked an entry above. Clear that answer first.'); return
+    }
+    say(''); change(x => { x.none = x.none ? false : today() }); drawAnswers()
+  } }))
+  $('note').value = a.note
+  $('search').value = ''; $('results').replaceChildren(); $('jump').value = entry.key
+  $('previous').disabled = number === 1; $('next').disabled = number === DATA.entries.length
+  drawAnswers()
+  if (focus) { window.scrollTo(0, 0); $('kent').focus({ preventScroll: true }) }
+}
+function go(key) { state.at = key; say(''); store(); draw(true) }
+function step(by) { const next = DATA.entries[DATA.entries.findIndex(e => e.key === state.at) + by]; if (next) go(next.key) }
+const plain = text => text.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/œ/g, 'oe').replace(/æ/g, 'ae')
+function search() {
+  const words = plain($('search').value).split(/\s+/).filter(Boolean)
+  if (!words.length) { $('results').replaceChildren(); return }
+  const found = DATA.pools[byKey.get(state.at).condition].filter(key => { const path = plain(DATA.boericke[key].path); return words.every(word => path.includes(word)) })
+  const shown = found.slice(0, 30).map(key => make('button', DATA.boericke[key].path, { onclick: () => {
+    let box = [...$('cards').children].find(item => item.dataset.key === key)
+    if (!box) { box = card(key, grades(DATA.kent[state.at])); $('cards').append(box); drawAnswers() }
+    box.scrollIntoView({ block: 'center' }); box.querySelector('button').focus({ preventScroll: true })
+  } }))
+  $('results').replaceChildren(make('p', found.length ? `${found.length} found${found.length > 30 ? ', first 30 shown' : ''}. Choose one to add it above.` : 'Nothing found. Try fewer words.', { className: 'small' }), ...shown)
+}
+
+function toCsv() {
+  const rows = [COLUMNS]
+  for (const entry of DATA.entries) {
+    const a = answer(entry.key)
+    for (const [key, link] of Object.entries(a.links)) rows.push([entry.key, key, link.relation, link.by || state.reviewer, link.on, a.note])
+    if (a.none) rows.push([entry.key, '', 'none', a.by || state.reviewer, a.none, a.note])
+    else if (a.note && !Object.keys(a.links).length) rows.push([entry.key, '', 'note', a.by || state.reviewer, today(), a.note])
+  }
+  return rows.map(row => row.map(value => /[",\r\n]/.test(value) ? `"${value.replace(/"/g, '""')}"` : value).join(',')).join('\r\n') + '\r\n'
+}
+function fromCsv(text) {
+  const rows = [[]]; let value = '', quoted = false
+  text = text.replace(/^\ufeff/, '')
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i]
+    if (quoted) { if (c === '"' && text[i + 1] === '"') { value += c; i++ } else if (c === '"') quoted = false; else value += c }
+    else if (c === '"') quoted = true
+    else if (c === ',' || c === '\n') { rows[rows.length - 1].push(value.replace(/\r$/, '')); value = ''; if (c === '\n') rows.push([]) }
+    else value += c
+  }
+  if (value || rows[rows.length - 1].length) rows[rows.length - 1].push(value)
+  const [head, ...body] = rows.filter(row => row.length)
+  if (!head || head.join() !== COLUMNS.join()) throw new Error('This is not a file saved from this page.')
+  const answers = {}; let reviewer = ''
+  for (const [kent, boericke, relation, by, on, note] of body) {
+    if (!byKey.has(kent) || (!['none', 'note'].includes(relation) && (!DATA.boericke[boericke] || !RELATIONS.some(([name]) => name === relation)))) throw new Error('This file belongs to a different version of the review page.')
+    const a = answers[kent] ||= blank()
+    if (relation === 'none') { a.none = on; a.by = by } else if (relation === 'note') a.by = by; else a.links[boericke] = { relation, by, on }
+    a.note = note; reviewer = by
+  }
+  return { answers, reviewer }
+}
+
+$('reviewer').oninput = event => { state.reviewer = event.target.value.trim(); unsaved = true; store() }
+$('note').oninput = event => change(a => { a.note = event.target.value.trim() })
+$('previous').onclick = () => step(-1)
+$('next').onclick = () => step(1)
+$('jump').onchange = event => go(event.target.value)
+$('unanswered').onclick = () => {
+  const from = DATA.entries.findIndex(e => e.key === state.at)
+  const next = [...DATA.entries.slice(from + 1), ...DATA.entries.slice(0, from + 1)].find(e => !finished(e.key))
+  if (next) go(next.key); else say('Every entry is answered. Save your answers to a file.')
+}
+$('search').oninput = search
+$('save').onclick = () => {
+  if (!state.reviewer) { say('Enter the reviewer name first.'); $('reviewer').focus(); return }
+  const link = make('a', '', { href: URL.createObjectURL(new Blob(['\ufeff' + toCsv()], { type: 'text/csv' })), download: 'rubric_links.csv' })
+  link.click(); setTimeout(() => URL.revokeObjectURL(link.href), 1000); unsaved = false; say('')
+}
+$('open').onclick = () => $('file').click()
+$('file').onchange = async event => {
+  const file = event.target.files[0]; event.target.value = ''
+  if (!file) return
+  try {
+    const opened = fromCsv(await file.text())
+    if (Object.keys(state.answers).length && !confirm('Replace the answers on this page with the ones in this file?')) return
+    state.answers = opened.answers; state.reviewer = opened.reviewer; $('reviewer').value = opened.reviewer
+    unsaved = false; store(); say(''); draw(false)
+  } catch (error) { say(error.message) }
+}
+window.addEventListener('beforeunload', event => { if (unsaved) { event.preventDefault(); event.returnValue = 'unsaved' } })
+window.addEventListener('storage', event => { if (event.key === KEY) say('This page is open in another tab. Use only one, or answers can be lost.') })
+document.addEventListener('keydown', event => {
+  if (/INPUT|TEXTAREA|SELECT/.test(event.target.tagName) || event.metaKey || event.ctrlKey || event.altKey) return
+  if (event.key === 'n') step(1)
+  if (event.key === 'p') step(-1)
+  const box = event.target.closest('.card[data-key]'), relation = RELATIONS[Number(event.key) - 1]
+  if (box && relation) setRelation(box.dataset.key, relation[0])
+})
+
+try { const saved = JSON.parse(localStorage.getItem(KEY)); if (saved?.answers) state = { ...state, ...saved } } catch { say('Earlier answers on this computer could not be read. Open your saved file if you have one.') }
+if (!byKey.has(state.at)) state.at = DATA.entries[0].key
+$('reviewer').value = state.reviewer
+$('jump').append(...DATA.entries.map(entry => make('option', entry.path, { value: entry.key })))
+draw(false)
+</script>
+</body>
+</html>

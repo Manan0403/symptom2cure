@@ -37,13 +37,15 @@ def read_csv(path: Path) -> list[dict]:
 
 def select_scope(rubrics: list[dict], scope: dict) -> list[dict]:
     sections = scope["sections"]
-    stems = {r["source_page"].removesuffix(".htm") for r in rubrics}
+    # `chapter` is the section, whichever page it was printed on: long sections continue on
+    # respiratory2.htm, respiratory3.htm and so on.
+    stems = {r["chapter"] for r in rubrics}
     missing = set(sections) - stems
     if missing:
         raise ValueError("Scope section stems missing from parser output: " + ", ".join(sorted(missing)))
     mains: dict[str, set[str]] = {}
     for row in rubrics:
-        stem = row["source_page"].removesuffix(".htm")
+        stem = row["chapter"]
         if row["depth"] == "1":
             mains.setdefault(stem, set()).add(row["main_key"])
     errors = []
@@ -56,7 +58,7 @@ def select_scope(rubrics: list[dict], scope: dict) -> list[dict]:
         raise ValueError("Invalid curated scope:\n  " + "\n  ".join(errors))
     selected = []
     for row in rubrics:
-        stem = row["source_page"].removesuffix(".htm")
+        stem = row["chapter"]
         config = sections.get(stem)
         if not config:
             continue
