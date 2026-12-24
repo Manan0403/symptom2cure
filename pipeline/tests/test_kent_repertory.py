@@ -177,9 +177,9 @@ def test_matches_legacy_csv_on_the_four_legacy_chapters():
     ours = {r.path: dict((alias_norm(a), g) for a, g in r.remedies)
             for r in res.rubrics if r.chapter in chapters}
 
-    leg = {r["rubric_id"]: r for r in csv.DictReader((ROOT / "rubrics_rows.csv").open(encoding="utf-8"))}
+    leg = {r["rubric_id"]: r for r in csv.DictReader((ROOT / "data" / "legacy" / "rubrics_rows.csv").open(encoding="utf-8"))}
     rem = {r["remedy_id"]: r["abbreviation"]
-           for r in csv.DictReader((ROOT / "remedies_rows.csv").open(encoding="utf-8"))}
+           for r in csv.DictReader((ROOT / "data" / "legacy" / "remedies_rows.csv").open(encoding="utf-8"))}
 
     def path(i):
         parts = []
@@ -191,7 +191,7 @@ def test_matches_legacy_csv_on_the_four_legacy_chapters():
     legacy = defaultdict(dict)
     for i in leg:
         legacy[path(i)]
-    for m in csv.DictReader((ROOT / "rubric_remedies_rows-v2.csv").open(encoding="utf-8")):
+    for m in csv.DictReader((ROOT / "data" / "legacy" / "rubric_remedies_rows-v2.csv").open(encoding="utf-8")):
         if m["rubric_id"] in leg:
             legacy[path(m["rubric_id"])][alias_norm(rem[m["remedy_id"]])] = 4 - int(m["grade"])
 

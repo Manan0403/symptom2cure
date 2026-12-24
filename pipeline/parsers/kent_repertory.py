@@ -10,7 +10,7 @@ Output (all chapters; the loader applies kent_scope.yaml):
 
 Run:   python3 -m pipeline.parsers.kent_repertory
 
-Source format: "Symptom2Cure — Data Source Specification.md" §2. In short:
+Source format: "docs/data-source-specification.md" §2. In short:
   * all content pages are ONE stream; `<dir>` nesting gives the hierarchy (base depth 2 = main rubric)
   * output hierarchy: depth 0 = the chapter itself (e.g. "VERTIGO", carrying chapter-wide remedies),
     depth 1 = main rubrics (e.g. "PAIN, headache in general"), depth 2+ = sub-rubrics

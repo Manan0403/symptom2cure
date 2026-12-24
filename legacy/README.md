@@ -12,7 +12,7 @@ same time. To try the old prototype anyway:
 
 ```bash
 pip install streamlit matplotlib
-streamlit run legacy/app.py      # from the repo root, where the CSVs are
+streamlit run legacy/app.py      # from the repo root; reads data/legacy/*.csv
 ```
 
 Do not add new code here. If something in these files is still useful, port it into

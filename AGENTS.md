@@ -23,12 +23,12 @@ team's **BHMS doctor** — agents prepare review files, never decide these thems
 | Doc | Use it for |
 |---|---|
 | `AGENTS.md` (this file) | Current state, conventions, gotchas, how to work |
-| `Symptom2Cure — Expansion Implementation Plan v2.md` | **The plan: phases, task IDs, acceptance criteria.** Pick tasks from here. |
-| `Symptom2Cure — Data Source Specification.md` | Exact HTML structure of every homeoint.org source and how to parse it |
-| `Symptom2Cure — Rules Document.md` | Engineering rules (layering, TypeScript, API versioning, validation) |
-| `Symptom2Cure — Architecture Document.md` | Original architecture baseline |
-| `Symptom2Cure — Product Requirements Document v1.1.md` | Original product scope |
-| `Symptom2Cure — Design System & UI-UX Guidelines.md` | UX principles (see §6 below for which colour tokens win) |
+| `docs/expansion-plan-v2.md` | **The plan: phases, task IDs, acceptance criteria.** Pick tasks from here. |
+| `docs/data-source-specification.md` | Exact HTML structure of every homeoint.org source and how to parse it |
+| `docs/engineering-rules.md` | Engineering rules (layering, TypeScript, API versioning, validation) |
+| `docs/architecture.md` | Original architecture baseline |
+| `docs/product-requirements-v1.1.md` | Original product scope |
+| `docs/design-system.md` | UX principles (see §6 below for which colour tokens win) |
 
 If the plan and an older doc disagree, **the Expansion Plan v2 wins** for anything it covers.
 
@@ -50,6 +50,8 @@ db/migrations/   001–004 applied to Supabase, including rubric parent, path to
                  Never edit an applied file; add NNN_next.sql instead.
 db/apply.py      applies pending migrations (reads SUPABASE_DB_URL from env or .env)
 server.py        3-line shim so `uvicorn server:app` still works — add nothing here
+docs/            the plan and all specifications (table in §2)
+data/legacy/     the team's first CSV extract, kept only for the parser regression test and benchmark
 legacy/          retired Streamlit prototype (app.py, engine.py) — reference only, never import
 frontend/        React 18 + Vite 6 + Tailwind 3; React Router and TS config added;
                  `src/lib/api/client.ts` calls the versioned new-schema API and coalesces duplicate
@@ -139,6 +141,7 @@ pipeline/tests/fixtures/          # saved HTML snapshots used by parser tests
 db/migrations/NNN_name.sql        # plain SQL, applied in order
 data/raw/                         # downloaded HTML cache — GITIGNORED
 data/processed/                   # generated CSV/JSONL — reproducible, may be gitignored
+data/legacy/                      # original CSV extract — test baseline only, never edit
 data/curated/                     # HUMAN-REVIEWED files — COMMITTED, never auto-overwritten
 frontend/src/features/{repertory, analysis, materia-medica, concordance-review}/
 frontend/src/lib/api/             # typed API client; components never call fetch() directly

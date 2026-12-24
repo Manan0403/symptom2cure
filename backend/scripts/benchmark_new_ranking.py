@@ -71,10 +71,10 @@ def main(argv=None) -> int:
     if args.limit < 1:
         parser.error("--limit must be positive")
 
-    legacy_rubrics = read_rows(ROOT / "rubrics_rows.csv")
+    legacy_rubrics = read_rows(ROOT / "data" / "legacy" / "rubrics_rows.csv")
     legacy_remedies = {int(row["remedy_id"]): row["abbreviation"]
-                       for row in read_rows(ROOT / "remedies_rows.csv")}
-    legacy_links = read_rows(ROOT / "rubric_remedies_rows-v2.csv")
+                       for row in read_rows(ROOT / "data" / "legacy" / "remedies_rows.csv")}
+    legacy_links = read_rows(ROOT / "data" / "legacy" / "rubric_remedies_rows-v2.csv")
     old_paths = legacy_paths(legacy_rubrics)
     old_id_by_key = {"KENT|" + stable_path(path): rubric_id
                      for rubric_id, path in old_paths.items()}
