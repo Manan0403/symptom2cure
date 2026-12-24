@@ -16,7 +16,7 @@ Usage (from the repository root):
 Re-running is safe: pages already in the cache are not downloaded again (use --refresh to
 force). Only the Python standard library is used, so no pip install is needed.
 
-Source structures are documented in "Symptom2Cure — Data Source Specification.md".
+Source structures are documented in "docs/data-source-specification.md".
 """
 
 from __future__ import annotations

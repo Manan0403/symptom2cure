@@ -6,7 +6,7 @@
 **Date:** 29 October 2026 (v2.1: MakerFest date fixed at first week of December 2026; a BHMS doctor is the domain reviewer; Kent scope approved and committed as `data/curated/*.yaml`)  
 **Deadline:** feature freeze **Thu 26 Nov 2026**, demo-ready **Mon 30 Nov 2026**  
 **Audience:** Development team, faculty advisor, and every AI coding agent working on the repo  
-**Read first:** `AGENTS.md` (conventions), `Symptom2Cure — Data Source Specification.md` (source formats)
+**Read first:** `AGENTS.md` (conventions), `docs/data-source-specification.md` (source formats)
 
 ---
 
@@ -809,3 +809,6 @@ Append-only. Format: `YYYY-MM-DD · who · finding/decision · impact`.
   Also confirm who made the 1,077 alias decisions signed "Dr. AI (BHMS)" · P2.2, P3.3
 - 2026-12-24 · Claude · `concordance_scope.yaml` selects about 6,479 Kent rubrics against the
   400 cap (about 3,450 at depth 1, 64 at depth 0), so it must be trimmed with the doctor · P4.2
+- 2026-12-24 · Claude · Repo restructured: long documents moved to `docs/` with short names, the old
+  root CSVs to `data/legacy/`, the Streamlit prototype to `legacy/`. `requirements*.txt`,
+  `pytest.ini` and `server.py` stay in the root because setup, tests and CI expect them there

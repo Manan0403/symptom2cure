@@ -26,6 +26,9 @@ A study and reference tool for exploring repertory rubrics and comparing remedy 
 ├── pipeline/                     # Offline data pipeline (fetch → parse → load)
 │   └── fetch/homeoint.py         # Downloads source books into data/raw/ (not committed)
 ├── data/curated/                 # Human-reviewed scope & mapping files (committed)
+├── data/legacy/                  # First CSV extract, used only as a test baseline
+├── db/                           # SQL migrations and the script that applies them
+├── docs/                         # Expansion plan, specifications and design documents
 ├── frontend/                     # React + Vite + Tailwind CSS Frontend
 │   ├── src/                      # Source code (Components, App, CSS)
 │   ├── index.html                # Entry HTML

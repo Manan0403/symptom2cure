@@ -1,7 +1,7 @@
 # pipeline/
 
 Offline data pipeline: `fetch → parse → normalize → validate → load` (see
-`Symptom2Cure — Expansion Implementation Plan v2.md` §3 and `AGENTS.md`).
+`docs/expansion-plan-v2.md` §3 and `AGENTS.md`).
 
 | Folder | Status | Purpose |
 |---|---|---|

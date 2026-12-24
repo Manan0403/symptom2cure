@@ -4,7 +4,7 @@
 **Version:** 1.0  
 **Date:** 29 October 2026  
 **Audience:** Pipeline developers and AI coding agents writing parsers  
-**Companion docs:** `AGENTS.md`, `Symptom2Cure — Expansion Implementation Plan v2.md`
+**Companion docs:** `AGENTS.md`, `docs/expansion-plan-v2.md`
 
 Everything below was checked by fetching the live pages on 29 Oct 2026. If a page differs from
 what is described here, **record it in the plan's Decisions & Discoveries log** and update this doc.
@@ -101,7 +101,7 @@ what is described here, **record it in the plan's Decisions & Discoveries log** 
 
 ## 2.4 Regression test (mandatory)
 
-The legacy CSVs in the repo (`rubrics_rows.csv`, `rubric_remedies_rows-v2.csv`, updated 28 Oct
+The legacy CSVs in `data/legacy/` (`rubrics_rows.csv`, `rubric_remedies_rows-v2.csv`, updated 28 Oct
 2026) were produced from this source with **inverted grades** (1 = strongest). They cover
 HEARING, COUGH, CHILL and FEVER (2,852 rubrics, 23,149 links). The new parser, restricted to those
 four chapters, must reproduce them after conversion `new = 4 - old` (compare by full rubric path

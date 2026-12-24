@@ -33,11 +33,11 @@ class HomeopathicEngine:
         mappings_path = '/workspace/artifacts/rubric_remedies_rows-v2.csv'
         
         if not os.path.exists(rubrics_path):
-            rubrics_path = './rubrics_rows.csv'
+            rubrics_path = './data/legacy/rubrics_rows.csv'
         if not os.path.exists(remedies_path):
-            remedies_path = './remedies_rows.csv'
+            remedies_path = './data/legacy/remedies_rows.csv'
         if not os.path.exists(mappings_path):
-            mappings_path = './rubric_remedies_rows-v2.csv'
+            mappings_path = './data/legacy/rubric_remedies_rows-v2.csv'
             
         self.rubrics = pd.read_csv(rubrics_path)
         self.remedies = pd.read_csv(remedies_path)
