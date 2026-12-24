@@ -91,7 +91,7 @@ export default function MateriaMedicaSearchPage() {
           </Link>
           <div className="flex shrink-0 items-center gap-2">
             <Link to="/cases" className="rounded-lg border border-archival bg-paper-100 px-3 py-2 text-xs font-medium hover:bg-paper-200">Case records</Link>
-            <Link to="/" className="rounded-lg border border-sage bg-sage px-3 py-2 text-xs font-medium text-paper-50 hover:bg-sage-hover">Return to active case</Link>
+            <Link to="/repertory" className="rounded-lg border border-sage bg-sage px-3 py-2 text-xs font-medium text-paper-50 hover:bg-sage-hover">Return to active case</Link>
           </div>
         </div>
       </header>

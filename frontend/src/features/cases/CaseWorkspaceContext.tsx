@@ -1,7 +1,11 @@
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import type { RepertorizationResult, SelectedRubric } from '../../lib/api/client'
 
-const STORAGE_KEY = 'symptom2cure.case-workspace.v1'
+// Practitioners keep the original key, so cases saved before the two pathways still open.
+export const CASE_STORAGE_KEYS = {
+  practice: 'symptom2cure.case-workspace.v1',
+  learning: 'symptom2cure.case-workspace.learning.v1',
+}
 
 /** Natural grade order in every repertory: a higher grade is stronger evidence. */
 export const DEFAULT_GRADE_WEIGHTS: Record<number, number> = { 1: 1, 2: 2, 3: 3 }
@@ -53,6 +57,12 @@ interface CaseWorkspaceValue extends WorkspaceState {
   saveActiveCase: () => boolean
   createCase: () => void
   openCase: (caseId: string) => void
+  /** Saves the working case first. Returns false, and changes nothing, if it cannot be saved or the case is missing. */
+  switchCase: (caseId: string) => boolean
+  /** Adds these cases, or puts them back, matching by id. Every other case stays as it is. */
+  replaceCases: (rows: PatientCase[]) => void
+  /** The browser refused to save, so changes are lost when the page closes. */
+  storageFailed: boolean
 }
 
 const CaseWorkspaceContext = createContext<CaseWorkspaceValue | null>(null)
@@ -68,7 +78,7 @@ function nextPatientCode(cases: PatientCase[]) {
   return `P-${String(sequence).padStart(4, '0')}`
 }
 
-function newCase(patientCode = 'P-0001'): PatientCase {
+export function newCase(patientCode = 'P-0001'): PatientCase {
   const now = new Date().toISOString()
   return {
     id: newId(),
@@ -94,9 +104,14 @@ function repairLegacyWeights(row: PatientCase): PatientCase {
   return { ...row, weights: { ...DEFAULT_GRADE_WEIGHTS }, resultsData: null }
 }
 
-function readWorkspace(): WorkspaceState {
+/** True when the working case holds something that would be lost by opening another one. */
+export function hasCaseWork(row: PatientCase) {
+  return Boolean(row.caseLabel !== 'Working case' || row.age.trim() || row.preferredLanguage.trim() || row.occupation.trim() || row.history.length || row.basket.length)
+}
+
+function readWorkspace(storageKey: string): WorkspaceState {
   try {
-    const saved = window.localStorage.getItem(STORAGE_KEY)
+    const saved = window.localStorage.getItem(storageKey)
     if (saved) {
       const parsed = JSON.parse(saved) as Partial<WorkspaceState>
       if (parsed.activeCase && Array.isArray(parsed.savedCases)) {
@@ -112,16 +127,19 @@ function readWorkspace(): WorkspaceState {
   return { activeCase: newCase(), savedCases: [] }
 }
 
-export function CaseWorkspaceProvider({ children }: { children: ReactNode }) {
-  const [workspace, setWorkspace] = useState<WorkspaceState>(readWorkspace)
+export function CaseWorkspaceProvider({ storageKey, children }: { storageKey: string; children: ReactNode }) {
+  const [workspace, setWorkspace] = useState<WorkspaceState>(() => readWorkspace(storageKey))
+  const [storageFailed, setStorageFailed] = useState(false)
 
   useEffect(() => {
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(workspace))
+      window.localStorage.setItem(storageKey, JSON.stringify(workspace))
+      setStorageFailed(false)
     } catch {
       // The active React state still works if storage is full or disabled.
+      setStorageFailed(true)
     }
-  }, [workspace])
+  }, [workspace, storageKey])
 
   const updateActiveCase = (updater: CaseUpdater) => {
     setWorkspace((current) => {
@@ -154,7 +172,23 @@ export function CaseWorkspaceProvider({ children }: { children: ReactNode }) {
     return selected ? { ...current, activeCase: selected } : current
   })
 
-  const value = useMemo(() => ({ ...workspace, updateActiveCase, saveActiveCase, createCase, openCase }), [workspace])
+  const switchCase = (caseId: string) => {
+    if (workspace.activeCase.id === caseId) return true
+    if (!workspace.savedCases.some((row) => row.id === caseId)) return false
+    if (hasCaseWork(workspace.activeCase) && !saveActiveCase()) return false
+    openCase(caseId)
+    return true
+  }
+
+  const replaceCases = useCallback((rows: PatientCase[]) => setWorkspace((current) => {
+    const replacement = new Map(rows.map((row) => [row.id, row]))
+    return {
+      activeCase: replacement.get(current.activeCase.id) ?? current.activeCase,
+      savedCases: [...current.savedCases.filter((row) => !replacement.has(row.id)), ...rows],
+    }
+  }), [])
+
+  const value = useMemo(() => ({ ...workspace, storageFailed, updateActiveCase, saveActiveCase, createCase, openCase, switchCase, replaceCases }), [workspace, storageFailed, replaceCases])
   return <CaseWorkspaceContext.Provider value={value}>{children}</CaseWorkspaceContext.Provider>
 }
 

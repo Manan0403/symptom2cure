@@ -7,15 +7,33 @@ import MateriaMedicaPage from './pages/MateriaMedicaPage'
 import MateriaMedicaSearchPage from './pages/MateriaMedicaSearchPage'
 import MateriaMedicaComparePage from './pages/MateriaMedicaComparePage'
 import CaseRecordsPage from './pages/CaseRecordsPage'
-import { CaseWorkspaceProvider } from './features/cases/CaseWorkspaceContext'
+import LearnPage from './pages/LearnPage'
+import WelcomePage from './pages/WelcomePage'
+import ClinicLayout from './features/clinic/ClinicLayout'
+import QueuePage from './features/clinic/queue/QueuePage'
+import { PathwayProvider, usePathway } from './features/pathway/PathwayContext'
+import PathwayRoute from './features/pathway/PathwayRoute'
+import { CASE_STORAGE_KEYS, CaseWorkspaceProvider } from './features/cases/CaseWorkspaceContext'
 import './index.css'
+
+// Each side has its own case storage. The key remounts the workspace so cases never carry over.
+function PathwayWorkspace({ children }) {
+  const { pathway } = usePathway()
+  const side = pathway ?? 'practice'
+  return <CaseWorkspaceProvider key={side} storageKey={CASE_STORAGE_KEYS[side]}>{children}</CaseWorkspaceProvider>
+}
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <BrowserRouter>
-      <CaseWorkspaceProvider>
+      <PathwayProvider><PathwayWorkspace>
         <Routes>
-          <Route path="/" element={<App />} />
+          <Route path="/" element={<WelcomePage />} />
+          <Route path="/repertory" element={<App />} />
+          <Route path="/clinic" element={<PathwayRoute pathway="practice"><ClinicLayout /></PathwayRoute>}>
+            <Route index element={<QueuePage />} />
+          </Route>
+          <Route path="/learn" element={<PathwayRoute pathway="learning"><LearnPage /></PathwayRoute>} />
           <Route path="/cases" element={<CaseRecordsPage />} />
           <Route path="/about" element={<AboutSourcesPage />} />
           <Route path="/materia-medica" element={<MateriaMedicaPage />} />
@@ -25,7 +43,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
           <Route path="/mm/:abbreviation" element={<MateriaMedicaPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
-      </CaseWorkspaceProvider>
+      </PathwayWorkspace></PathwayProvider>
     </BrowserRouter>
   </React.StrictMode>,
 )
