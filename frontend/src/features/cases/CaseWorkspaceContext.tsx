@@ -3,6 +3,9 @@ import type { RepertorizationResult, SelectedRubric } from '../../lib/api/client
 
 const STORAGE_KEY = 'symptom2cure.case-workspace.v1'
 
+/** Natural grade order in every repertory: a higher grade is stronger evidence. */
+export const DEFAULT_GRADE_WEIGHTS: Record<number, number> = { 1: 1, 2: 2, 3: 3 }
+
 export interface CaseHistoryEntry {
   id: string
   createdAt: string
@@ -77,11 +80,18 @@ function newCase(patientCode = 'P-0001'): PatientCase {
     createdAt: now,
     updatedAt: now,
     repertoryCode: 'KENT',
-    weights: { 1: 3, 2: 2, 3: 1 },
+    weights: { ...DEFAULT_GRADE_WEIGHTS },
     basket: [],
     resultsData: null,
     history: [],
   }
+}
+
+/** Older saved cases hold the legacy inverted default, so their weights and ranking are wrong. */
+function repairLegacyWeights(row: PatientCase): PatientCase {
+  const { weights } = row
+  if (weights?.[1] !== 3 || weights[2] !== 2 || weights[3] !== 1) return row
+  return { ...row, weights: { ...DEFAULT_GRADE_WEIGHTS }, resultsData: null }
 }
 
 function readWorkspace(): WorkspaceState {
@@ -90,9 +100,9 @@ function readWorkspace(): WorkspaceState {
     if (saved) {
       const parsed = JSON.parse(saved) as Partial<WorkspaceState>
       if (parsed.activeCase && Array.isArray(parsed.savedCases)) {
-        const activeCase = { ...parsed.activeCase, preferredLanguage: parsed.activeCase.preferredLanguage ?? '', occupation: parsed.activeCase.occupation ?? '' }
+        const activeCase = { ...repairLegacyWeights(parsed.activeCase), preferredLanguage: parsed.activeCase.preferredLanguage ?? '', occupation: parsed.activeCase.occupation ?? '' }
         if (!activeCase.patientCode) activeCase.patientCode = nextPatientCode(parsed.savedCases)
-        const savedCases = parsed.savedCases.map((row) => ({ ...row, preferredLanguage: row.preferredLanguage ?? '', occupation: row.occupation ?? '' }))
+        const savedCases = parsed.savedCases.map((row) => ({ ...repairLegacyWeights(row), preferredLanguage: row.preferredLanguage ?? '', occupation: row.occupation ?? '' }))
         return { activeCase, savedCases }
       }
     }

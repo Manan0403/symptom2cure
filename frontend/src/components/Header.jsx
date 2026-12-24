@@ -1,3 +1,4 @@
+import { DEFAULT_GRADE_WEIGHTS } from '../features/cases/CaseWorkspaceContext'
 import React, { useState } from 'react'
 import { Search, Database, Sliders, Sparkles, BookOpen, RefreshCw } from 'lucide-react'
 import { Link } from 'react-router-dom'
@@ -99,10 +100,10 @@ export default function Header({
                   <div className="flex items-center justify-between pb-2 border-b border-archival mb-3">
                     <span className="font-serif font-semibold text-ink text-sm">Grade Intensity Multipliers</span>
                     <button 
-                      onClick={() => onUpdateWeights(gradeMax === 2 ? { 1: 1, 2: 2, 3: 3 } : { 1: 3, 2: 2, 3: 1 })}
+                      onClick={() => onUpdateWeights({ ...DEFAULT_GRADE_WEIGHTS })}
                       className="text-[10px] text-sage hover:underline font-mono"
                     >
-                      Reset ({gradeMax === 2 ? '1:2' : '3:2:1'})
+                      Reset ({gradeMax === 2 ? '1:2' : '1:2:3'})
                     </button>
                   </div>
                   

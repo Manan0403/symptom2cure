@@ -8,7 +8,7 @@ import MateriaMedicaDrawer from './components/MateriaMedicaDrawer'
 import OmniSearchModal from './components/OmniSearchModal'
 import DatabaseModal from './components/DatabaseModal'
 import { api } from './lib/api/client'
-import { useCaseWorkspace } from './features/cases/CaseWorkspaceContext'
+import { DEFAULT_GRADE_WEIGHTS, useCaseWorkspace } from './features/cases/CaseWorkspaceContext'
 import { Link } from 'react-router-dom'
 import { Sparkles, BookOpen, Layers, Info } from 'lucide-react'
 
@@ -130,7 +130,7 @@ export default function App() {
     setBasket([])
     setResultsData(null)
     setRepertoryCode(code)
-    setWeights(code === 'KENT' ? { 1: 3, 2: 2, 3: 1 } : { 1: 1, 2: 2, 3: 3 })
+    setWeights({ ...DEFAULT_GRADE_WEIGHTS })
   }
   const repertoryTitle = repertoryCode === 'KENT' ? 'Kent' : 'Boericke Repertory'
 
