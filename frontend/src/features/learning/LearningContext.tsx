@@ -1,0 +1,88 @@
+import { createContext, useContext, useMemo, useRef, useState, type ReactNode } from 'react'
+import type { SelectedRubric } from '../../lib/api/client'
+
+const STORAGE_KEY = 'symptom2cure.learning.v1'
+
+export interface GuidedProgress {
+  step: number
+  picks: SelectedRubric[]
+  /** Stays true when the learner starts again. */
+  finished: boolean
+}
+
+export interface LearningState {
+  version: 1
+  guided: GuidedProgress
+}
+
+export const GUIDED_START: GuidedProgress = { step: 0, picks: [], finished: false }
+const EMPTY: LearningState = { version: 1, guided: GUIDED_START }
+
+export type LearningProblem = 'unreadable' | 'not-saved' | null
+
+interface LearningValue extends LearningState {
+  problem: LearningProblem
+  updateGuided: (updater: (current: GuidedProgress) => Partial<GuidedProgress>) => void
+}
+
+const LearningContext = createContext<LearningValue | null>(null)
+
+const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value)
+
+const isRubric = (value: unknown): value is SelectedRubric =>
+  isRecord(value) && Number.isInteger(value.rubric_id) && typeof value.name === 'string' && typeof value.path === 'string'
+
+const readPicks = (value: unknown): SelectedRubric[] => Array.isArray(value) ? value.filter(isRubric) : []
+
+function readGuided(value: unknown): GuidedProgress {
+  if (!isRecord(value)) return GUIDED_START
+  const picks = readPicks(value.picks)
+  const saved = typeof value.step === 'number' && Number.isInteger(value.step) ? Math.min(Math.max(value.step, 0), 4) : 0
+  // The ranking steps need both rubrics.
+  return { step: saved > 2 && picks.length < 2 ? 1 : saved, picks, finished: value.finished === true }
+}
+
+function readLearning(): { state: LearningState; problem: LearningProblem } {
+  try {
+    const saved = window.localStorage.getItem(STORAGE_KEY)
+    if (!saved) return { state: EMPTY, problem: null }
+    const parsed: unknown = JSON.parse(saved)
+    if (!isRecord(parsed) || parsed.version !== 1) return { state: EMPTY, problem: 'unreadable' }
+    return { state: { version: 1, guided: readGuided(parsed.guided) }, problem: null }
+  } catch {
+    return { state: EMPTY, problem: 'unreadable' }
+  }
+}
+
+/** Practice progress. It has its own storage name, so it never mixes with free-study or clinic cases. */
+export function LearningProvider({ children }: { children: ReactNode }) {
+  const [initial] = useState(readLearning)
+  const [state, setState] = useState(initial.state)
+  const [problem, setProblem] = useState(initial.problem)
+  const latest = useRef(initial.state)
+
+  const value = useMemo(() => {
+    // Saved only when something changes, so unreadable saved data is not overwritten just by opening the page.
+    const update = (updater: (current: LearningState) => LearningState) => {
+      latest.current = updater(latest.current)
+      setState(latest.current)
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(latest.current))
+        setProblem(null)
+      } catch {
+        setProblem('not-saved')
+      }
+    }
+    const updateGuided: LearningValue['updateGuided'] = (updater) =>
+      update((current) => ({ ...current, guided: { ...current.guided, ...updater(current.guided) } }))
+    return { ...state, problem, updateGuided }
+  }, [state, problem])
+
+  return <LearningContext.Provider value={value}>{children}</LearningContext.Provider>
+}
+
+export function useLearning() {
+  const value = useContext(LearningContext)
+  if (!value) throw new Error('useLearning must be used inside LearningProvider')
+  return value
+}
