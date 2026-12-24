@@ -62,6 +62,56 @@ export interface RepertorizationResult {
   weights_used?: Record<string, number>
 }
 
+export interface AnalysisRubricInput {
+  rubric_id: number
+  /** 1 to 4. The points a rubric gives are multiplied by this. */
+  importance: number
+  /** A remedy that does not cover this rubric is left out. */
+  eliminative: boolean
+}
+
+export interface AnalysisRubric extends AnalysisRubricInput {
+  path: string
+  repertory: string
+  /** The same symptom in another book, checked by a person. */
+  equivalents: { rubric_id: number; repertory: string; path: string }[]
+}
+
+export interface AnalysisEvidence {
+  rubric_id: number
+  grade: number
+  grade_max: number
+}
+
+export interface AnalysisCell {
+  rubric_id: number
+  evidence: Record<string, AnalysisEvidence>
+  base: number
+  agree: number
+  s: number
+}
+
+export interface AnalysisRemedy {
+  remedy: { remedy_id: number; abbrev: string; full_name: string }
+  coverage: number
+  coverage_total: number
+  score: number
+  agreement_avg: number
+  /** Only the rubrics that this remedy covers. */
+  per_rubric: AnalysisCell[]
+  has_mm: string[]
+}
+
+export interface AnalysisResult {
+  repertories: string[]
+  repertory_weights: Record<string, number>
+  agreement_bonus: number
+  rubrics: AnalysisRubric[]
+  /** Pairs of chosen rubrics that are the same symptom in two books. */
+  overlaps: [number, number][]
+  remedies: AnalysisRemedy[]
+}
+
 export interface RemedyDetails {
   remedy_id: number
   abbreviation: string
@@ -159,10 +209,16 @@ export interface MMCompareRow {
   ordinal: number | null
 }
 
+export class ApiError extends Error {
+  constructor(readonly status: number) {
+    super(`API request failed (${status})`)
+  }
+}
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(path, init)
   if (!response.ok) {
-    throw new Error(`API request failed (${response.status})`)
+    throw new ApiError(response.status)
   }
   return (await response.json()) as T
 }
@@ -192,6 +248,12 @@ export const api = {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ rubric_ids: rubricIds, weights }),
+    }),
+  analyse: (rubrics: AnalysisRubricInput[], repertories: string[]) =>
+    request<AnalysisResult>('/api/v1/analysis', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ mode: 'combined', repertories, rubrics }),
     }),
   remedy: (remedyId: number, code = 'KENT') =>
     get<RemedyDetails>(`/api/v1/repertories/${encodeURIComponent(code)}/remedies/${remedyId}`),

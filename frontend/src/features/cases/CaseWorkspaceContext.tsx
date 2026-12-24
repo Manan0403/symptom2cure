@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import type { RepertorizationResult, SelectedRubric } from '../../lib/api/client'
+import type { CombinedSetup } from '../analysis/combinedCase'
 
 // Practitioners keep the original key, so cases saved before the two pathways still open.
 export const CASE_STORAGE_KEYS = {
@@ -45,6 +46,8 @@ export interface PatientCase {
   basket: SelectedRubric[]
   resultsData: RepertorizationResult | null
   history: CaseHistoryEntry[]
+  /** Settings of the combined ranking. Missing until it is first used, and on older cases. */
+  combined?: CombinedSetup
 }
 
 interface WorkspaceState {
@@ -110,7 +113,7 @@ function repairLegacyWeights(row: PatientCase): PatientCase {
 
 /** True when the working case holds something that would be lost by opening another one. */
 export function hasCaseWork(row: PatientCase) {
-  return Boolean(row.caseLabel !== 'Working case' || row.age.trim() || row.preferredLanguage.trim() || row.occupation.trim() || row.history.length || row.basket.length)
+  return Boolean(row.caseLabel !== 'Working case' || row.age.trim() || row.preferredLanguage.trim() || row.occupation.trim() || row.history.length || row.basket.length || row.combined?.otherRubrics.length)
 }
 
 function readWorkspace(storageKey: string): WorkspaceState {
