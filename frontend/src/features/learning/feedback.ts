@@ -6,19 +6,28 @@ export interface Feedback {
   /** Not found, but a broader or narrower rubric in the same branch was chosen. */
   close: { expected: ExpectedRubric; picks: SelectedRubric[] }[]
   missed: ExpectedRubric[]
-  /** `near` is a sample rubric in the same branch, which the learner also chose. */
-  extra: { pick: SelectedRubric; near?: ExpectedRubric }[]
+  /**
+   * `near` is a sample rubric in the same branch, which the learner also chose. `opposite` is one that
+   * this rubric contradicts. `covers` counts the sample rubrics below a rubric too broad to be close to any one.
+   */
+  extra: { pick: SelectedRubric; near?: ExpectedRubric; opposite?: ExpectedRubric; covers?: number }[]
 }
 
 const SEPARATOR = ' > '
 const isInside = (path: string, branch: string) => path.startsWith(branch + SEPARATOR)
 const isSameBranch = (a: string, b: string) => isInside(a, b) || isInside(b, a)
 
+/** "amel." directly under a trigger, or "do not amel." under a relief, says the reverse of the rubric above it. */
+const isOpposite = (pickPath: string, samplePath: string) =>
+  isInside(pickPath, samplePath) && /^(do not )?amel\.$/.test(pickPath.slice(samplePath.length + SEPARATOR.length))
+
 /** Compares by full path, because Kent has some paths twice and ids can change when the data is loaded again. */
 export function compareWithSample(picks: SelectedRubric[], expected: ExpectedRubric[]): Feedback {
   const result: Feedback = { found: [], close: [], missed: [], extra: [] }
+  const covers = (pick: SelectedRubric) => expected.filter((item) => isInside(item.path, pick.path)).length
   for (const item of expected) {
-    const near = picks.filter((pick) => isSameBranch(pick.path, item.path) && !expected.some((other) => other.path === pick.path))
+    const near = picks.filter((pick) => isSameBranch(pick.path, item.path) && covers(pick) < 2 && !isOpposite(pick.path, item.path)
+      && !expected.some((other) => other.path === pick.path))
     if (picks.some((pick) => pick.path === item.path)) result.found.push(item)
     else if (near.length) result.close.push({ expected: item, picks: near })
     else result.missed.push(item)
@@ -26,7 +35,10 @@ export function compareWithSample(picks: SelectedRubric[], expected: ExpectedRub
   for (const pick of picks) {
     if (expected.some((item) => item.path === pick.path)) continue
     if (result.close.some((row) => row.picks.includes(pick))) continue
-    result.extra.push({ pick, near: result.found.find((item) => isSameBranch(pick.path, item.path)) })
+    const opposite = expected.find((item) => isOpposite(pick.path, item.path))
+    if (opposite) result.extra.push({ pick, opposite })
+    else if (covers(pick) > 1) result.extra.push({ pick, covers: covers(pick) })
+    else result.extra.push({ pick, near: result.found.find((item) => isSameBranch(pick.path, item.path)) })
   }
   return result
 }

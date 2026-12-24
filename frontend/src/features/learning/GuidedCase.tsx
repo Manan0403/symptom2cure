@@ -1,4 +1,4 @@
-import { type ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { GUIDED_CASE, REVIEW_LABEL } from './cases'
 import ChosenRubrics from './ChosenRubrics'
@@ -12,10 +12,14 @@ const STEPS = ['Read the story', 'Find the first rubric', 'Find the second rubri
 
 export default function GuidedCase() {
   const { guided: { step, picks }, updateGuided } = useLearning()
+  const [scoresShown, setScoresShown] = useState(false)
   const heading = useFocusOnChange(step)
   const has = (index: number) => picks.some((row) => row.path === GUIDED_CASE.expected[index].path)
   const others = picks.filter((row) => !GUIDED_CASE.expected.some((item) => item.path === row.path))
-  const goTo = (next: number) => updateGuided(() => ({ step: next }))
+  const goTo = (next: number) => {
+    setScoresShown(false)
+    updateGuided(() => ({ step: next }))
+  }
 
   const picker = (
     <RubricPicker picks={picks}
@@ -79,9 +83,9 @@ export default function GuidedCase() {
     body = (
       <>
         <p className="max-w-2xl">Each remedy has a <strong>grade</strong> under each rubric: how strongly Kent marked it there. Follow one line below from left to right to see its grades add up to its score.</p>
-        <div className="mt-5"><Ranking picks={picks} /></div>
+        <div className="mt-5"><Ranking picks={picks} onRanked={() => setScoresShown(true)} /></div>
         <p className="mt-5 max-w-2xl">Next, a doctor would compare the remedies in a <strong>materia medica</strong>, a book that describes each remedy, before choosing one. The ranking does not choose for you.</p>
-        <Link to="/learn" onClick={() => updateGuided(() => ({ finished: true }))} className={`${primaryButton} mt-5 inline-block`}>Finish the guided case</Link>
+        {scoresShown && <Link to="/learn" onClick={() => updateGuided(() => ({ finished: true }))} className={`${primaryButton} mt-5 inline-block`}>Finish the guided case</Link>}
       </>
     )
   }

@@ -1,4 +1,4 @@
-import { createContext, useContext, useMemo, useRef, useState, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import type { SelectedRubric } from '../../lib/api/client'
 
 const STORAGE_KEY = 'symptom2cure.learning.v1'
@@ -81,6 +81,20 @@ export function LearningProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState(initial.state)
   const [problem, setProblem] = useState(initial.problem)
   const latest = useRef(initial.state)
+
+  // Another tab saved practice. Take it over, so the next change here does not erase it.
+  useEffect(() => {
+    const onStorage = (event: StorageEvent) => {
+      if (event.key !== STORAGE_KEY) return
+      const next = readLearning()
+      if (next.problem) return
+      latest.current = next.state
+      setState(next.state)
+      setProblem(null)
+    }
+    window.addEventListener('storage', onStorage)
+    return () => window.removeEventListener('storage', onStorage)
+  }, [])
 
   const value = useMemo(() => {
     // Saved only when something changes, so unreadable saved data is not overwritten just by opening the page.

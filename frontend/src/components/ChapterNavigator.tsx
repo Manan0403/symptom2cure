@@ -41,8 +41,8 @@ export default function ChapterNavigator({
     } catch (err) {
       console.error('Failed to load chapters:', err)
       setLoadError(
-        "We couldn't load the repertory chapters. Check that the backend server is running " +
-        '(uvicorn on port 8000), then try again.'
+        "We couldn't load the repertory chapters. Check that the backend server is running, " +
+        'then try again.'
       )
       setLoading(false)
     }
@@ -136,7 +136,8 @@ export default function ChapterNavigator({
               value={filterText}
               onChange={(e) => setFilterText(e.target.value)}
               placeholder={`Filter in ${selectedChapter?.name || 'chapter'}...`}
-              className="w-full bg-transparent text-xs text-ink placeholder-ink-subtle focus:outline-none font-sans"
+              aria-label={`Filter in ${selectedChapter?.name || 'chapter'}`}
+              className="w-full rounded bg-transparent focus-visible:ring-2 focus-visible:ring-sage text-xs text-ink placeholder-ink-subtle focus:outline-none font-sans"
             />
           </div>
 

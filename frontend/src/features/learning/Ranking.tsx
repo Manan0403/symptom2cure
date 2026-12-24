@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useState } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 import { api, type RemedyResult, type SelectedRubric } from '../../lib/api/client'
 import { rubricLabel } from '../../lib/rubricPath'
 import { DEFAULT_GRADE_WEIGHTS } from '../cases/CaseWorkspaceContext'
@@ -35,10 +35,12 @@ function ScoreSum({ remedy, picks }: { remedy: RemedyResult; picks: SelectedRubr
 }
 
 /** Ranks the chosen rubrics and shows the grades behind each score. */
-export default function Ranking({ picks }: { picks: SelectedRubric[] }) {
+export default function Ranking({ picks, onRanked }: { picks: SelectedRubric[]; onRanked?: () => void }) {
   const [remedies, setRemedies] = useState<RemedyResult[] | null>(null)
   const [failed, setFailed] = useState(false)
   const [retry, setRetry] = useState(0)
+  const announce = useRef(onRanked)
+  announce.current = onRanked
   const ids = picks.map((row) => row.rubric_id).join(',')
 
   useEffect(() => {
@@ -46,7 +48,11 @@ export default function Ranking({ picks }: { picks: SelectedRubric[] }) {
     setRemedies(null)
     setFailed(false)
     api.repertorize(ids.split(',').map(Number), DEFAULT_GRADE_WEIGHTS, 'KENT')
-      .then((result) => { if (current) setRemedies(result.remedies) })
+      .then((result) => {
+        if (!current) return
+        setRemedies(result.remedies)
+        announce.current?.()
+      })
       .catch(() => { if (current) setFailed(true) })
     return () => { current = false }
   }, [ids, retry])

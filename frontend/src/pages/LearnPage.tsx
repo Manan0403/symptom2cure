@@ -13,7 +13,7 @@ function StorageProblem() {
     <p role="alert" className="mb-6 rounded-xl border border-terracotta-border bg-terracotta-light p-3 text-sm leading-6">
       {problem === 'unreadable'
         ? 'The practice saved in this browser could not be read, so this page starts empty. The saved copy stays untouched until you do something in a case, which replaces it.'
-        : 'This browser could not save your practice, so it will be lost when you close the page. Free up browser storage or leave private browsing, then try again.'}
+        : 'This browser could not save your practice, so it will be lost when you leave these learning pages. Free up browser storage or leave private browsing, then try again.'}
     </p>
   )
 }

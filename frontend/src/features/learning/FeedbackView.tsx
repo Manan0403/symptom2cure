@@ -46,10 +46,14 @@ export default function FeedbackView({ picks, expected }: { picks: SelectedRubri
       {missed.length > 0 && <Group title="Missed">{missed.map((item) => <li key={item.path} className={rowClass}><Sample item={item} /></li>)}</Group>}
       {extra.length > 0 && (
         <Group title="Not in the sample answer">
-          {extra.map(({ pick, near }) => (
+          {extra.map(({ pick, near, opposite, covers }) => (
             <li key={pick.rubric_id} className={rowClass}>
               <p className="break-words font-semibold">{pick.path}</p>
-              <p className="text-ink-muted">{near
+              <p className="text-ink-muted">{opposite
+                ? `This says the opposite of ${opposite.path}. In Kent, “amel.” means made better and “do not amel.” means not made better. Check it against the story.`
+                : covers
+                ? `This is a broad heading above ${covers} of the sample rubrics. The story gives enough detail to choose the more exact rubrics below it.`
+                : near
                 ? `This is close to ${near.path}, which you also chose. ${explainDifference(pick.path, near.path)}`
                 : 'Being outside the sample answer does not make it wrong. Check which words in the story led you to it.'}</p>
             </li>
