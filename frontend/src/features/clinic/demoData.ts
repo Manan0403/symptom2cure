@@ -1,6 +1,6 @@
 import { newCase, type CaseHistoryEntry, type PatientCase } from '../cases/CaseWorkspaceContext'
 import { addDays } from './dates'
-import type { ClinicState } from './types'
+import { highestToken, type ClinicState } from './types'
 
 export const DEMO_CLINIC_NAME = 'Neem Tree Homeopathy Clinic (demo)'
 
@@ -57,11 +57,14 @@ export function withDemoRecords(state: ClinicState, today: string): ClinicState 
     ? [{ id: `${caseIdAt(index)}-today`, caseId: caseIdAt(index), date: today, token: patient.token, reason: patient.complaint, status: 'waiting' as const }]
     : [])
   const others = state.appointments.filter((row) => !isDemoRecord(row))
-  const lastOtherToken = Math.max(0, ...others.filter((row) => row.date === today).map((row) => row.token))
+  // A reset starts the demo numbers again, after any patient who is not part of the demo.
+  const lastOtherToken = highestToken({ appointments: others }, today)
+  const appointments = [...others, ...demo.map((row) => ({ ...row, token: lastOtherToken + row.token }))]
   return {
     ...state,
     demoLoaded: true,
-    appointments: [...others, ...demo.map((row) => ({ ...row, token: lastOtherToken + row.token }))],
+    appointments,
+    lastToken: { date: today, token: highestToken({ appointments }, today) },
     prescriptions: state.prescriptions.filter((row) => !isDemoRecord(row)),
     bills: state.bills.filter((row) => !isDemoRecord(row)),
   }
