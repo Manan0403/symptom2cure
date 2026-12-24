@@ -1,18 +1,38 @@
 import { GraduationCap } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { Navigate, Route, Routes } from 'react-router-dom'
 import PageHeader from '../components/PageHeader'
+import GuidedCase from '../features/learning/GuidedCase'
+import { LearningProvider, useLearning } from '../features/learning/LearningContext'
+import LearnHome from '../features/learning/LearnHome'
+import PracticeCase from '../features/learning/PracticeCase'
 
-/** Learning home. P8.1 and P8.2 add the guided case and the practice cases. */
+function StorageProblem() {
+  const { problem } = useLearning()
+  if (!problem) return null
+  return (
+    <p role="alert" className="mb-6 rounded-xl border border-terracotta-border bg-terracotta-light p-3 text-sm leading-6">
+      {problem === 'unreadable'
+        ? 'The practice saved in this browser could not be read, so this page starts empty. The saved copy stays untouched until you do something in a case, which replaces it.'
+        : 'This browser could not save your practice, so it will be lost when you leave these learning pages. Free up browser storage or leave private browsing, then try again.'}
+    </p>
+  )
+}
+
 export default function LearnPage() {
   return (
-    <div className="min-h-screen bg-paper font-sans text-ink">
-      <PageHeader title="Learn" subtitle="Practice for students and interns" icon={<GraduationCap className="h-5 w-5" />} />
-      <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
-        <h1 className="font-serif text-3xl font-bold tracking-tight">Learn by working through a case</h1>
-        <p className="mt-4 text-base leading-7 text-ink-muted">Choose symptoms in the repertory, compare the remedies, and check which grades made up each score. Cases you make here are kept apart from clinic cases.</p>
-        <Link to="/repertory" className="mt-6 inline-block rounded-lg bg-sage px-4 py-2.5 text-sm font-semibold text-paper-50 hover:bg-sage-hover">Open the repertory</Link>
-        <p className="mt-10 border-t border-archival pt-4 text-sm text-ink-muted">Practice cases with feedback are being prepared.</p>
-      </main>
-    </div>
+    <LearningProvider>
+      <div className="min-h-screen bg-paper font-sans text-ink">
+        <PageHeader title="Learn" subtitle="Practice for students and interns" icon={<GraduationCap className="h-5 w-5" />} />
+        <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+          <StorageProblem />
+          <Routes>
+            <Route index element={<LearnHome />} />
+            <Route path="guided" element={<GuidedCase />} />
+            <Route path="cases/:caseId" element={<PracticeCase />} />
+            <Route path="*" element={<Navigate to="/learn" replace />} />
+          </Routes>
+        </main>
+      </div>
+    </LearningProvider>
   )
 }
