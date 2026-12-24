@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { Download, SlidersHorizontal, Search, ArrowUpRight, BarChart3, Grid, ListFilter, Info, Sparkles } from 'lucide-react'
 import { motion } from 'framer-motion'
+import { rubricLabel } from '../lib/rubricPath'
 
 export default function RepertorizationResults({
   results,
@@ -272,6 +273,7 @@ export default function RepertorizationResults({
                     {Object.entries(remedy.grid_vals).map(([rubricId, grade]) => {
                       const matchedRubric = rubrics.find((r) => r.rubric_id === Number(rubricId))
                       const rubricName = matchedRubric ? matchedRubric.name : `Rubric #${rubricId}`
+                      const label = rubricLabel(matchedRubric || { name: rubricName })
 
                       return (
                         <span
@@ -286,7 +288,10 @@ export default function RepertorizationResults({
                           title={`${matchedRubric?.path || rubricName} (Grade ${grade})`}
                         >
                           <span className="w-1.5 h-1.5 rounded-full bg-current"></span>
-                          <span className="font-serif truncate max-w-[200px]">{rubricName}</span>
+                          <span className="font-serif min-w-0 break-words">
+                            {label.parent && <span className="opacity-75">{label.parent} › </span>}
+                            {label.leaf}
+                          </span>
                           <span className="text-[10px] opacity-80">(g.{grade})</span>
                         </span>
                       )
@@ -331,6 +336,7 @@ export default function RepertorizationResults({
                     </th>
                     {rubrics.map((rubric) => {
                       const isColHovered = hoveredCell?.rubricId === rubric.rubric_id
+                      const label = rubricLabel(rubric)
                       return (
                         <th
                           key={rubric.rubric_id}
@@ -339,7 +345,8 @@ export default function RepertorizationResults({
                           }`}
                           title={rubric.path}
                         >
-                          <div className="truncate">{rubric.name}</div>
+                          {label.parent && <div className="text-[10px] text-ink-subtle truncate">{label.parent} ›</div>}
+                          <div className="truncate">{label.leaf}</div>
                           <div className="text-[10px] font-sans text-ink-subtle truncate">
                             {rubric.path ? rubric.path.split(' > ')[0] : ''}
                           </div>
@@ -420,7 +427,7 @@ export default function RepertorizationResults({
                                       ? 'bg-cobalt text-paper-50 shadow-subtle'
                                       : 'bg-paper-300 text-ink'
                                   }`}
-                                  title={`${remedy.abbreviation} covers "${rubric.name}" at Grade ${grade}`}
+                                  title={`${remedy.abbreviation} covers "${rubric.path || rubric.name}" at Grade ${grade}`}
                                 >
                                   {gradeMax === 2 ? (grade === 2 ? '●● 2' : '●○ 1') : (grade === 3 ? '●●● 3' : grade === 2 ? '●●○ 2' : '●○○ 1')}
                                 </span>
