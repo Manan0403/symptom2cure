@@ -1,7 +1,7 @@
 import type { CaseHistoryEntry, PatientCase } from '../../cases/CaseWorkspaceContext'
 import { dayInIndia } from '../dates'
 
-const isDay = (value: string | undefined): value is string => Boolean(value && /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value)))
+export const isDay = (value: string | undefined): value is string => Boolean(value && /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value)))
 
 /** The day of a visit, or '' when an old record has no usable date. */
 export function visitDay(visit: CaseHistoryEntry) {

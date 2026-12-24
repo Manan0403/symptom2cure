@@ -1,4 +1,4 @@
-import { createContext, useContext, useMemo, useRef, useState, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useCaseWorkspace } from '../cases/CaseWorkspaceContext'
 import { dayInIndia } from './dates'
 import { demoCases, withDemoRecords } from './demoData'
@@ -37,6 +37,20 @@ export function ClinicProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState(initial.state)
   const [problem, setProblem] = useState(initial.problem)
   const latest = useRef(initial.state)
+
+  // Another tab saved clinic records. Take them over, so the next change here does not erase them.
+  useEffect(() => {
+    const onStorage = (event: StorageEvent) => {
+      if (event.key !== STORAGE_KEY) return
+      const next = readClinic()
+      if (next.problem) return
+      latest.current = next.state
+      setState(next.state)
+      setProblem(null)
+    }
+    window.addEventListener('storage', onStorage)
+    return () => window.removeEventListener('storage', onStorage)
+  }, [])
 
   const value = useMemo(() => {
     // Saved only when something changes, so unreadable saved data is not overwritten just by opening the page.

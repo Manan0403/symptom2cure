@@ -3,11 +3,12 @@ import { Link } from 'react-router-dom'
 import { useCaseWorkspace } from '../../cases/CaseWorkspaceContext'
 import { useClinic } from '../ClinicContext'
 import { dayInIndia } from '../dates'
+import { highestToken } from '../types'
 
 const fieldClass = 'mt-1.5 w-full rounded-lg border border-archival bg-paper-50 px-3 py-2.5 text-sm text-ink focus:border-sage focus:outline-none focus-visible:ring-2 focus-visible:ring-sage'
 
 export default function AddPatientForm({ today }: { today: string }) {
-  const { appointments, updateClinic } = useClinic()
+  const { appointments, lastToken, updateClinic } = useClinic()
   const { savedCases } = useCaseWorkspace()
   const [caseId, setCaseId] = useState('')
   const [reason, setReason] = useState('')
@@ -23,9 +24,10 @@ export default function AddPatientForm({ today }: { today: string }) {
     if (!patient) return setMessage({ kind: 'error', text: 'Choose a patient from the list.' })
     if (isOnList(caseId, date)) return setMessage({ kind: 'error', text: `${patient.caseLabel} is already on today's list. Finish that entry before adding them again.` })
     if (!reason.trim()) return setMessage({ kind: 'error', text: 'Write a short reason for the visit.' })
-    const token = Math.max(0, ...appointments.filter((row) => row.date === date).map((row) => row.token)) + 1
+    const token = highestToken({ appointments, lastToken }, date) + 1
     updateClinic((current) => ({
       ...current,
+      lastToken: { date, token },
       appointments: [...current.appointments, { id: crypto.randomUUID?.() ?? `appointment-${Date.now()}`, caseId, date, token, reason: reason.trim(), status: 'waiting' }],
     }))
     setMessage({ kind: 'added', text: `${patient.caseLabel} is token ${token}.` })

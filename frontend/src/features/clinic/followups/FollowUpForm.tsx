@@ -1,7 +1,7 @@
 import { useRef, useState, type FormEvent } from 'react'
 import type { CaseHistoryEntry } from '../../cases/CaseWorkspaceContext'
 import { dayInIndia } from '../dates'
-import { carriedForward } from './visits'
+import { carriedForward, isDay } from './visits'
 
 export interface FollowUpDraft {
   outcome: CaseHistoryEntry['followUpOutcome']
@@ -35,6 +35,7 @@ export default function FollowUpForm({ name, visits, today, draft, onChange, onS
     if (!draft.outcome) return setError('Choose better, same or worse.')
     // A half-typed date reads as empty, so it would otherwise be dropped without a word.
     if (dateField.current?.validity.badInput) return setError('The next review date is not complete. Fill in the day, month and year, or clear it.')
+    if (draft.nextReviewDate && !isDay(draft.nextReviewDate)) return setError('Check the next review date. The year needs four digits.')
     if (draft.nextReviewDate && draft.nextReviewDate < dayInIndia()) return setError('The next review date is in the past. Choose today or a later day, or clear it.')
     onSave()
   }
@@ -56,7 +57,7 @@ export default function FollowUpForm({ name, visits, today, draft, onChange, onS
           <input value={draft.note} onChange={(event) => onChange({ ...draft, note: event.target.value })} maxLength={300} className={fieldClass} />
         </label>
         <label className="min-w-0 text-xs font-medium text-ink-muted">Next review date (optional)
-          <input ref={dateField} type="date" min={today} value={draft.nextReviewDate} onChange={(event) => onChange({ ...draft, nextReviewDate: event.target.value })} className={fieldClass} />
+          <input ref={dateField} type="date" min={today} max="9999-12-31" value={draft.nextReviewDate} onChange={(event) => onChange({ ...draft, nextReviewDate: event.target.value })} className={fieldClass} />
         </label>
       </div>
       <dl className="mt-3 space-y-1 break-words text-xs leading-5 text-ink-muted">
