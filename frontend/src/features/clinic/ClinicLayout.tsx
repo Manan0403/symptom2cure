@@ -4,6 +4,7 @@ import { Link, Outlet } from 'react-router-dom'
 import PageHeader from '../../components/PageHeader'
 import { useCaseWorkspace } from '../cases/CaseWorkspaceContext'
 import { ClinicProvider, useClinic } from './ClinicContext'
+import ClinicNav from './ClinicNav'
 import { DEMO_CLINIC_NAME } from './demoData'
 
 const buttonClass = 'rounded-lg px-3 py-2 text-xs font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-sage focus-visible:ring-offset-2'
@@ -40,6 +41,7 @@ function ClinicFrame() {
               : 'This browser could not save your changes, so they will be lost when you close the page. Free up browser storage or leave private browsing, then try again.'}
           </p>
         )}
+        <ClinicNav />
         <Outlet />
         <p className="mt-10 text-xs text-ink-subtle print:hidden"><Link to="/cases" className="underline underline-offset-2">All case records</Link></p>
       </main>

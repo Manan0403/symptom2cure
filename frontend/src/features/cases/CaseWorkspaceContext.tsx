@@ -23,6 +23,8 @@ export interface CaseHistoryEntry {
   currentMedications?: string
   allergies?: string
   followUpResponse?: string
+  /** How the patient is since the last visit. Missing on visits recorded before this was asked. */
+  followUpOutcome?: 'better' | 'same' | 'worse'
   nextReviewDate?: string
   repertoryCode?: string
   rubrics?: SelectedRubric[]
@@ -55,6 +57,8 @@ type CaseUpdater = Partial<PatientCase> | ((current: PatientCase) => Partial<Pat
 interface CaseWorkspaceValue extends WorkspaceState {
   updateActiveCase: (updater: CaseUpdater) => void
   saveActiveCase: () => boolean
+  /** Changes one case by id, whether or not it is the working case. Does nothing if it does not exist. */
+  updateCase: (caseId: string, updater: (current: PatientCase) => Partial<PatientCase>) => void
   createCase: () => void
   openCase: (caseId: string) => void
   /** Saves the working case first. Returns false, and changes nothing, if it cannot be saved or the case is missing. */
@@ -152,6 +156,13 @@ export function CaseWorkspaceProvider({ storageKey, children }: { storageKey: st
     })
   }
 
+  const updateCase = useCallback((caseId: string, updater: (current: PatientCase) => Partial<PatientCase>) => setWorkspace((current) => {
+    const change = (row: PatientCase) => row.id === caseId ? { ...row, ...updater(row), updatedAt: new Date().toISOString() } : row
+    const activeCase = change(current.activeCase)
+    // The working case is the newest copy, so its saved copy follows it.
+    return { activeCase, savedCases: current.savedCases.map((row) => row.id === activeCase.id ? activeCase : change(row)) }
+  }), [])
+
   const saveActiveCase = () => {
     const { activeCase } = workspace
     if (!activeCase.caseLabel.trim() || !activeCase.patientCode.trim()) return false
@@ -188,7 +199,7 @@ export function CaseWorkspaceProvider({ storageKey, children }: { storageKey: st
     }
   }), [])
 
-  const value = useMemo(() => ({ ...workspace, storageFailed, updateActiveCase, saveActiveCase, createCase, openCase, switchCase, replaceCases }), [workspace, storageFailed, replaceCases])
+  const value = useMemo(() => ({ ...workspace, storageFailed, updateActiveCase, updateCase, saveActiveCase, createCase, openCase, switchCase, replaceCases }), [workspace, storageFailed, updateCase, replaceCases])
   return <CaseWorkspaceContext.Provider value={value}>{children}</CaseWorkspaceContext.Provider>
 }
 
