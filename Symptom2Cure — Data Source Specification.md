@@ -34,7 +34,8 @@ what is described here, **record it in the plan's Decisions & Discoveries log** 
   (lines like `Acon.---------- Aconitum Napellus`)
 - Each chapter page (e.g. `kenthear.htm`) is only a **table of contents** of page anchors:
   `Hearing, impaired, right (p. 322)` → `../kentrep1/kent0320.htm#P322`.
-- **Content pages** hold 5 book pages each, named `kentNNNN.htm` where NNNN is the first page
+- **Content pages** hold 6 book pages each, the last one repeated as the first page of the next
+  file — so each file OWNS 5 pages (verified 29 Oct; see parser). Named `kentNNNN.htm` where NNNN is the first page
   rounded down to a multiple of 5 (`kent0000.htm` = pp. 1–4, `kent0005.htm` = pp. 5–9, …,
   `kent1420.htm` = pp. 1420–1423). They live in **different folders**: Mind pages are in
   `books/kentrep/`, later ones in `books/kentrep1/`, … `books/kentrep3/`.
@@ -69,7 +70,9 @@ what is described here, **record it in the plan's Decisions & Discoveries log** 
    A line with no ` : ` is a heading-only node (has children but no remedies of its own) or a
    chapter title (`HEARING` repeated) — chapter titles are skipped.
 4. **Hierarchy = `<dir>` nesting depth** relative to the depth at the start of the content. Main
-   rubrics are depth 0 under the chapter. Only their **leading word(s) are uppercase**: the main
+   rubrics are written at HTML depth 0 under the chapter (in the parser OUTPUT they are depth 1,
+   below a depth-0 root row for the chapter itself, which carries chapter-wide remedies such as
+   `VERTIGO : Acon., …`). The HTML sometimes skips a level: attach to the nearest less-deep line. Only their **leading word(s) are uppercase**: the main
    rubric name is that uppercase prefix, and the rest of the line is qualifying text, e.g.
    `PAIN, headache in general : …` → main `PAIN`, `OILY forehead : …` → main `OILY`,
    `ACUTE : …` → `ACUTE`. Store the full printed text as `name` and the prefix as `main_key`

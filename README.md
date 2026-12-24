@@ -1,35 +1,41 @@
-# symptom2cure - Symptom2Cure Demo (Kent Repertory Ingestion & Repertorization)
+# Symptom2Cure — Repertory Study & Reference Tool
 *SGP Project Repository*
 
-A clinical repertorization portal for Kent Repertory data featuring a FastAPI backend, an optional Streamlit analytical UI, and a modern React + Vite + Tailwind CSS frontend.
+A study and reference tool for exploring repertory rubrics and comparing remedy coverage. It is not a diagnostic or prescribing system.
 
 ---
 
 ## 🚀 Features
 
-- **Kent Repertory Database Integration**: Seamless querying of rubrics, remedies, and remedies-to-rubrics mappings via Supabase PostgreSQL or local offline CSV fallbacks.
-- **FastAPI Clinical Backend**: High-performance REST API with in-memory caching for rapid rubric querying and repertorization analysis.
-- **Modern React Frontend**: Interactive web interface (Vite + Tailwind CSS) with chapter navigation, omni-search, symptom basket, and Materia Medica drawers.
-- **Streamlit Analytical Portal**: Streamlit-based interface for exploratory analysis and data inspection.
+- **Multi-repertory study**: Kent and Boericke rubrics, remedies, and grades are queried from PostgreSQL in separate single-source modes.
+- **FastAPI Backend**: Versioned `/api/v1/repertories/{code}/...` endpoints for search, navigation, and single-repertory analysis.
+- **Modern React Frontend**: Interactive web interface (Vite + Tailwind CSS) with chapter navigation, omni-search, a persistent symptom basket, case records, and Materia Medica pages.
 
 ---
 
 ## 📁 Project Structure
 
 ```text
+├── backend/app/                  # FastAPI backend (layered: api → services → repositories)
+│   ├── main.py                   # App factory; versioned repertory API
+│   ├── api/v1/repertory_routes.py # Thin route handlers
+│   ├── services/                 # Repertorization and rubric search use cases
+│   ├── repositories/             # PostgreSQL data access
+│   └── core/config.py            # Settings from environment
+├── backend/tests/                # API tests (pytest)
+├── pipeline/                     # Offline data pipeline (fetch → parse → load)
+│   └── fetch/homeoint.py         # Downloads source books into data/raw/ (not committed)
+├── data/curated/                 # Human-reviewed scope & mapping files (committed)
 ├── frontend/                     # React + Vite + Tailwind CSS Frontend
 │   ├── src/                      # Source code (Components, App, CSS)
 │   ├── index.html                # Entry HTML
 │   ├── package.json              # Frontend dependencies and scripts
 │   ├── vite.config.js            # Vite configuration
 │   └── tailwind.config.js        # Tailwind CSS configuration
-├── app.py                        # Streamlit web application
-├── server.py                     # FastAPI REST API backend
-├── engine.py                     # Homeopathic repertorization engine
-├── remedies_rows.csv             # Fallback dataset: Remedies
-├── rubrics_rows.csv              # Fallback dataset: Rubrics
-├── rubric_remedies_rows-v2.csv   # Fallback dataset: Mappings
-├── requirements.txt              # Python dependencies
+├── server.py                     # Shim: `uvicorn server:app` still works
+├── legacy/                       # Retired Streamlit prototype (not run or installed)
+├── requirements.txt              # Python dependencies (requirements-dev.txt adds test tools)
+├── AGENTS.md                     # Start here if you are an AI coding agent
 ├── .env.example                  # Environment configuration template
 └── README.md
 ```
@@ -67,23 +73,24 @@ A clinical repertorization portal for Kent Repertory data featuring a FastAPI ba
    pip install -r requirements.txt
    ```
 
-4. **Configure Environment Variables (Optional)**:
+4. **Configure the database connection**:
    Copy `.env.example` to `.env` and configure your database connection string:
    ```bash
    cp .env.example .env
    ```
-   *(If not provided, the engine automatically falls back to local CSV mode).*
+   The backend reads `SUPABASE_DB_URL` from the environment or this `.env` file. A database connection is required for repertory data.
 
 5. **Run the FastAPI Server**:
    ```bash
-   uvicorn server:app --reload --port 8000
+   uvicorn backend.app.main:app --reload --port 8000
+   ```
+   (The compatibility command `uvicorn server:app --reload --port 8000` also works.)
+   Versioned endpoints live under `/api/v1/repertories/{code}/...`.
+   ```bash
+   # run the tests
+   pip install -r requirements-dev.txt && python -m pytest
    ```
    Interactive Swagger docs will be available at `http://localhost:8000/docs`.
-
-6. **(Alternative) Run the Streamlit Portal**:
-   ```bash
-   streamlit run app.py
-   ```
 
 ---
 
@@ -106,8 +113,11 @@ A clinical repertorization portal for Kent Repertory data featuring a FastAPI ba
 
 4. Open the frontend in your browser at the URL shown in the terminal (typically `http://localhost:5173`).
 
+### Case records
+
+The **Case Records** page keeps an active basket and repertorization history while navigating between the dashboard and Materia Medica. Coded cases, optional age ranges, symptom notes, and analysis history are saved in the current browser's local storage; they are not sent to PostgreSQL. This demonstration version has no sign-in or patient access controls. Use fictional or anonymized information only.
+
 ---
 
 ## 🔒 Security Note
 Never commit actual `.env` files or hardcoded database passwords to version control. Always copy `.env.example` to `.env` locally.
->>>>>>> 5d13113 (feat: initial commit of Symptom2Cure Demo (FastAPI backend + Vite React frontend))

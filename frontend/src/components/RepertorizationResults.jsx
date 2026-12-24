@@ -6,7 +6,9 @@ export default function RepertorizationResults({
   results,
   rubrics = [],
   weights,
-  onSelectRemedy
+  onSelectRemedy,
+  repertoryCode = 'KENT',
+  gradeMax = 3
 }) {
   const [activeTab, setActiveTab] = useState('cards') // 'cards' | 'grid' | 'viz'
   const [searchFilter, setSearchFilter] = useState('')
@@ -42,7 +44,7 @@ export default function RepertorizationResults({
     const encodedUri = encodeURI(csvContent)
     const link = document.createElement('a')
     link.setAttribute('href', encodedUri)
-    link.setAttribute('download', 'kent_repertorization_totality.csv')
+    link.setAttribute('download', `${repertoryCode.toLowerCase()}_remedy_coverage.csv`)
     document.body.appendChild(link)
     link.click()
     document.body.removeChild(link)
@@ -56,14 +58,14 @@ export default function RepertorizationResults({
         <div>
           <div className="flex items-center gap-2">
             <h3 className="font-serif text-lg sm:text-xl font-bold text-ink">
-              Homeopathic Simillimum Synthesis
+              Remedy Coverage Comparison
             </h3>
             <span className="font-mono text-xs px-2 py-0.5 rounded-full bg-paper-200 border border-archival text-ink-muted">
               {filteredRemedies.length} remedies ranked
             </span>
           </div>
           <p className="text-xs text-ink-subtle font-sans mt-0.5">
-            Ranked primarily by symptom totality coverage and secondarily by weighted clinical intensity.
+            Ranked by selected-rubric coverage and the configured repertory-grade weights.
           </p>
         </div>
 
@@ -84,7 +86,7 @@ export default function RepertorizationResults({
             )}
             <span className="relative z-10 flex items-center gap-1">
               <ListFilter className="w-3.5 h-3.5" />
-              <span>Simillimum Cards</span>
+              <span>Coverage Summary</span>
             </span>
           </button>
 
@@ -103,7 +105,7 @@ export default function RepertorizationResults({
             )}
             <span className="relative z-10 flex items-center gap-1">
               <Grid className="w-3.5 h-3.5" />
-              <span>Kent Matrix</span>
+              <span>{repertoryCode === 'KENT' ? 'Kent Matrix' : 'Boericke Matrix'}</span>
             </span>
           </button>
 
@@ -275,9 +277,9 @@ export default function RepertorizationResults({
                         <span
                           key={rubricId}
                           className={`inline-flex items-center gap-1 px-2 py-0.8 rounded-lg text-xs font-mono border ${
-                            grade === 1
+                            grade === gradeMax
                               ? 'bg-terracotta-light text-terracotta border-terracotta/30 font-semibold'
-                              : grade === 2
+                              : grade === 2 && gradeMax === 3
                               ? 'bg-cobalt-light text-cobalt border-cobalt/30 font-medium'
                               : 'bg-paper-200 text-ink-muted border-archival'
                           }`}
@@ -412,15 +414,15 @@ export default function RepertorizationResults({
                               {grade ? (
                                 <span
                                   className={`inline-block px-2 py-0.5 rounded text-xs font-mono font-bold ${
-                                    grade === 1
+                                    grade === gradeMax
                                       ? 'bg-terracotta text-paper-50 shadow-subtle'
-                                      : grade === 2
+                                      : grade === 2 && gradeMax === 3
                                       ? 'bg-cobalt text-paper-50 shadow-subtle'
                                       : 'bg-paper-300 text-ink'
                                   }`}
                                   title={`${remedy.abbreviation} covers "${rubric.name}" at Grade ${grade}`}
                                 >
-                                  {grade === 1 ? '●●● 3' : grade === 2 ? '●●○ 2' : '●○○ 1'}
+                                  {gradeMax === 2 ? (grade === 2 ? '●● 2' : '●○ 1') : (grade === 3 ? '●●● 3' : grade === 2 ? '●●○ 2' : '●○○ 1')}
                                 </span>
                               ) : (
                                 <span className="text-ink-subtle/30 font-mono">—</span>
@@ -441,7 +443,7 @@ export default function RepertorizationResults({
                 <span className="font-serif font-semibold text-ink">Grade Intensity Key:</span>
                 <span className="flex items-center gap-1.5 font-mono text-terracotta font-medium">
                   <span className="px-1.5 py-0.2 bg-terracotta text-paper-50 rounded text-[10px]">●●● 3</span>
-                  <span>Grade 1 (Bold/Red · {weights[1]}x)</span>
+                  <span>Grade 3 (Bold/Red · {weights[3]}x)</span>
                 </span>
                 <span className="flex items-center gap-1.5 font-mono text-cobalt font-medium">
                   <span className="px-1.5 py-0.2 bg-cobalt text-paper-50 rounded text-[10px]">●●○ 2</span>
@@ -449,11 +451,11 @@ export default function RepertorizationResults({
                 </span>
                 <span className="flex items-center gap-1.5 font-mono text-ink-muted">
                   <span className="px-1.5 py-0.2 bg-paper-300 text-ink rounded text-[10px]">●○○ 1</span>
-                  <span>Grade 3 (Standard · {weights[3]}x)</span>
+                  <span>Grade 1 (Plain · {weights[1]}x)</span>
                 </span>
               </div>
               <span className="text-ink-subtle text-[11px] font-sans">
-                Swapped clinical weighting schema applied
+                Configured grade weights applied
               </span>
             </div>
 

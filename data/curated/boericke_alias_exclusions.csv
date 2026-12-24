@@ -1,0 +1,101 @@
+source_code,alias,alias_norm,decision,decided_by,note
+BOERICKE_REP,Am. v.,am-v,Defer,User-authorized Claude decision,[L] Probably Ammonium valerianicum (Am-val.) but one occurrence and no rubric context. Prior Am-c. is wrong. Check the rubric in the source book.
+BOERICKE_REP,. n.,n,Reject source alias,User-authorized Claude decision,"[H] Fragment ('. n.'), not a remedy."
+BOERICKE_REP,Acon. rad.,acon-rad,Defer,User-authorized Claude decision,[L] Acon. rad. is not a standard remedy; could be Aconitum root preparation. Check source.
+BOERICKE_REP,Act. epic.,act-epic,Defer,User-authorized Claude decision,[L] Act. epic. not recognisable from abbreviation alone.
+BOERICKE_REP,Agar. Bothrops.,agar-bothrops,Defer,User-authorized Claude decision,[L] Looks like two remedies run together (Agar. + Bothrops.). Check source and split.
+BOERICKE_REP,Agrost.,agrost,Defer,User-authorized Claude decision,[L] Agrost. could be Agrostemma githago; not safe to infer.
+BOERICKE_REP,Ammon.,ammon,Defer,User-authorized Claude decision,"[L] Ammon. is ambiguous (Ammonium salts, Ammoniacum)."
+BOERICKE_REP,Amyl. Arg. n.,amyl-arg-n,Defer,User-authorized Claude decision,[L] Looks like two remedies (Amyl nitrite + Arg. nit.). Check source and split.
+BOERICKE_REP,Angust. sp.,angust-sp,Defer,User-authorized Claude decision,[L] Angust. sp. unclear (spuria vs vera). Check source.
+BOERICKE_REP,Arbut.,arbut,Defer,User-authorized Claude decision,[L] Arbut. ambiguous (Arbutus / arbutin).
+BOERICKE_REP,Aristol.,aristol,Defer,User-authorized Claude decision,"[L] Aristol. could be clematitis, serpentaria or milhomens."
+BOERICKE_REP,Ars. sul.,ars-sul,Defer,User-authorized Claude decision,[L] Ars. sul. could be flavum or rubrum; master has Ars-s-r. only.
+BOERICKE_REP,Artem.,artem,Defer,User-authorized Claude decision,"[L] Artem. could be vulgaris, absinthium or abrotanum."
+BOERICKE_REP,Arunco,arunco,Defer,User-authorized Claude decision,[L] Arunco not verifiable from abbreviation.
+BOERICKE_REP,Asclep.,asclep,Defer,User-authorized Claude decision,[L] Asclep. could be tuberosa or syriaca.
+BOERICKE_REP,Aurums.,aurums,Defer,User-authorized Claude decision,[L] Aurums. not identifiable.
+BOERICKE_REP,Aviare,aviare,Defer,User-authorized Claude decision,[L] Aviare is probably the avian tuberculin nosode; confirm name.
+BOERICKE_REP,Bac. t.,bac-t,Defer,User-authorized Claude decision,[L] Bac. t. not identifiable.
+BOERICKE_REP,Baja,baja,Defer,User-authorized Claude decision,[L] Baja not identifiable.
+BOERICKE_REP,Barytas,barytas,Defer,User-authorized Claude decision,[L] Barytas not identifiable.
+BOERICKE_REP,Brass.,brass,Defer,User-authorized Claude decision,[L] Brass. not safe to infer (Brassica napus?).
+BOERICKE_REP,Brassica,brassica,Defer,User-authorized Claude decision,[L] Brassica not safe to infer.
+BOERICKE_REP,Centaur.,centaur,Defer,User-authorized Claude decision,[L] Centaur. ambiguous (Centaurium vs Centaurea).
+BOERICKE_REP,Centaurea,centaurea,Defer,User-authorized Claude decision,[L] Centaurea species not stated.
+BOERICKE_REP,Cholas ter.,cholas-ter,Defer,User-authorized Claude decision,[L] Cholas ter. could be Cholas terrapina or Cholesterinum.
+BOERICKE_REP,Chrys.,chrys,Defer,User-authorized Claude decision,[L] Chrys. could be Chrysophanic acid or Chrysarobinum.
+BOERICKE_REP,Cistus dec.,cistus-dec,Defer,User-authorized Claude decision,[L] Cistus dec. not identifiable.
+BOERICKE_REP,Coca Glon.,coca-glon,Defer,User-authorized Claude decision,[L] Looks like two remedies (Coca + Glon.). Check source and split.
+BOERICKE_REP,Cucurb.,cucurb,Defer,User-authorized Claude decision,[L] Cucurb. could be citrullus or pepo; pregnancy vomiting suggests pepo. Check source.
+BOERICKE_REP,Cupressus,cupressus,Defer,User-authorized Claude decision,[L] Cupressus species not stated (australis vs lawsoniana).
+BOERICKE_REP,Cypressus,cypressus,Defer,User-authorized Claude decision,[L] Same issue as Cupressus.
+BOERICKE_REP,Daruta,daruta,Defer,User-authorized Claude decision,[L] Daruta not identifiable.
+BOERICKE_REP,Datura,datura,Defer,User-authorized Claude decision,[L] Datura species not stated.
+BOERICKE_REP,Egg Vaccine,egg-vaccine,Defer,User-authorized Claude decision,[L] Egg Vaccine not identifiable.
+BOERICKE_REP,Elaps. Eucal.,elaps-eucal,Defer,User-authorized Claude decision,[L] Looks like two remedies. Check source and split.
+BOERICKE_REP,Elat. Euphras.,elat-euphras,Defer,User-authorized Claude decision,[L] Looks like two remedies. Check source and split.
+BOERICKE_REP,Equis. arv.,equis-arv,Defer,User-authorized Claude decision,[L] Equis. arv. not a standard remedy; Equisetum hyemale is.
+BOERICKE_REP,Euphorb. con.,euphorb-con,Defer,User-authorized Claude decision,[L] Euphorb. con. not identifiable.
+BOERICKE_REP,Euphorb. d.,euphorb-d,Defer,User-authorized Claude decision,[L] Euphorb. d. not identifiable.
+BOERICKE_REP,Ferr. et. chin.,ferr-et-chin,Defer,User-authorized Claude decision,[L] Combination preparation; do not create a single remedy from it.
+BOERICKE_REP,Flam.,flam,Defer,User-authorized Claude decision,[L] Flam. not identifiable.
+BOERICKE_REP,Fluor. act.,fluor-act,Defer,User-authorized Claude decision,[L] Fluor. act. likely Fluoricum acidum but not safe to infer.
+BOERICKE_REP,Gm.,gm,Reject source alias,User-authorized Claude decision,"[H] Gm. is a unit, not a remedy."
+BOERICKE_REP,Helleb. Throbbing Acon.,helleb-throbbing-acon,Defer,User-authorized Claude decision,[L] Garbled; several remedies run together.
+BOERICKE_REP,Helleb. fort.,helleb-fort,Defer,User-authorized Claude decision,[L] Helleb. fort. not identifiable.
+BOERICKE_REP,Homar. fl.,homar-fl,Defer,User-authorized Claude decision,[L] Homar. fl. not identifiable.
+BOERICKE_REP,Ilex.,ilex,Defer,User-authorized Claude decision,[L] Ilex species not stated (aquifolium vs opaca).
+BOERICKE_REP,Iodides,iodides,Defer,User-authorized Claude decision,"[L] Iodides is a class, not a single remedy."
+BOERICKE_REP,Ipac.,ipac,Defer,User-authorized Claude decision,[L] Ipac. not identifiable; may be typo for Ipec.
+BOERICKE_REP,Ipec c.,ipec-c,Defer,User-authorized Claude decision,[L] Ipec. c. unclear whether simple Ipecac or compound.
+BOERICKE_REP,Jabor. Puls.,jabor-puls,Defer,User-authorized Claude decision,[L] Looks like two remedies (Jabor. + Puls.). Check source and split.
+BOERICKE_REP,Jacor. gual.,jacor-gual,Defer,User-authorized Claude decision,[L] Jacor. gual. not identifiable.
+BOERICKE_REP,Jatropha goss.,jatropha-goss,Defer,User-authorized Claude decision,[L] Jatropha species not stated.
+BOERICKE_REP,Jugl. c. Mez.,jugl-c-mez,Defer,User-authorized Claude decision,[L] Looks like two remedies (Jugl. c. + Mez.). Check source and split.
+BOERICKE_REP,Lil. ac.,lil-ac,Defer,User-authorized Claude decision,[L] Lil. ac. not identifiable.
+BOERICKE_REP,Lonic.,lonic,Defer,User-authorized Claude decision,[L] Lonic. species not stated.
+BOERICKE_REP,Marcot.,marcot,Defer,User-authorized Claude decision,[L] Marcot. not identifiable.
+BOERICKE_REP,Merc. Mez.,merc-mez,Defer,User-authorized Claude decision,[L] Looks like two remedies (Merc. + Mez.). Check source and split.
+BOERICKE_REP,Merc. i. fl. Nux v.,merc-i-fl-nux-v,Defer,User-authorized Claude decision,[L] Looks like two remedies. Check source and split.
+BOERICKE_REP,Nat. Sul. carb.,nat-sul-carb,Defer,User-authorized Claude decision,[L] Looks like a compound; check source.
+BOERICKE_REP,Nat. chlor.,nat-chlor,Defer,User-authorized Claude decision,[L] Nat. chlor. may be Natrum muriaticum or a chlorinated salt.
+BOERICKE_REP,Nat. m.; Rhus v.,nat-m-;-rhus-v,Defer,User-authorized Claude decision,[L] Looks like two remedies (Nat. m. + Rhus v.). Check source and split.
+BOERICKE_REP,Nat. v.,nat-v,Defer,User-authorized Claude decision,[L] Nat. v. not safe to infer.
+BOERICKE_REP,Ol. myr.,ol-myr,Defer,User-authorized Claude decision,[L] Ol. myr. ambiguous (myristicae vs myrrhae).
+BOERICKE_REP,Oper.,oper,Defer,User-authorized Claude decision,[L] Oper. not identifiable.
+BOERICKE_REP,Operc.,operc,Defer,User-authorized Claude decision,[L] Operc. not identifiable (Luffa operculata?).
+BOERICKE_REP,Phyt. Ran. ac.,phyt-ran-ac,Defer,User-authorized Claude decision,[L] Looks like two remedies. Check source and split.
+BOERICKE_REP,Pip. menth.,pip-menth,Defer,User-authorized Claude decision,[L] Pip. menth. could be peppermint or Piper methysticum.
+BOERICKE_REP,Polygon.,polygon,Defer,User-authorized Claude decision,[L] Polygon. species not stated.
+BOERICKE_REP,Polyp.,polyp,Defer,User-authorized Claude decision,[L] Polyp. species not stated.
+BOERICKE_REP,Polypor.,polypor,Defer,User-authorized Claude decision,[L] Polypor. species not stated.
+BOERICKE_REP,Prim. sylv.,prim-sylv,Defer,User-authorized Claude decision,[L] Prim. sylv. species unclear.
+BOERICKE_REP,Primula,primula,Defer,User-authorized Claude decision,[L] Primula species not stated.
+BOERICKE_REP,Radium. Rhus gl.,radium-rhus-gl,Defer,User-authorized Claude decision,[L] Looks like two remedies. Check source and split.
+BOERICKE_REP,Ran. c.,ran-c,Defer,User-authorized Claude decision,[L] Ran. c. not identifiable.
+BOERICKE_REP,Salix,salix,Defer,User-authorized Claude decision,[L] Salix species not stated.
+BOERICKE_REP,Sanguis.,sanguis,Defer,User-authorized Claude decision,[L] Sanguis not identifiable.
+BOERICKE_REP,Sed.,sed,Defer,User-authorized Claude decision,[L] Sed. species not stated.
+BOERICKE_REP,Sedinha,sedinha,Defer,User-authorized Claude decision,[L] Sedinha not identifiable.
+BOERICKE_REP,Sedum,sedum,Defer,User-authorized Claude decision,[L] Sedum species not stated.
+BOERICKE_REP,Sedum.,sedum,Defer,User-authorized Claude decision,[L] Sedum species not stated.
+BOERICKE_REP,Sep. Sul.,sep-sul,Defer,User-authorized Claude decision,[L] Looks like two remedies (Sep. + Sul.). Check source and split.
+BOERICKE_REP,Solan.,solan,Defer,User-authorized Claude decision,[L] Solan. species not stated.
+BOERICKE_REP,Sul. ac. Thuya,sul-ac-thuya,Defer,User-authorized Claude decision,[L] Looks like two remedies. Check source and split.
+BOERICKE_REP,Sul. rub.,sul-rub,Defer,User-authorized Claude decision,[L] Sul. rub. not identifiable.
+BOERICKE_REP,Tellur. Verbasc.,tellur-verbasc,Defer,User-authorized Claude decision,[L] Looks like two remedies. Check source and split.
+BOERICKE_REP,Thymus,thymus,Defer,User-authorized Claude decision,[L] Thymus could be the gland or Thymus serpyllum.
+BOERICKE_REP,Trychnos.,trychnos,Defer,User-authorized Claude decision,[L] Trychnos. not identifiable.
+BOERICKE_REP,Tussil.,tussil,Defer,User-authorized Claude decision,[L] Tussil. species not stated.
+BOERICKE_REP,Urium,urium,Defer,User-authorized Claude decision,[L] Urium not identifiable.
+BOERICKE_REP,Urium.,urium,Defer,User-authorized Claude decision,[L] Urium not identifiable.
+BOERICKE_REP,Viola.,viola,Defer,User-authorized Claude decision,[L] Viola species not stated.
+BOERICKE_REP,Vip. op.,vip-op,Defer,User-authorized Claude decision,[L] Vip. op. not identifiable.
+BOERICKE_REP,Virum.,virum,Defer,User-authorized Claude decision,[L] Virum not identifiable.
+BOERICKE_REP,Vitrum.,vitrum,Defer,User-authorized Claude decision,[L] Vitrum not identifiable.
+BOERICKE_REP,Xanth.,xanth,Defer,User-authorized Claude decision,"[L] Xanth. could be Xanthoxylum or Xanthium; 15 occurrences, check source."
+BOERICKE_REP,Yerba.,yerba,Defer,User-authorized Claude decision,[L] Yerba could be Yerba santa (Eriodictyon) or Yerba mansa.
+BOERICKE_REP,lge.,lge,Reject source alias,User-authorized Claude decision,"[H] lge. is a fragment, not a remedy."
+BOERICKE_REP,Æthiops,aethiops,Defer,User-authorized Claude decision,[L] Æthiops could be mineralis or antimonialis.
+BOERICKE_REP,Æthiops.,aethiops,Defer,User-authorized Claude decision,[L] Æthiops could be mineralis or antimonialis.

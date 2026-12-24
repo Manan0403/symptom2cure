@@ -7,7 +7,8 @@ export default function SymptomBasket({
   onRemoveRubric,
   onClearBasket,
   onRepertorize,
-  loading
+  loading,
+  repertoryTitle = 'Kent'
 }) {
   const count = basket.length
 
@@ -19,7 +20,7 @@ export default function SymptomBasket({
         <div className="flex items-center gap-2">
           <FileText className="w-4 h-4 text-sage" />
           <h2 className="font-serif text-sm font-semibold text-ink">
-            Clinical Case Totality
+            Selected {repertoryTitle} Rubrics
           </h2>
         </div>
         <div className="flex items-center gap-2">
@@ -49,7 +50,7 @@ export default function SymptomBasket({
               Your Symptom Basket is Empty
             </p>
             <p className="text-xs text-ink-subtle mt-1 max-w-xs font-sans">
-              Select symptoms from Kent's taxonomy on the left or press <kbd className="font-mono bg-paper-200 px-1 py-0.5 rounded text-[10px]">⌘K</kbd> to search instantly.
+              Select rubrics from {repertoryTitle} on the left or press <kbd className="font-mono bg-paper-200 px-1 py-0.5 rounded text-[10px]">⌘K</kbd> to search.
             </p>
           </div>
         ) : (
@@ -120,7 +121,7 @@ export default function SymptomBasket({
             </>
           ) : (
             <>
-              <span>Repertorize Simillimum</span>
+              <span>Compare Remedy Coverage</span>
               <ArrowRight className="w-4 h-4" />
             </>
           )}
