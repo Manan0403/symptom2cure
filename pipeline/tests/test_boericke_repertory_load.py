@@ -1,0 +1,49 @@
+import csv
+
+from pipeline.load import boericke_repertory_to_db as loader
+
+
+def write_csv(path, fields, rows):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fields)
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def test_scope_validation_and_alias_hold_prevent_bad_load(tmp_path, monkeypatch):
+    processed = tmp_path / "processed"
+    curated = tmp_path / "curated"
+    report_dir = tmp_path / "reports"
+    monkeypatch.setattr(loader, "PROCESSED", processed / "boericke_rep")
+    monkeypatch.setattr(loader, "SCOPE", curated / "boericke_scope.yaml")
+    monkeypatch.setattr(loader, "RESOLUTIONS", processed / "boericke_alias_resolutions.csv")
+    monkeypatch.setattr(loader, "DATA", tmp_path)
+
+    (curated / "boericke_scope.yaml").parent.mkdir(parents=True, exist_ok=True)
+    (curated / "boericke_scope.yaml").write_text(
+        "repertory: BOERICKE_REP\nsections:\n  stomach: {include: all}\n", encoding="utf-8")
+    fields = ["rubric_key", "parent_key", "chapter", "main_key", "name", "path", "depth",
+              "sort_order", "see_also", "source_page", "source_anchor"]
+    write_csv(loader.PROCESSED / "rubrics.csv", fields, [
+        dict(zip(fields, ["BOERICKE_REP|stomach", "", "stomach", "", "stomach", "STOMACH", "0", "1", "", "stomach.htm", ""])),
+        dict(zip(fields, ["BOERICKE_REP|stomach>PAIN", "BOERICKE_REP|stomach", "stomach", "PAIN", "PAIN", "STOMACH > PAIN", "1", "2", "", "stomach.htm", "pain"])),
+    ])
+    link_fields = ["rubric_key", "remedy_abbrev", "grade"]
+    write_csv(loader.PROCESSED / "rubric_remedies.csv", link_fields, [
+        dict(zip(link_fields, ["BOERICKE_REP|stomach>PAIN", "Acon.", "2"])),
+        dict(zip(link_fields, ["BOERICKE_REP|stomach>PAIN", "Unknown.", "1"])),
+    ])
+    write_csv(loader.RESOLUTIONS, ["source_code", "alias", "alias_norm", "canonical_abbrev"], [
+        {"source_code": "BOERICKE_REP", "alias": "Acon.", "alias_norm": "acon", "canonical_abbrev": "Acon."},
+    ])
+    write_csv(tmp_path / "processed/kent/remedies.csv", ["canonical_abbrev", "full_name"], [
+        {"canonical_abbrev": "Acon.", "full_name": "Aconitum Napellus"},
+    ])
+    write_csv(curated / "remedy_aliases.csv", ["source_code", "alias", "canonical_abbrev", "full_name", "note"], [])
+
+    result = loader.validate_inputs()
+    assert len(result["rubrics"]) == 2
+    assert len(result["load_links"]) == 1
+    assert result["unresolved"] == {"Unknown.": 1}
+    assert any("unresolved in-scope remedy aliases" in error for error in result["errors"])

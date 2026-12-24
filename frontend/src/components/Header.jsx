@@ -1,5 +1,7 @@
+import { DEFAULT_GRADE_WEIGHTS } from '../features/cases/CaseWorkspaceContext'
 import React, { useState } from 'react'
 import { Search, Database, Sliders, Sparkles, BookOpen, RefreshCw } from 'lucide-react'
+import { Link } from 'react-router-dom'
 
 export default function Header({ 
   status, 
@@ -7,31 +9,36 @@ export default function Header({
   onOpenDbModal, 
   weights, 
   onUpdateWeights,
-  selectedCount
+  selectedCount,
+  repertoryCode = 'KENT',
+  gradeMax = 3
 }) {
   const [showWeightsMenu, setShowWeightsMenu] = useState(false)
 
   return (
     <header className="border-b border-archival bg-paper/95 backdrop-blur-md sticky top-0 z-30 transition-all">
+      <div role="note" aria-label="Medical disclaimer" className="border-b border-terracotta/20 bg-terracotta-light/50 px-3 py-1.5 text-center text-[10px] sm:text-xs font-sans text-ink">
+        Study and reference tool only. It does not diagnose, prescribe, or replace professional medical care.
+      </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="py-3.5 flex items-center justify-between gap-4">
           
           {/* Masthead Branding */}
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-lg bg-sage text-paper-50 flex items-center justify-center font-serif text-lg font-bold shadow-subtle">
-              K
+            <div className="w-9 h-9 rounded-lg bg-sage text-paper-50 flex items-center justify-center font-serif text-xs font-bold tracking-tight shadow-subtle">
+              K+B
             </div>
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-ink leading-tight">
-                  Kent's Repertory
+                  Kent and Boericke Repertory
                 </h1>
                 <span className="hidden sm:inline-block px-2 py-0.5 text-[10px] uppercase font-mono tracking-widest bg-paper-200 text-ink-muted rounded border border-archival">
                   v2.4 Archival
                 </span>
               </div>
               <p className="text-xs text-ink-subtle font-sans hidden sm:block">
-                Clinical Repertorization & Materia Medica Totality
+                Homeopathic Repertory Study & Materia Medica Reference
               </p>
             </div>
           </div>
@@ -44,7 +51,7 @@ export default function Header({
             >
               <div className="flex items-center gap-2">
                 <Search className="w-3.5 h-3.5 text-ink-subtle group-hover:text-sage transition-colors" />
-                <span>Search Kent's rubrics across all chapters...</span>
+                <span>Search {repertoryCode === 'KENT' ? 'Kent' : 'Boericke'} rubrics across all chapters...</span>
               </div>
               <div className="flex items-center gap-1 font-mono text-[10px] bg-paper-50 border border-archival px-1.5 py-0.5 rounded text-ink-subtle shadow-subtle">
                 <span>⌘</span>
@@ -55,6 +62,12 @@ export default function Header({
 
           {/* Right Controls: Weights & Database Status */}
           <div className="flex items-center gap-2 sm:gap-3">
+
+            <Link to="/materia-medica" aria-label="Open Materia Medica library"
+              className="flex items-center gap-1.5 rounded-lg border border-archival bg-paper-100 px-2.5 py-1.5 text-xs text-ink-muted transition-colors hover:bg-paper-200 hover:text-ink">
+              <BookOpen className="h-3.5 w-3.5 text-sage" />
+              <span className="hidden sm:inline">Materia Medica</span>
+            </Link>
             
             {/* Mobile Search Icon */}
             <button
@@ -78,7 +91,7 @@ export default function Header({
               >
                 <Sliders className="w-3.5 h-3.5 text-sage" />
                 <span className="hidden sm:inline">Weights:</span>
-                <span className="font-semibold text-ink">{weights[1]}:{weights[2]}:{weights[3]}</span>
+                <span className="font-semibold text-ink">{gradeMax === 2 ? `${weights[1]}:${weights[2]}` : `${weights[1]}:${weights[2]}:${weights[3]}`}</span>
               </button>
 
               {/* Weights Popover */}
@@ -87,19 +100,19 @@ export default function Header({
                   <div className="flex items-center justify-between pb-2 border-b border-archival mb-3">
                     <span className="font-serif font-semibold text-ink text-sm">Grade Intensity Multipliers</span>
                     <button 
-                      onClick={() => onUpdateWeights({ 1: 3, 2: 2, 3: 1 })}
+                      onClick={() => onUpdateWeights({ ...DEFAULT_GRADE_WEIGHTS })}
                       className="text-[10px] text-sage hover:underline font-mono"
                     >
-                      Reset (3:2:1)
+                      Reset ({gradeMax === 2 ? '1:2' : '1:2:3'})
                     </button>
                   </div>
                   
                   <div className="space-y-3">
                     <div>
                       <div className="flex justify-between items-center mb-1">
-                        <span className="flex items-center gap-1.5 font-medium text-terracotta">
-                          <span className="w-2 h-2 rounded-full bg-terracotta inline-block"></span>
-                          Grade 1 (Bold / Red)
+                        <span className="flex items-center gap-1.5 font-medium text-ink-muted">
+                          <span className="w-2 h-2 rounded-full bg-ink-subtle inline-block"></span>
+                          Grade 1 (Plain)
                         </span>
                         <span className="font-mono font-bold text-ink">{weights[1]}x</span>
                       </div>
@@ -109,16 +122,16 @@ export default function Header({
                         max="10"
                         value={weights[1]}
                         onChange={(e) => onUpdateWeights({ ...weights, 1: Number(e.target.value) })}
-                        className="w-full accent-terracotta cursor-pointer"
+                        className="w-full accent-ink-muted cursor-pointer"
                       />
-                      <div className="text-[10px] text-ink-subtle">Highest clinical keynote confirmation</div>
+                      <div className="text-[10px] text-ink-subtle">Plain text in {repertoryCode === 'KENT' ? 'Kent' : 'Boericke'}</div>
                     </div>
 
                     <div>
                       <div className="flex justify-between items-center mb-1">
-                        <span className="flex items-center gap-1.5 font-medium text-cobalt">
-                          <span className="w-2 h-2 rounded-full bg-cobalt inline-block"></span>
-                          Grade 2 (Italics / Blue)
+                          <span className={`flex items-center gap-1.5 font-medium ${gradeMax === 2 ? 'text-terracotta' : 'text-cobalt'}`}>
+                          <span className={`w-2 h-2 rounded-full inline-block ${gradeMax === 2 ? 'bg-terracotta' : 'bg-cobalt'}`}></span>
+                          Grade 2 ({gradeMax === 2 ? 'Italic / highest Boericke grade' : 'Italics / Blue'})
                         </span>
                         <span className="font-mono font-bold text-ink">{weights[2]}x</span>
                       </div>
@@ -130,14 +143,14 @@ export default function Header({
                         onChange={(e) => onUpdateWeights({ ...weights, 2: Number(e.target.value) })}
                         className="w-full accent-cobalt cursor-pointer"
                       />
-                      <div className="text-[10px] text-ink-subtle">Moderate clinical confirmation</div>
+                      <div className="text-[10px] text-ink-subtle">{gradeMax === 2 ? 'Highest Boericke grade' : 'Middle Kent grade'}</div>
                     </div>
 
-                    <div>
+                    {gradeMax >= 3 && <div>
                       <div className="flex justify-between items-center mb-1">
-                        <span className="flex items-center gap-1.5 font-medium text-ink-muted">
-                          <span className="w-2 h-2 rounded-full bg-ink-subtle inline-block"></span>
-                          Grade 3 (Standard / Roman)
+                        <span className="flex items-center gap-1.5 font-medium text-terracotta">
+                          <span className="w-2 h-2 rounded-full bg-terracotta inline-block"></span>
+                          Grade 3 (Bold / Red)
                         </span>
                         <span className="font-mono font-bold text-ink">{weights[3]}x</span>
                       </div>
@@ -147,10 +160,10 @@ export default function Header({
                         max="10"
                         value={weights[3]}
                         onChange={(e) => onUpdateWeights({ ...weights, 3: Number(e.target.value) })}
-                        className="w-full accent-ink-muted cursor-pointer"
+                        className="w-full accent-terracotta cursor-pointer"
                       />
-                      <div className="text-[10px] text-ink-subtle">Standard repertory link</div>
-                    </div>
+                      <div className="text-[10px] text-ink-subtle">Highest repertory grade</div>
+                    </div>}
                   </div>
 
                   <div className="mt-3 pt-2 border-t border-archival flex justify-end">
@@ -169,7 +182,7 @@ export default function Header({
             <button
               onClick={onOpenDbModal}
               className={`flex items-center gap-1.5 px-2.5 py-1.5 text-xs rounded-lg border transition-colors ${
-                status?.mode === 'live'
+                status?.connected
                   ? 'bg-sage-light border-sage/40 text-sage hover:bg-sage/10'
                   : 'bg-paper-100 border-archival text-ink-muted hover:bg-paper-200'
               }`}
@@ -177,9 +190,9 @@ export default function Header({
             >
               <Database className="w-3.5 h-3.5 text-sage" />
               <span className="font-medium hidden sm:inline">
-                {status?.mode === 'live' ? 'Live Supabase' : 'Offline Backup'}
+                {status?.connected ? 'PostgreSQL' : 'Database unavailable'}
               </span>
-              <span className={`w-1.5 h-1.5 rounded-full ${status?.mode === 'live' ? 'bg-emerald-600 animate-pulse' : 'bg-amber-600'}`}></span>
+              <span className={`w-1.5 h-1.5 rounded-full ${status?.connected ? 'bg-emerald-600' : 'bg-amber-600'}`}></span>
             </button>
 
           </div>

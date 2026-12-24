@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from 'react'
 import { ChevronRight, Folder, FolderOpen, Plus, Check, Search, BookOpen, Layers } from 'lucide-react'
+import { api } from '../lib/api/client'
 
 export default function ChapterNavigator({
   onAddRubric,
   onRemoveRubric,
-  selectedRubricIds = []
+  selectedRubricIds = [],
+  repertoryCode = 'KENT'
 }) {
   const [chapters, setChapters] = useState([])
   const [selectedChapter, setSelectedChapter] = useState(null)
@@ -13,43 +15,50 @@ export default function ChapterNavigator({
   const [subChildRubrics, setSubChildRubrics] = useState([])
   const [loading, setLoading] = useState(false)
   const [filterText, setFilterText] = useState('')
+  const [loadError, setLoadError] = useState(null)
 
-  // Load root chapters on mount
-  useEffect(() => {
-    async function loadChapters() {
-      try {
-        setLoading(true)
-        const res = await fetch('/api/chapters')
-        if (res.ok) {
-          const data = await res.json()
-          setChapters(data)
-          if (data.length > 0) {
-            handleSelectChapter(data[0])
-          }
-        }
-      } catch (err) {
-        console.error('Failed to load chapters:', err)
-      } finally {
-        setLoading(false)
+  // Load root chapters on mount (and again when the user presses "Try again")
+  async function loadChapters() {
+    setLoadError(null)
+    try {
+      setLoading(true)
+      const data = await api.chapters(repertoryCode)
+      setChapters(data)
+      if (data.length > 0) {
+        await handleSelectChapter(data[0])
+      } else {
+        setSelectedChapter(null)
+        setChildRubrics([])
       }
+    } catch (err) {
+      console.error('Failed to load chapters:', err)
+      setLoadError(
+        "We couldn't load the repertory chapters. Check that the backend server is running " +
+        '(uvicorn on port 8000), then try again.'
+      )
+    } finally {
+      setLoading(false)
     }
+  }
+
+  useEffect(() => {
     loadChapters()
-  }, [])
+  }, [repertoryCode])
 
   // Handle selecting a root chapter
   const handleSelectChapter = async (chap) => {
     setSelectedChapter(chap)
     setActiveSubParent(null)
     setSubChildRubrics([])
+    setChildRubrics([])
+    setLoadError(null)
     try {
       setLoading(true)
-      const res = await fetch(`/api/rubrics/children/${chap.rubric_id}`)
-      if (res.ok) {
-        const data = await res.json()
-        setChildRubrics(data)
-      }
+      const data = await api.children(chap.rubric_id, repertoryCode)
+      setChildRubrics(data)
     } catch (err) {
       console.error('Failed to load children:', err)
+      setLoadError("We couldn't load rubrics for this chapter. Check the database connection, then try again.")
     } finally {
       setLoading(false)
     }
@@ -65,11 +74,8 @@ export default function ChapterNavigator({
 
     setActiveSubParent(rubric)
     try {
-      const res = await fetch(`/api/rubrics/children/${rubric.rubric_id}`)
-      if (res.ok) {
-        const data = await res.json()
-        setSubChildRubrics(data)
-      }
+      const data = await api.children(rubric.rubric_id, repertoryCode)
+      setSubChildRubrics(data)
     } catch (err) {
       console.error('Failed to load sub-children:', err)
     }
@@ -87,7 +93,7 @@ export default function ChapterNavigator({
         <div className="flex items-center gap-2">
           <BookOpen className="w-4 h-4 text-sage" />
           <h2 className="font-serif text-sm font-semibold text-ink">
-            Kent Taxonomy Explorer
+            {repertoryCode === 'KENT' ? 'Kent Taxonomy Explorer' : 'Boericke Repertory Explorer'}
           </h2>
         </div>
         <span className="text-[11px] font-mono text-ink-subtle">
@@ -97,7 +103,7 @@ export default function ChapterNavigator({
 
       <div className="grid grid-cols-12 flex-1 min-h-0 divide-x divide-archival">
         
-        {/* Column 1: Kent's Root Chapters */}
+        {/* Column 1: Selected repertory root chapters */}
         <div className="col-span-4 overflow-y-auto p-2 space-y-1 bg-paper-100/50">
           <div className="text-[10px] font-mono uppercase tracking-wider text-ink-subtle px-2 py-1">
             Chapters
@@ -145,9 +151,28 @@ export default function ChapterNavigator({
 
           {/* Rubrics List */}
           <div className="flex-1 overflow-y-auto p-2 space-y-1">
-            {loading ? (
+            {loadError ? (
+              <div role="alert" className="p-6 text-center text-xs font-sans space-y-3">
+                <p className="text-terracotta">{loadError}</p>
+                <button
+                  type="button"
+                  onClick={loadChapters}
+                  className="px-3 py-1.5 rounded-lg border border-terracotta-border bg-terracotta-light text-terracotta font-medium hover:opacity-90"
+                >
+                  Try again
+                </button>
+              </div>
+            ) : loading ? (
               <div className="p-6 text-center text-xs text-ink-subtle font-mono">
                 Loading rubrics...
+              </div>
+            ) : loadError ? (
+              <div role="alert" className="p-6 text-center text-xs font-sans space-y-3">
+                <p className="text-terracotta">{loadError}</p>
+                <button type="button" onClick={() => selectedChapter ? handleSelectChapter(selectedChapter) : loadChapters()}
+                  className="px-3 py-1.5 rounded-lg border border-terracotta-border bg-terracotta-light text-terracotta font-medium hover:opacity-90">
+                  Try again
+                </button>
               </div>
             ) : filteredChildren.length === 0 ? (
               <div className="p-6 text-center text-xs text-ink-subtle font-sans">

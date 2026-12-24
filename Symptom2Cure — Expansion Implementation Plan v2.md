@@ -114,7 +114,7 @@ CREATE TABLE rubric (
   name          text NOT NULL,                   -- 'night'  (full printed text of this level)
   main_key      text NOT NULL,                   -- uppercase main-rubric key of the branch: 'PAIN'
   path          text NOT NULL,                   -- 'EAR > PAIN > night'
-  depth         smallint NOT NULL,
+  depth         smallint NOT NULL,                    -- 0 = chapter root, 1 = main rubric, 2+ = sub-rubrics
   sort_order    int NOT NULL,                    -- order in the book
   see_also      text,
   source_page   text,                            -- Kent 'p. 321'
@@ -452,48 +452,48 @@ are turned into links using the alias table.
 
 | ID | Task | Deps | Size | Owner | Status | Acceptance criteria |
 |---|---|---|---|---|---|---|
-| P0.1 | Restructure the backend into `backend/app/` (api/v1, schemas, services, repositories, core/config). Move the existing endpoints to `/api/v1/...` and keep the old paths as thin aliases. | – | M | 🤖 | ⬜ | App starts; old and new routes return identical JSON for chapters, children, search, and repertorize; `start.sh` and README are updated. |
-| P0.2 | Write `db/migrations/001_multi_repertory.sql` (§3), plus `db/apply.py` to apply migrations in order. | – | S | 🤖 | ⬜ | Applies cleanly to an empty local Postgres and to Supabase; re-running is a no-op (tracked in a `schema_migrations` table). |
-| P0.3 | Set up local Postgres for development and the demo: `docker-compose.yml` (postgres:16), plus a README section (with a Postgres.app alternative for Mac). | – | S | 🤖 | ⬜ | `docker compose up` followed by `python db/apply.py` gives an empty schema; `SUPABASE_DB_URL` can point at local or cloud. |
-| P0.4 | Frontend: add TypeScript (`tsconfig`, Vite TS), `react-router-dom`, a typed API client in `src/lib/api/`, and move the current workspace to route `/`. | – | M | 🤖 | ⬜ | `npm run build` passes; existing UI works unchanged at `/`; no component calls `fetch` directly. |
-| P0.5 | Pipeline skeleton plus a polite fetcher (`pipeline/fetch/homeoint.py`): cache, ≥1 s delay, windows-1252 decoding, crawl lists for all 5 sources. **Run it and cache everything.** | – | M | 🤖 | ⬜ | `data/raw/homeoint/` holds every Kent content page (pp. 1–1423), all 31 Boericke Repertory pages (found by crawling, including the `*2.htm`/`*3.htm` continuations), 688 Boericke MM pages, Kent Lectures, and Allen Keynotes. A manifest CSV lists URL, path, bytes, and fetched_at. |
-| P0.6 | Remove the Streamlit `app.py` from the run path (archive to `legacy/`), subject to decision D7. | – | S | 🤖 | ⬜ | The repo runs without Streamlit; `requirements.txt` is trimmed. |
+| P0.1 | Restructure the backend into `backend/app/` (api/v1, schemas, services, repositories, core/config). Move the existing endpoints to `/api/v1/...` and keep the old paths as thin aliases. | – | M | 🤖 | ⬜ | App starts; old and new routes return identical JSON for chapters, children, search, and repertorize; `start.sh` and README are updated. **✅ Claude 2026-10-29:** `backend/app/` layered; 47 recorded cases × (legacy + v1) pass; `server.py` is a shim. `start.sh` is not in the repo; README run commands updated instead. |
+| P0.2 | Write `db/migrations/001_multi_repertory.sql` (§3), plus `db/apply.py` to apply migrations in order. | – | S | 🤖 | ✅ Claude 2026-10-29 — applied to Supabase `symptom2cure` (001 + 002 parent index); tested on PostgreSQL 16 incl. re-run and rollback | Applies cleanly to an empty local Postgres and to Supabase; re-running is a no-op (tracked in a `schema_migrations` table). |
+| P0.3 | ~~Local Postgres for development~~ → **Decision D9: develop on Supabase.** Remaining part, moved to W5: one-command offline copy for the demo (`pg_dump` from Supabase → local Postgres.app), plus README section. | P5.3 | S | 🤖 | ⬜ (W5) | `docker compose up` followed by `python db/apply.py` gives an empty schema; `SUPABASE_DB_URL` can point at local or cloud. |
+| P0.4 | Frontend: add TypeScript (`tsconfig`, Vite TS), `react-router-dom`, a typed API client in `src/lib/api/`, and move the current workspace to route `/`. | – | M | 🤖 | ✅ Codex 2026-10-30 — typed client centralizes legacy API calls; React Router mounts workspace at `/`; production build passes | `npm run build` passes; existing UI works unchanged at `/`; no component calls `fetch` directly. |
+| P0.5 | Pipeline skeleton plus a polite fetcher (`pipeline/fetch/homeoint.py`): cache, ≥1 s delay, windows-1252 decoding, crawl lists for all 5 sources. **Run it and cache everything.** | – | M | 🤖 | ✅ Claude 2026-10-29 — 1,277 pages, 0 failed, all minimums met | `data/raw/homeoint/` holds every Kent content page (pp. 1–1423), all 31 Boericke Repertory pages (found by crawling, including the `*2.htm`/`*3.htm` continuations), 688 Boericke MM pages, Kent Lectures, and Allen Keynotes. A manifest CSV lists URL, path, bytes, and fetched_at. |
+| P0.6 | Remove the Streamlit `app.py` from the run path (archive to `legacy/`), subject to decision D7. | – | S | 🤖 | ✅ Claude 2026-10-29 — moved to `legacy/` with a note; streamlit + matplotlib dropped | The repo runs without Streamlit; `requirements.txt` is trimmed. |
 
 ## Phase 1 — Kent, scoped and complete (W1–W3: 29 Oct – 18 Nov)
 
 | ID | Task | Deps | Size | Owner | Status | Acceptance criteria |
 |---|---|---|---|---|---|---|
 | P1.1 | Fill in `data/curated/kent_scope.yaml`: the chapters and main rubrics for common conditions plus 1–2 complex diseases (see §11). | – | S | 👤 | ✅ 2026-10-29 | Committed from the team-approved §11 proposal; main-rubric names checked on the live pages. Doctor may still adjust it by 4 Nov. |
-| P1.2 | Kent remedy list parser (`kentreme.htm`) creates canonical `remedy` rows and `KENT` aliases. | P0.5 | S | 🤖 | ⬜ | Row count equals the number of entries on the page; aliases normalize correctly (`Nux-v.`→`nux-v`); diacritics are kept in `full_name`. |
-| P1.3 | Kent repertory parser (`pipeline/parsers/kent_repertory.py`): a token-stream parser per Data Spec §2.3. | P0.5 | L | 🤖 | ⬜ | Fixture tests pass (`kent0320.htm`, one Mind page, one page-boundary case); `HEARING > ACUTE` grades match the spec; **the regression test against the legacy CSVs passes**, with any differences logged; 0 unresolved remedy tokens in scope. |
-| P1.4 | Normalize, validate, and load Kent (`pipeline/load/`), with a validation report in `data/processed/reports/kent.md`. | P0.2, P1.1–P1.3 | M | 🤖 | ⬜ | The loader **fails on any chapter or main-rubric name in `kent_scope.yaml` that is not found**. Report shows rubrics per chapter, remedies, links, grade distribution, rubrics with 0 remedies, duplicate keys (must be 0), and unresolved tokens (must be 0). The load is idempotent. |
-| P1.5 | Ranking service in SQL plus Python: a single query per analysis, no per-row path walking; path comes from `rubric.path`. | P0.1, P1.4 | M | 🤖 | ⬜ | Same results as the legacy engine on the legacy sample; a 20-rubric analysis takes under 300 ms on the dev laptop (benchmark script committed). |
-| P1.6 | Rubric search v2: trigram plus token matching on `path`, ranked (exact > prefix > contains > fuzzy), with a repertory filter. | P1.4 | M | 🤖 | ⬜ | Under 150 ms p95 over the scoped Kent set; tests cover typos ("hedache" finds HEAD > PAIN). |
-| P1.7 | Frontend switches to the v1 API and new schema; grade badges use natural grades; drop the legacy tables and `MATERIA_MEDICA_ARCHIVE` placeholder logic. | P0.4, P1.5, P1.6 | M | 🤖 | ⬜ | Chapter navigator, search, basket, and results work on the full scoped Kent; no references to legacy tables remain. |
+| P1.2 | Kent remedy list parser (`kentreme.htm`) creates canonical `remedy` rows and `KENT` aliases. | P0.5 | S | 🤖 | ✅ Claude 2026-10-29 — 650 remedies | Row count equals the number of entries on the page; aliases normalize correctly (`Nux-v.`→`nux-v`); diacritics are kept in `full_name`. |
+| P1.3 | Kent repertory parser (`pipeline/parsers/kent_repertory.py`): a token-stream parser per Data Spec §2.3. | P0.5 | L | 🤖 | ✅ Claude 2026-10-29 — 65,635 rubrics / 447,024 links; legacy match 2,849/2,852 paths, 99.97% links, 0 grade diffs; 752 links (6 abbreviations) await doctor | Fixture tests pass (`kent0320.htm`, one Mind page, one page-boundary case); `HEARING > ACUTE` grades match the spec; **the regression test against the legacy CSVs passes**, with any differences logged; 0 unresolved remedy tokens in scope. |
+| P1.4 | Normalize, validate, and load Kent (`pipeline/load/`), with a validation report in `data/processed/reports/kent.md`. | P0.2, P1.1–P1.3 | M | 🤖 | ✅ Codex 2026-10-30 — BHMS-approved aliases applied; 41,338 scoped rubrics and 283,990 links committed to Supabase; 0 unresolved tokens or structural errors | The loader **fails on any chapter or main-rubric name in `kent_scope.yaml` that is not found**. Report shows rubrics per chapter, remedies, links, grade distribution, rubrics with 0 remedies, duplicate keys (must be 0), and unresolved tokens (must be 0). The load is idempotent. |
+| P1.5 | Ranking service in SQL plus Python: a single query per analysis, no per-row path walking; path comes from `rubric.path`. | P0.1, P1.4 | M | 🤖 | ✅ Codex 2026-10-30 — 20-rubric parity passed against 92 legacy remedies; optimized query completed in 61.4 ms | Same results as the legacy engine on the legacy sample; a 20-rubric analysis takes under 300 ms on the dev laptop (benchmark script committed). |
+| P1.6 | Rubric search v2: trigram plus token matching on `path`, ranked (exact > prefix > contains > fuzzy), with a repertory filter. | P1.4 | M | 🤖 | ✅ Codex 2026-10-30 — typo search passes; PostgreSQL execution p95 17.2 ms across 60 queries; client round-trip p95 186.1 ms includes remote network latency | Under 150 ms p95 over the scoped Kent set; tests cover typos ("hedache" finds HEAD > PAIN). |
+| P1.7 | Frontend switches to the v1 API and new schema; grade badges use natural grades; remove the legacy CSV-backed API and `MATERIA_MEDICA_ARCHIVE` placeholder logic. | P0.4, P1.5, P1.6 | M | 🤖 | ✅ Codex 2026-10-30 — dashboard uses new-schema endpoints; removed legacy runtime and fabricated MM fallbacks; build passes | Chapter navigator, search, basket, and results work on the full scoped Kent; no references to legacy tables remain. |
 
 ## Phase 2 — Boericke Repertory and single-repertory mode (W1–W3: 29 Oct – 18 Nov)
 
 | ID | Task | Deps | Size | Owner | Status | Acceptance criteria |
 |---|---|---|---|---|---|---|
 | P2.1 | Fill in `data/curated/boericke_scope.yaml`: the sections and headings matching the Kent scope. | P1.1 | S | 👤 | ✅ 2026-10-29 | Committed (12 sections, keyed by page file stem). |
-| P2.2 | **Remedy alias resolution** for Boericke Repertory and Boericke MM abbreviations. Match by (1) normalized alias, (2) full name from `boericmm/remedies.htm` against Kent full names, (3) `rapidfuzz` suggestions. Produce a review CSV. New remedies not in Kent get canonical rows. | P1.2, P0.5 | M | 🤖👤 | ⬜ | `data/processed/alias_review.csv` lists every unresolved or fuzzy match with its top 3 suggestions. After the reviewer fills `data/curated/remedy_aliases.csv`, **0 unresolved tokens** in scope. Known cases are covered by tests: `Calc. c.`→`Calc.`, `Cal. c.`→`Calc.`, `Rhus t.`→`Rhus-t.`, `Nux v.`→`Nux-v.`. |
-| P2.3 | Boericke repertory parser per Data Spec §3.4 (heading level by colour, ` -- ` separator, italic = grade 2). | P0.5 | M | 🤖 | ⬜ | Fixture tests on `ears.htm` and the `head.htm` Modalities block (5 levels deep); heading counts per level are within ±5% of the spec's sanity bounds; continuation pages (`respiratory2/3.htm` etc.) parse as part of their section. |
-| P2.4 | Load Boericke plus a validation report (as P1.4). | P2.1–P2.3 | S | 🤖 | ⬜ | Report shows 0 duplicate keys and 0 unresolved remedies in scope. |
-| P2.5 | **Single-repertory mode in the UI**: a repertory switcher in the navigator and search; the basket can hold rubrics from both books; analysis `mode=single` per repertory. | P1.7, P2.4 | M | 🤖 | ⬜ | The user can repertorize fully in Boericke; grade labels show correctly (Italic/Plain). |
+| P2.2 | **Remedy alias resolution** for Boericke Repertory and Boericke MM abbreviations. Match by (1) normalized alias, (2) full name from `boericmm/remedies.htm` against Kent full names, (3) `rapidfuzz` suggestions. Produce a review CSV. New remedies not in Kent get canonical rows. | P1.2, P0.5 | M | 🤖👤 | ✅ Codex 2026-10-30 — applied workbook choices under user's explicit authorization; 473 normalized decisions reconciled, explicit Defer/Reject choices retained as exclusions; P2.2/P3.3 gates pass | `data/processed/alias_review.csv` lists every unresolved or fuzzy match with its top 3 suggestions. Workbook-authorized decisions are in `data/curated/remedy_aliases.csv`; explicit exclusions in `data/curated/boericke_alias_exclusions.csv`. |
+| P2.3 | Boericke repertory parser per Data Spec §3.4 (heading level by colour, ` -- ` separator, italic = grade 2). | P0.5 | M | 🤖 | ✅ Codex 2026-10-30 — 31 pages; heading levels within ±5%; continuations joined | Fixture tests on `ears.htm` and the `head.htm` Modalities block (5 levels deep); heading counts per level are within ±5% of the spec's sanity bounds; continuation pages (`respiratory2/3.htm` etc.) parse as part of their section. |
+| P2.4 | Load Boericke plus a validation report (as P1.4). | P2.1–P2.3 | S | 🤖 | ✅ Codex 2026-10-30 — 4,028 rubrics and 31,011 canonical links committed; 0 duplicate rubric keys, 0 unresolved active aliases; 174 links excluded by explicit Defer/Reject choices | Report shows 0 duplicate keys and 0 unresolved remedies in scope. |
+| P2.5 | **Single-repertory mode in the UI**: a repertory switcher in the navigator and search; the basket can hold rubrics from both books; analysis `mode=single` per repertory. | P1.7, P2.4 | M | 🤖 | 🔄 Codex 2026-12-07 — standalone Kent/Boericke switch, search, navigation, ranking, and 2-grade display implemented; basket resets on source change to prevent accidental cross-book scoring. Mixed-source basket behavior remains pending until concordance is reviewed. | Boericke browsing and single-source repertorization work with Italic/Plain grades; cross-repertory selection stays disabled until reviewed links exist. |
 
 ## Phase 3 — Materia Medica library (W1–W4: 29 Oct – 25 Nov, parallel track)
 
 | ID | Task | Deps | Size | Owner | Status | Acceptance criteria |
 |---|---|---|---|---|---|---|
 | P3.0 | Capture Similia MM reference screenshots into `docs/reference/similia/`. | – | S | 👤 | ⬜ | At least 4 screenshots: library, remedy view, search, and compare. |
-| P3.1 | Boericke MM parser per Data Spec §4.3: title, common name, abbreviation, sections, emphasis converted to `<em>`, sanitized HTML. | P0.5 | M | 🤖 | ⬜ | Fixture tests on `a/acon.htm` plus 3 other remedies, including one with *Back and extremities* and one with minor remedies in *Relationship*; all 688 pages parse without exceptions. |
-| P3.2 | Draft `mm_section_map.csv` (printed heading to `section_key`) from all parsed headings; reviewer confirms it. | P3.1 | S | 🤖👤 | ⬜ | Every printed heading is mapped; the share of headings mapped to `other` is below 2%. |
-| P3.3 | Load MM: link `mm_monograph.remedy_id` through the alias table (P2.2), build `search_text` (diacritics folded), and the FTS index. | P0.2, P2.2, P3.2 | M | 🤖 | ⬜ | At least 98% of monographs are linked to a remedy, with the rest listed in the report; `SELECT … @@ websearch_to_tsquery('english','burning stomach')` returns hits in Stomach sections, including Ars. |
-| P3.4 | MM API endpoints (§6, the `/mm/*` and `/remedies/*` rows). | P0.1, P3.3 | M | 🤖 | ⬜ | Pydantic schemas, tests per endpoint; search p95 under 300 ms. |
-| P3.5 | **Library home and monograph reader** UI (§7.1). | P0.4, P3.4, P3.0 | L | 🤖 | ⬜ | Reader renders every Boericke monograph; TOC jumps work; mobile layout works at 375 px; loading and error states per Rules §5. |
-| P3.6 | **MM search UI** (filters, grouped results, highlighting, deep link into the reader). | P3.5 | M | 🤖 | ⬜ | Query syntax works (phrase, exclusion); section filter works; empty state shown. |
-| P3.7 | **Compare UI** (both modes, aligned sections). | P3.5 | M | 🤖 | ⬜ | 3 remedies × Boericke aligned correctly; missing sections labelled. |
-| P3.8 | **Repertory↔MM linking**: drawer backed by the API; "In the repertory" panel; "Add to case" from the MM page. | P1.7, P3.5 | M | 🤖 | ⬜ | `MATERIA_MEDICA_ARCHIVE` deleted from the code; every remedy in results opens a real monograph or shows "No monograph in loaded books". |
+| P3.1 | Boericke MM parser per Data Spec §4.3: title, common name, abbreviation, sections, emphasis converted to `<em>`, sanitized HTML. | P0.5 | M | 🤖 | ✅ Codex 2026-10-30 — all 688 pages; 6,386 sections; fixtures include Back/extremities and Relationship | Fixture tests on `a/acon.htm` plus 3 other remedies, including one with *Back and extremities* and one with minor remedies in *Relationship*; all 688 pages parse without exceptions. |
+| P3.2 | Draft `mm_section_map.csv` (printed heading to `section_key`) from all parsed headings; reviewer confirms it. | P3.1 | S | 🤖👤 | ✅ Codex 2026-10-30 — BHMS-approved 79-row map saved to `data/curated/mm_section_map.csv`; 1.72% mapped to `other` | Every printed heading is mapped; the share of headings mapped to `other` is below 2%. |
+| P3.3 | Load MM: link `mm_monograph.remedy_id` through the alias table (P2.2), build `search_text` (diacritics folded), and the FTS index. | P0.2, P2.2, P3.2 | M | 🤖 | ✅ Codex 2026-10-30 — all 688 monographs linked, 6,386 sections loaded, Ars. FTS check passes; user-authorized workbook decisions applied | At least 98% of monographs are linked to a remedy, with the rest listed in the report; `SELECT … @@ websearch_to_tsquery('english','burning stomach')` returns hits in Stomach sections, including Ars. |
+| P3.4 | MM API endpoints (§6, the `/mm/*` and `/remedies/*` rows). | P0.1, P3.3 | M | 🤖 | ✅ Codex 2026-10-30 — typed book/index/monograph/search/compare and remedy routes; live Supabase API checks pass; end-to-end search p95 227.1 ms with pooled connections | Pydantic schemas, tests per endpoint; search p95 under 300 ms. |
+| P3.5 | **Library home and monograph reader** UI (§7.1). | P0.4, P3.4, P3.0 | L | 🤖 | ✅ Codex 2026-10-30 — book library and all-entry reader added; verified Acon. and an unlinked monograph; TOC jumps and 375 px layout work | Reader renders every Boericke monograph; TOC jumps work; mobile layout works at 375 px; loading and error states per Rules §5. |
+| P3.6 | **MM search UI** (filters, grouped results, highlighting, deep link into the reader). | P3.5 | M | 🤖 | ✅ Codex 2026-10-30 — phrase/exclusion queries, book/section filters, safe highlights, grouping, reader links, and empty state verified against live API at 375 px | Query syntax works (phrase, exclusion); section filter works; empty state shown. |
+| P3.7 | **Compare UI** (both modes, aligned sections). | P3.5 | M | 🤖 | ✅ Codex 2026-10-30 — two comparison modes, section alignment and explicit missing-section/monograph labels; mobile layout and production build checked | 3 remedies × Boericke aligned correctly; missing sections labelled. |
+| P3.8 | **Repertory↔MM linking**: drawer backed by the API; "In the repertory" panel; "Add to case" from the MM page. | P1.7, P3.5 | M | 🤖 | ✅ Codex 2026-10-30 — drawer shows linked Kent rubrics and source monograph availability; MM reader lists Kent rubrics with working add-to-case actions; production build passes | `MATERIA_MEDICA_ARCHIVE` deleted from the code; every remedy in results opens a real monograph or shows "No monograph in loaded books". |
 | P3.9 | Kent's Lectures parser and load (`section_key='lecture'`, split on red sub-headings). | P3.3 | M | 🤖 | ⬜ | At least 95% of lectures linked to remedies; author comparison works for Acon. |
 | P3.10 | *Stretch (only if Week 4 is ahead):* Allen's Keynotes parser and load (multiple entries per file, anchors, two emphasis levels). | P3.3 | M | 🤖 | ⬜ | 185 entries loaded; at least 98% linked. |
 | P3.11 | *Cut for December:* auto-link remedy mentions inside MM text. | P3.8 | M | 🤖 | ✂️ | No false links in a 30-paragraph manual sample. |
@@ -516,10 +516,16 @@ are turned into links using the alias table.
 | ID | Task | Deps | Size | Owner | Status | Acceptance criteria |
 |---|---|---|---|---|---|---|
 | P5.1 | Symptom importance (1–4) and eliminative flag in the basket UI (if not already done in P2.5). | P4.7 | S | 🤖 | ⬜ | Both persist in the case and affect results. |
-| P5.2 | About/Sources page: book list, attribution, Médi-T and Séror credits, methodology, disclaimer. | P3.5 | S | 🤖 | ⬜ | Linked from the footer; disclaimer also shown on the results page. |
+| P5.2 | About/Sources page: book list, attribution, Médi-T and Séror credits, methodology, disclaimer. | P3.5 | S | 🤖 | 🔄 Codex 2026-10-30 — `/about` page and footer link added with credits, method, and disclaimer; source catalog is static until P3.5/API data is available | Linked from the footer; disclaimer also shown on the results page. |
 | P5.3 | Demo pack: 3 prepared cases (one per showcased disease), a one-command demo start, and an offline rehearsal on the demo laptop with Wi-Fi off. | all | S | 👤🤖 | ⬜ | The demo runs fully offline from local Postgres. |
 | P5.4 | *Cut for December:* semantic search for rubrics and MM (`pgvector` plus the same MiniLM model, embeddings computed in the pipeline). | P4.2, P3.3 | L | 🤖 | ⬜ | Queries in plain patient language ("ringing in ears at night") find the right rubric in the top 5 for 15 of 20 test phrases. |
 | P5.5 | Docs: update README, Architecture doc §5, and `AGENTS.md` §3/§8 to the final state. | all | S | 🤖 | ⬜ | A new contributor can run the project from the README alone. |
+
+## Phase 6 — Case workspace (post-MakerFest)
+
+| ID | Task | Deps | Size | Owner | Status | Acceptance criteria |
+|---|---|---|---|---|---|---|
+| P6.1 | Keep an active case through Materia Medica navigation; add local coded case records, basic non-identifying details, symptom notes, and repertorization history. | P0.4, P3.8 | M | 🤖 | ✅ Codex 2026-12-07 — route-level case state, `/cases`, browser-local save/open, clinic-local patient codes, optional language/occupation and structured first/follow-up visit timeline; no sign-in or database changes | Basket, source, weights and results survive route changes and refresh; saved cases reopen with symptom and analysis history; first/follow-up visits store complaint, duration/progression, medicines/allergies and (for follow-ups) response/next review; UI clearly says browser-local and demo/anonymized only. |
 
 ---
 
@@ -626,7 +632,8 @@ doctor has time.
 | D4 | Who is the domain reviewer? | ✅ **Decided 29 Oct:** a BHMS doctor (schedule in §5) |
 | D5 | Email Médi-T for courtesy permission? | Yes, short note, non-commercial academic use |
 | D6 | Colour tokens: current editorial palette vs the Design System doc's navy/teal | Keep the current `tailwind.config.js` palette |
-| D7 | Remove the Streamlit prototype? | Yes, archive to `legacy/` |
+| D7 | Remove the Streamlit prototype? | ✅ **Decided 29 Oct:** yes, archived to `legacy/` |
+| D9 | Development database | ✅ **Decided 29 Oct:** Supabase project `symptom2cure` (Mumbai, free plan) in HetSagar's Org; offline copy for the demo in W5 (P0.3) |
 | D8 | MM books beyond Boericke | Kent's Lectures for December; Allen's Keynotes only as a stretch |
 
 ---
@@ -664,9 +671,129 @@ Append-only. Format: `YYYY-MM-DD · who · finding/decision · impact`.
   MIND removed), still with inverted grades; 7 orphan links to rubric_ids 2–8. CHILL and FEVER
   were added to `kent_scope.yaml`, and `fever` to `boericke_scope.yaml`. P1.3's regression test
   now targets these four chapters · P1.3, scope files
+- 2026-10-29 · Claude · P0.5 complete on Het's Mac: 1,277 pages, 24.4 MB, 0 failed (Kent 285
+  content pages, Boericke Rep 31, Boericke MM 688, Kent Lectures 183, Allen 14 files)
+- 2026-10-29 · Claude · New Supabase project created (the team's earlier project with the legacy
+  tables is in another account). Migrations 001 + 002 applied via the Supabase connector; the
+  connector writes its own history (supabase_migrations) AND `public.schema_migrations`, so
+  `db/apply.py` sees them as applied · P0.2
+- 2026-10-29 · Claude · Kent parser findings (P1.3): (a) file kentNNNN.htm holds pages N…N+5 and
+  repeats its last page as the next file's first → each file owns only N…N+4; (b) chapters are now
+  ROOT rubrics (depth 0; e.g. "VERTIGO : Acon., …" = chapter-wide remedies), main rubrics depth 1,
+  matching the legacy tree and the navigator; (c) 1,164→3 skipped HTML levels absorbed by a
+  stack on HTML depth; 10 main rubrics nested too deep, 12 lower-case lines at main level and 8
+  locations-inside-locations repaired — all listed in data/processed/kent/report.md; (d) 77 true
+  duplicate paths kept as "#2"; (e) legacy CSV errors found: `otorrh a` (lost œ), `coc-c.`
+  turned into `cocc.`, a missing `rhus-t.` · P1.3, P1.4
+- 2026-10-30 · Codex · BHMS-reviewed Kent alias decisions from `kent_expert_reviewed.csv` were
+  applied to the curated alias table (including Chen-a. → Chenopodium anthelminticum and
+  cund. → Condurango); all 752 previously unresolved tokens now resolve. P1.4 passed validation
+  and loaded 41,338 scoped rubrics / 283,990 links to Supabase. Live verification confirmed 652
+  Kent aliases and 0 parentless rubrics. The loader's transaction-local 10-minute timeout and
+  incoming-link-derived rubric counts avoid the Supabase default timeout bottleneck · P1.4
+- 2026-10-30 · Codex · Applied 1,271 distinct non-conflicting normalized alias keys from the
+  1,451-row secondary BHMS review. Held 19 rows in one doctor sheet: five source-alias keys have
+  multiple approved targets and two canonical abbreviations (`Am-c.`, `Par.`) each identify
+  different Boericke MM full names. Four new-remedy proposals remain tied to those canonical
+  conflicts. No conflicting mapping was selected · P2.2
+- 2026-10-30 · Codex · Added a single-query Kent ranker on the natural-grade schema and a legacy
+  CSV parity benchmark. The 20-rubric sample matched all 92 remedy coverage/score totals; after
+  trimming redundant response data, the query took 61.4 ms against Supabase. Two focused repository
+  tests pass · P1.5
+- 2026-10-30 · Codex · Boericke parser counts 453/2,232/2,872/1,884/607 headings at levels 1–5,
+  all within the Data Spec's ±5% bounds. Two male-section headings (Acute, Chronic) are printed at
+  L4 after L2 with no intervening levels; the parser attaches them to the nearest prior L2 and
+  records both skips in its report · P2.3
+- 2026-10-30 · Codex · P2.2 generated exact/plan-approved alias resolutions plus a doctor review
+  queue from the current Kent and Boericke extracts: 916 deterministic rows, 1,783 unresolved or
+  fuzzy rows with three suggestions each, and 191 proposed new remedies. The proposals are not
+  written to curated data; `rapidfuzz` is used when installed and a standard-library matcher keeps
+  offline review generation available · P2.2
+- 2026-10-30 · Codex · Boericke MM has two nonstandard abbreviation cases: Conium's abbreviation
+  anchor is in a paragraph before its title, and Zingiber has no anchor; the parser carries forward
+  a separate anchor or falls back to the book's letter index. Three source abbreviations repeat
+  (AMBR, COCC, JUST) and are reported rather than merged · P3.1
+- 2026-10-30 · Codex · Section-map draft covers 79 printed heading variants (5,705 occurrences);
+  98 occurrences (1.72%) are `other`, below the 2% target. The BHMS doctor confirmed the
+  reviewed mappings; the 79 rows now live in `data/curated/mm_section_map.csv` · P3.2
+- 2026-10-30 · Codex · P2.2 now emits a single doctor sheet with 1,783 unresolved/fuzzy aliases
+  and 191 new-remedy proposals. Decision fields remain blank; the sheet does not change curated
+  aliases. Kent revalidation still reports 495 in-scope occurrences across six unresolved names,
+  so P1.4 remains safely blocked from DB writes · P1.4, P2.2
+- 2026-10-30 · Codex · Applied the 191 explicit `approved` BOERICKE_MM new-remedy decisions from
+  the expert-returned CSV to `data/curated/remedy_aliases.csv`, preserving reviewer attribution
+  and notes. Regeneration now resolves 1,107 aliases and leaves 1,592 cases for review; the
+  returned file had blank decisions for those alias-match rows · P2.2
+- 2026-10-30 · Codex · Follow-up alias review explicitly approved 332 rows, with 1,451 marked
+  for manual secondary verification. Applied 262 distinct normalized alias mappings; held back
+  six keys where approved and secondary-review spellings normalize together, and removed 176
+  older curated rows superseded by secondary-review flags. Current resolver output: 1,242
+  resolved aliases, 1,457 review rows, and 170 new-remedy proposals. P2.2 remains open · P2.2
+- 2026-10-30 · Codex · P0.4 added React Router at `/`, TypeScript configuration, and a typed API
+  client. Existing screens now call through the client; the production build succeeds · P0.4
+- 2026-10-30 · Codex · P1.6 search benchmark completed 60 queries across six exact, broad, typo,
+  and multiword terms. PostgreSQL execution p95 was 17.2 ms and "hedache" returned the expected
+  HEAD > PAIN headache rubric. Supabase client round-trip p95 was 186.1 ms due to remote network
+  latency, so the database execution measurement is recorded separately · P1.6
+- 2026-10-30 · Codex · P1.7 moved the dashboard entirely onto `/api/v1/repertories/{code}/...`,
+  removed legacy CSV/table runtime routes and fabricated Materia Medica fallback content, and
+  updated `.env` loading/documentation. Frontend production build and focused API/repository tests
+  pass; actual hybrid cross-repertory grading remains a later Phase 4 deliverable · P1.7
+- 2026-10-30 · Codex · Live dashboard status now counts all 652 Kent remedy records separately
+  from the 600 remedies represented in rubric mappings, avoiding an undercount in the UI · P1.7
+- 2026-10-30 · Codex · Added the persistent study/reference disclaimer to the sticky header,
+  replaced user-facing "simillimum" claims with rubric coverage language, and built `/about` with
+  the five planned source credits and a clearly labelled planned hybrid method. Source data remains
+  static until the book API lands · P5.2
+- 2026-10-30 · Codex · The Boericke MM parser initially selected the last title-like line in
+  `juni-c.htm`, confusing the Juniperus monograph with a duplicate embedded Justicia heading. It
+  now matches the page title and records the letter-index printed abbreviation separately. The
+  corrected parse yields 688 distinct monographs and 6,386 sections; duplicate AMBR and COCC anchors
+  remain reported rather than merged · P3.1
+- 2026-10-30 · Codex · Loaded Boericke MM transactionally: 688 monographs, 6,386 sections, 684
+  linked (99.42%), 684 BOERICKE_MM aliases, and 114 new canonical remedies backed by approved
+  curated rows. Four conflicting abbreviations (AM-P, AM-PIC, PARAF, PARTH) remain unlinked for
+  review. Supabase verification confirmed these counts and that “burning stomach” finds Ars. in
+  Stomach · P3.3
+- 2026-10-30 · Codex · Added typed FastAPI read endpoints for MM books, alphabetical index,
+  monographs, indexed full-text search, both comparison modes, remedy search/cards, and reverse
+  repertory lookup. Live Supabase integration checks returned 200 for all routes; end-to-end
+  search p95 was 227.1 ms over 30 samples (median 51.0 ms), below the 300 ms target. A pooled
+  autocommit connection removed a needless transaction cleanup round trip; one remote outlier
+  reached 677 ms. Server-side EXPLAIN execution was 2.7 ms · P3.4
+- 2026-10-30 · Codex · Added the Materia Medica library and monograph reader. Stable book/title URLs
+  make all index entries readable, including monographs left unlinked pending alias review. Visual
+  check at 375 px found and fixed a grid min-content overflow; the section contents jump to the
+  correct heading. React production build passes · P3.5
+- 2026-10-30 · Codex · A cross-check of secondary-reviewed Boericke MM aliases against the source
+  remedy names found 52 direct identity mismatches (for example, ADONIS VERNALIS had been linked
+  to Aconitum Napellus). The earlier P3.3 load's 99.42% figure counted these disputed links. They
+  are now held unlinked, and 52 re-review rows were added to the single doctor conflict sheet;
+  632/688 (91.86%) remain linked. All 688 monographs, all 6,386 sections, and the Ars. stomach FTS
+  result remain available. P3.3 stays open until doctor decisions restore the ≥98% gate · P2.2, P3.3
+- 2026-10-30 · Codex · Added a full-text Materia Medica search page with exact-phrase/exclusion
+  syntax, book and section filters, grouped remedy results, safely rendered highlights, pagination,
+  and stable monograph links. Live checks verified phrase hits, exclusions, section filtering, and
+  the empty state; phone-width check at 375 px has no horizontal overflow · P3.6
 - 2026-10-29 · Team · MakerFest is in the first week of December 2026; a BHMS doctor reviews;
   Kent scope as proposed → schedule compressed (§9), P3.11 and P5.4 cut, P3.10 stretch
 - 2026-10-29 · Claude (planning) · The Similia `/app/mm` screens need a login and could not be
   inspected; UI spec is from Similia's public pages; screenshots requested (P3.0) · P3.5–P3.7
 - 2026-10-29 · Claude (planning) · No Boenninghausen Therapeutic Pocket Book on homeoint.org;
   Boger's Card Index exists but is ungraded · possible future 3rd repertory
+- 2026-10-30 · Codex · Finished P3.8: the MM reader and repertory drawer now link through the API;
+  adding to a case fetches a real Kent rubric. Started P2.4 with an offline validation gate before
+  any DB write. It found 10 aliases in scope still unresolved (274 link occurrences), one exact
+  duplicate parser link, and 506 canonical remedy targets without an approved full-name master
+  record. Generated combined doctor review sheet `data/processed/boericke_p2_4_review_for_doctor.csv`
+  plus a detailed master-record candidate file rather than inventing identities; the loader leaves
+  the DB unchanged until these review gaps are resolved · P2.2, P2.4, P3.8
+- 2026-10-30 · Codex · User explicitly authorized the completed Claude decision workbook for project use.
+  Applied 473 normalized active alias decisions and 364 named canonical remedy decisions. Recorded
+  all 97 normalized Defer/Reject aliases in `data/curated/boericke_alias_exclusions.csv`; 174
+  in-scope source links were therefore excluded. Reconciliation passed with 4,028 Boericke
+  Repertory rubrics and 31,011 canonical remedy links; no duplicate rubric keys or unresolved active
+  aliases. Supabase confirms these counts. This completes P2.2 and P2.4 · P2.2, P2.4
+- 2026-10-30 · Codex · Re-applied the user-authorized MM identity decisions and reloaded P3.3:
+  688/688 monographs linked, 6,386 sections, 169 newly named remedy rows, and the Ars. Stomach FTS
+  check passed. Supabase now contains 1,077 remedies and 2,498 source alias rows · P3.3

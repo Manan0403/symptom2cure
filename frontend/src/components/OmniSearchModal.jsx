@@ -1,13 +1,15 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { Search, CornerDownLeft, Check, Plus, X, Layers, Compass } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { api } from '../lib/api/client'
 
 export default function OmniSearchModal({
   isOpen,
   onClose,
   onAddRubric,
   onRemoveRubric,
-  selectedRubricIds = []
+  selectedRubricIds = [],
+  repertoryCode = 'KENT'
 }) {
   const [query, setQuery] = useState('')
   const [results, setResults] = useState([])
@@ -20,10 +22,6 @@ export default function OmniSearchModal({
   useEffect(() => {
     if (isOpen) {
       setTimeout(() => inputRef.current?.focus(), 50)
-      if (query.trim() === '') {
-        // Pre-fetch default/common symptoms
-        fetchInitialSuggestions()
-      }
     } else {
       setQuery('')
       setResults([])
@@ -31,38 +29,20 @@ export default function OmniSearchModal({
     }
   }, [isOpen])
 
-  const fetchInitialSuggestions = async () => {
-    try {
-      setLoading(true)
-      const res = await fetch('/api/rubrics/search?q=a&limit=15')
-      if (res.ok) {
-        const data = await res.json()
-        setResults(data)
-      }
-    } catch (err) {
-      console.error('Initial suggestions error:', err)
-    } finally {
-      setLoading(false)
-    }
-  }
-
   // Debounced search
   useEffect(() => {
     if (!isOpen) return
     if (!query.trim()) {
-      fetchInitialSuggestions()
+      setResults([])
       return
     }
 
     const timer = setTimeout(async () => {
       setLoading(true)
       try {
-        const res = await fetch(`/api/rubrics/search?q=${encodeURIComponent(query.trim())}&limit=40`)
-        if (res.ok) {
-          const data = await res.json()
-          setResults(data)
-          setSelectedIndex(0)
-        }
+        const data = await api.searchRubrics(query.trim(), 40, repertoryCode)
+        setResults(data)
+        setSelectedIndex(0)
       } catch (err) {
         console.error('Search error:', err)
       } finally {
@@ -71,7 +51,7 @@ export default function OmniSearchModal({
     }, 150)
 
     return () => clearTimeout(timer)
-  }, [query, isOpen])
+  }, [query, isOpen, repertoryCode])
 
   // Keyboard navigation
   const handleKeyDown = (e) => {
@@ -155,14 +135,18 @@ export default function OmniSearchModal({
           >
             {loading && results.length === 0 ? (
               <div className="p-8 text-center text-xs text-ink-subtle font-mono">
-                Scanning Kent's Repertory rubrics...
+                Scanning {repertoryCode === 'KENT' ? 'Kent' : 'Boericke'} Repertory rubrics...
               </div>
             ) : results.length === 0 ? (
               <div className="p-8 text-center">
                 <Compass className="w-8 h-8 text-ink-subtle/50 mx-auto mb-2" />
-                <p className="text-sm font-serif text-ink">No matching symptoms found</p>
+                <p className="text-sm font-serif text-ink">
+                  {query.trim() ? 'No matching symptoms found' : `Search ${repertoryCode === 'KENT' ? 'Kent' : 'Boericke'} rubric paths`}
+                </p>
                 <p className="text-xs text-ink-subtle mt-1">
-                  Try searching for a broader term like "pain", "morning", "music", or "fear".
+                  {query.trim()
+                    ? 'Try a broader term or check the spelling.'
+                    : 'Type a symptom, body area, or modality to begin.'}
                 </p>
               </div>
             ) : (
