@@ -12,7 +12,7 @@ import { DEFAULT_GRADE_WEIGHTS, useCaseWorkspace } from './features/cases/CaseWo
 import CombinedResults from './features/analysis/CombinedResults'
 import RubricEvidence from './features/analysis/RubricEvidence'
 import { COMBINED_CODE, bookName } from './features/analysis/books'
-import { DEFAULT_SETTING, EMPTY_SETUP, addRubric, changeSetting, combinedRubrics, keepForCombined, removeRubric } from './features/analysis/combinedCase'
+import { DEFAULT_SETTING, EMPTY_SETUP, addRubric, addToBasket, changeSetting, combinedRubrics, keepForCombined, mergeOverlap, removeRubric } from './features/analysis/combinedCase'
 import { useCombinedAnalysis } from './features/analysis/useCombinedAnalysis'
 import { Link } from 'react-router-dom'
 import { Sparkles, BookOpen, Layers, Info } from 'lucide-react'
@@ -20,7 +20,7 @@ import { Sparkles, BookOpen, Layers, Info } from 'lucide-react'
 export default function App() {
   const location = useLocation()
   const [status, setStatus] = useState(null)
-  const { activeCase, updateActiveCase } = useCaseWorkspace()
+  const { activeCase, updateActiveCase, updateCase } = useCaseWorkspace()
   const { repertoryCode, weights, basket, resultsData } = activeCase
   const setRepertoryCode = (value) => updateActiveCase({ repertoryCode: value })
   const setWeights = (value) => updateActiveCase((current) => ({ weights: typeof value === 'function' ? value(current.weights) : value }))
@@ -46,12 +46,12 @@ export default function App() {
     const rubricId = Number(location.state?.addRubricId)
     const sourceCode = location.state?.repertoryCode || repertoryCode
     if (combined.enabled) {
-      if (rubricId > 0) api.rubric(rubricId, sourceCode).then((item) => updateActiveCase((current) => addRubric(current, item, sourceCode))).catch((err) => console.error('Could not add repertory rubric:', err))
+      if (rubricId > 0) api.rubric(rubricId, sourceCode).then((item) => updateCase(activeCase.id, (current) => addRubric(current, item, sourceCode))).catch((err) => console.error('Could not add repertory rubric:', err))
       return
     }
     if (sourceCode !== repertoryCode) setRepertoryCode(sourceCode)
     if (rubricId > 0) {
-      api.rubric(rubricId, sourceCode).then((item) => setBasket((current) => current.some((row) => row.rubric_id === item.rubric_id) ? current : [...current, item])).catch((err) => console.error('Could not add repertory rubric:', err))
+      api.rubric(rubricId, sourceCode).then((item) => updateCase(activeCase.id, (current) => addToBasket(current, item, sourceCode))).catch((err) => console.error('Could not add repertory rubric:', err))
     }
   }, [location.key])
 
@@ -96,8 +96,8 @@ export default function App() {
 
     try {
       const item = await api.rubric(rubricId, code)
-      if (combined.enabled) updateActiveCase((current) => addRubric(current, item, code))
-      else setBasket((prev) => [...prev, item])
+      // The reply can arrive after another case was opened, so it goes to the case that asked for it.
+      updateCase(activeCase.id, (current) => (combined.enabled ? addRubric : addToBasket)(current, item, code))
     } catch (err) {
       console.error('Failed to add rubric:', err)
     }
@@ -120,22 +120,22 @@ export default function App() {
     })
   }, 100)
 
-  const recordAnalysis = (code, rubrics, topRemedies) => {
-    const entry = {
-      id: globalThis.crypto?.randomUUID?.() ?? `analysis-${Date.now()}`,
-      createdAt: new Date().toISOString(),
-      kind: 'analysis',
-      repertoryCode: code,
-      rubrics,
-      topRemedies,
-    }
-    updateActiveCase((current) => ({ history: [entry, ...current.history] }))
-  }
+  const analysisEntry = (code, rubrics, topRemedies) => ({
+    id: globalThis.crypto?.randomUUID?.() ?? `analysis-${Date.now()}`,
+    createdAt: new Date().toISOString(),
+    kind: 'analysis',
+    repertoryCode: code,
+    rubrics,
+    topRemedies,
+  })
 
   // The combined ranking is already up to date, so this records it in the case and moves to it.
   const handleShowCombined = () => {
     if (analysis.loading) return
-    if (analysis.result) recordAnalysis(COMBINED_CODE, chosenRubrics, analysis.result.remedies.slice(0, 5).map((row) => row.remedy.abbrev))
+    if (analysis.result) {
+      const entry = analysisEntry(COMBINED_CODE, chosenRubrics, analysis.result.remedies.slice(0, 5).map((row) => row.remedy.abbrev))
+      updateActiveCase((current) => ({ history: [entry, ...current.history] }))
+    }
     scrollToResults()
   }
 
@@ -149,8 +149,10 @@ export default function App() {
         weights,
         repertoryCode,
       )
-      setResultsData({ ...data, rubrics: basket })
-      recordAnalysis(repertoryCode, basket, data.remedies.slice(0, 5).map((remedy) => remedy.abbreviation))
+      const entry = analysisEntry(repertoryCode, basket, data.remedies.slice(0, 5).map((remedy) => remedy.abbreviation))
+      // The reply can arrive after another case or book was opened. It belongs only where it was asked for.
+      updateCase(activeCase.id, (current) => current.repertoryCode === repertoryCode && current.basket.length
+        ? { resultsData: { ...data, rubrics: basket }, history: [entry, ...current.history] } : {})
 
       // Smooth scroll down to results section
       scrollToResults()
@@ -314,7 +316,7 @@ export default function App() {
             <CombinedResults
               rubrics={chosenRubrics}
               analysis={analysis}
-              onRemoveRubric={handleRemoveRubric}
+              onMergeOverlap={(removeId, keepId) => updateActiveCase((current) => mergeOverlap(current, removeId, keepId))}
               onSelectRemedy={(id, code) => { setRemedyBook(code); setSelectedRemedyId(id) }}
             />
           )}

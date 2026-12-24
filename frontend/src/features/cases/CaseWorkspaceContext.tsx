@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import type { RepertorizationResult, SelectedRubric } from '../../lib/api/client'
-import type { CombinedSetup } from '../analysis/combinedCase'
+import { readSetup, type CombinedSetup } from '../analysis/combinedCase'
 
 // Practitioners keep the original key, so cases saved before the two pathways still open.
 export const CASE_STORAGE_KEYS = {
@@ -122,9 +122,9 @@ function readWorkspace(storageKey: string): WorkspaceState {
     if (saved) {
       const parsed = JSON.parse(saved) as Partial<WorkspaceState>
       if (parsed.activeCase && Array.isArray(parsed.savedCases)) {
-        const activeCase = { ...repairLegacyWeights(parsed.activeCase), preferredLanguage: parsed.activeCase.preferredLanguage ?? '', occupation: parsed.activeCase.occupation ?? '' }
+        const activeCase = { ...repairLegacyWeights(parsed.activeCase), preferredLanguage: parsed.activeCase.preferredLanguage ?? '', occupation: parsed.activeCase.occupation ?? '', combined: readSetup(parsed.activeCase.combined) }
         if (!activeCase.patientCode) activeCase.patientCode = nextPatientCode(parsed.savedCases)
-        const savedCases = parsed.savedCases.map((row) => ({ ...repairLegacyWeights(row), preferredLanguage: row.preferredLanguage ?? '', occupation: row.occupation ?? '' }))
+        const savedCases = parsed.savedCases.map((row) => ({ ...repairLegacyWeights(row), preferredLanguage: row.preferredLanguage ?? '', occupation: row.occupation ?? '', combined: readSetup(row.combined) }))
         return { activeCase, savedCases }
       }
     }

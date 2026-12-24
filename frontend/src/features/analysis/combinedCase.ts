@@ -27,7 +27,8 @@ const setupOf = (row: PatientCase) => row.combined ?? EMPTY_SETUP
 
 /** Every rubric that the combined ranking uses. */
 export function combinedRubrics(row: PatientCase): BookRubric[] {
-  const own = row.basket.map((rubric) => ({ ...rubric, repertory_code: row.repertoryCode }))
+  const own = row.basket.filter((rubric, index) => row.basket.findIndex((item) => item.rubric_id === rubric.rubric_id) === index)
+    .map((rubric) => ({ ...rubric, repertory_code: row.repertoryCode }))
   const ids = new Set(own.map((rubric) => rubric.rubric_id))
   return [...own, ...setupOf(row).otherRubrics.filter((rubric) => !ids.has(rubric.rubric_id))]
 }
@@ -35,6 +36,12 @@ export function combinedRubrics(row: PatientCase): BookRubric[] {
 /** The rubrics that the screen shows in the case's present mode. */
 export function currentRubrics(row: PatientCase): SelectedRubric[] {
   return row.combined?.enabled ? combinedRubrics(row) : row.basket
+}
+
+/** Adds to the single book's basket, unless the case has moved to another book since. */
+export function addToBasket(row: PatientCase, rubric: SelectedRubric, code: string): Partial<PatientCase> {
+  if (code !== row.repertoryCode || row.basket.some((item) => item.rubric_id === rubric.rubric_id)) return {}
+  return { basket: [...row.basket, rubric] }
 }
 
 export function addRubric(row: PatientCase, rubric: SelectedRubric, code: string): Partial<PatientCase> {
@@ -55,6 +62,24 @@ export function changeSetting(row: PatientCase, rubricId: number, change: Partia
   const setup = setupOf(row)
   const setting = { ...DEFAULT_SETTING, ...setup.settings[rubricId], ...change }
   return { combined: { ...setup, settings: { ...setup.settings, [rubricId]: setting } } }
+}
+
+/** Removes one of two matching rubrics. The other takes the higher importance, and Must have if either had it. */
+export function mergeOverlap(row: PatientCase, removeId: number, keepId: number): Partial<PatientCase> {
+  const settings = setupOf(row).settings
+  const removed = settings[removeId] ?? DEFAULT_SETTING
+  const kept = settings[keepId] ?? DEFAULT_SETTING
+  const merged = changeSetting(row, keepId, { importance: Math.max(removed.importance, kept.importance), mustHave: removed.mustHave || kept.mustHave })
+  return { ...merged, ...removeRubric({ ...row, ...merged }, removeId) }
+}
+
+/** Reads the saved setup. Damaged data gives a clean one instead of a broken page. */
+export function readSetup(saved: unknown): CombinedSetup | undefined {
+  if (!saved || typeof saved !== 'object') return undefined
+  const { enabled, otherRubrics, settings } = saved as Partial<CombinedSetup>
+  const rubrics = Array.isArray(otherRubrics) ? otherRubrics.filter((item) => item && Number.isInteger(item.rubric_id) && typeof item.path === 'string' && typeof item.repertory_code === 'string') : []
+  const valid = Object.entries(settings && typeof settings === 'object' ? settings : {}).filter(([, item]) => item && [1, 2, 3, 4].includes(item.importance) && typeof item.mustHave === 'boolean')
+  return { enabled: enabled === true, otherRubrics: rubrics, settings: Object.fromEntries(valid) }
 }
 
 /** Changing the single book empties the basket. The combined ranking keeps its rubrics. */

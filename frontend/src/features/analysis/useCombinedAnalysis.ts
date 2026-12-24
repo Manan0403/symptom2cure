@@ -3,6 +3,7 @@ import { api, ApiError, type AnalysisResult, type AnalysisRubricInput } from '..
 import { BOOK_CODES } from './books'
 
 const TYPING_PAUSE_MS = 250
+const MAX_RUBRICS = 100
 
 interface Outcome {
   caseId: string
@@ -33,7 +34,8 @@ export function useCombinedAnalysis(caseId: string, rubrics: AnalysisRubricInput
   const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
-    if (!key) return
+    if (!key) { setOutcome(null); return }
+    if (rubrics.length > MAX_RUBRICS) { setOutcome({ caseId, key, error: `The combined ranking takes up to ${MAX_RUBRICS} rubrics. Remove ${rubrics.length - MAX_RUBRICS} to continue.` }); return }
     let latest = true
     const finish = (value: Pick<Outcome, 'result' | 'error'>) => { if (latest) setOutcome({ caseId, key, ...value }) }
     const timer = setTimeout(() => {

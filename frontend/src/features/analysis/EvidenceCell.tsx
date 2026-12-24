@@ -43,6 +43,9 @@ function Explanation({ id, anchor, cell, rubric, remedyAbbrev, result }: Omit<Ev
   }, [anchor])
 
   const bonus = cell.s - cell.base
+  const total = points(cell.s * rubric.importance)
+  // The parts are shown rounded, so for example 0.33 × 3 is only about 1.00.
+  const exact = points((Number(points(cell.base)) + Number(points(bonus))) * rubric.importance) === total
   return (
     <span ref={box} id={id} role="tooltip" style={{ ...place, width: POPOVER_WIDTH }}
       className="fixed z-50 block rounded-xl border border-archival-dark bg-paper-50 p-3 text-left font-sans text-xs leading-5 text-ink-muted shadow-elevated">
@@ -59,7 +62,7 @@ function Explanation({ id, anchor, cell, rubric, remedyAbbrev, result }: Omit<Ev
       <span className="mt-1 block">Base, the strongest book: {points(cell.base)}</span>
       <span className="block">Bonus: {points(bonus)}{cell.agree > 1 ? `, because ${cell.agree} books agree` : ', because one book lists it'}</span>
       <span className="mt-1 block border-t border-archival pt-1 font-semibold text-ink">
-        ({points(cell.base)} + {points(bonus)}) × importance {rubric.importance} = {points(cell.s * rubric.importance)}
+        ({points(cell.base)} + {points(bonus)}) × importance {rubric.importance} {exact ? '=' : '≈'} {total}
       </span>
     </span>
   )

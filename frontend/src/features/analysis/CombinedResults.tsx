@@ -121,11 +121,11 @@ function ResultsTable({ result, onSelectRemedy }: { result: AnalysisResult; onSe
 interface CombinedResultsProps {
   rubrics: BookRubric[]
   analysis: CombinedAnalysis
-  onRemoveRubric: (rubricId: number) => void
+  onMergeOverlap: (removeId: number, keepId: number) => void
   onSelectRemedy: (remedyId: number, code: string) => void
 }
 
-export default function CombinedResults({ rubrics, analysis, onRemoveRubric, onSelectRemedy }: CombinedResultsProps) {
+export default function CombinedResults({ rubrics, analysis, onMergeOverlap, onSelectRemedy }: CombinedResultsProps) {
   const heading = useRef<HTMLHeadingElement>(null)
   const { result, loading, error, retry } = analysis
   const chosen = new Set(rubrics.map((rubric) => rubric.rubric_id))
@@ -133,8 +133,8 @@ export default function CombinedResults({ rubrics, analysis, onRemoveRubric, onS
   const noMatches = !loading && result?.rubrics.every((rubric) => !rubric.equivalents.length)
   const mustHaves = result?.rubrics.filter((rubric) => rubric.eliminative).length ?? 0
 
-  const removeOverlap = (rubricId: number) => {
-    onRemoveRubric(rubricId)
+  const removeOverlap = (removeId: number, keepId: number) => {
+    onMergeOverlap(removeId, keepId)
     // The pressed button goes away, so keyboard focus needs somewhere to go.
     heading.current?.focus()
   }
@@ -165,7 +165,7 @@ export default function CombinedResults({ rubrics, analysis, onRemoveRubric, onS
               <div key={pair.join('-')} role="group" aria-label="Symptom counted twice" className="mt-3 rounded-xl border border-terracotta-border bg-terracotta-light p-3 text-sm leading-6 text-ink">
                 <p><strong>This symptom counts twice.</strong> {rows.map((row) => `${row.path} (${bookName(row.repertory)})`).join(' and ')} are the same symptom in two books. Remove one: its match in the other book still counts.</p>
                 <div className="mt-2 flex flex-wrap gap-2">
-                  {rows.map((row) => <button key={row.rubric_id} type="button" onClick={() => removeOverlap(row.rubric_id)} className={quietButton}>Remove the {bookName(row.repertory)} rubric</button>)}
+                  {rows.map((row, index) => <button key={row.rubric_id} type="button" onClick={() => removeOverlap(row.rubric_id, rows[1 - index].rubric_id)} className={quietButton}>Remove the {bookName(row.repertory)} rubric</button>)}
                 </div>
               </div>
             )
