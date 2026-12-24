@@ -4,7 +4,7 @@ import type { PatientCase } from '../../cases/CaseWorkspaceContext'
 import { useClinic } from '../ClinicContext'
 import { dayInIndia } from '../dates'
 import type { Prescription } from '../types'
-import { emptyBox, formatDay, PatientPicker, primaryButton, RecordHeading, secondaryButton, textLink, UnknownPatient, usePatients } from './clinicParts'
+import { emptyBox, formatDay, PatientPicker, primaryButton, newId, RecordHeading, secondaryButton, textLink, UnknownPatient, usePatients } from './clinicParts'
 import { correctionOf, emptyDraft, hasContent, keepDraft, newestVersion, readDraft, type Draft } from './draft'
 import PrescriptionForm from './PrescriptionForm'
 import PrescriptionSheet from './PrescriptionSheet'
@@ -49,6 +49,7 @@ function PatientPrescriptions({ patient }: { patient: PatientCase }) {
   const [search] = useSearchParams()
   const [draft, setDraft] = useState(() => readDraft(patient.id))
   const [draftKept, setDraftKept] = useState(true)
+  const [refusal, setRefusal] = useState('')
   const viewId = search.get('view')
   const home = `/clinic/prescription/${encodeURIComponent(patient.id)}`
   const own = prescriptions.filter((row) => row.caseId === patient.id).sort(newestFirst)
@@ -60,10 +61,21 @@ function PatientPrescriptions({ patient }: { patient: PatientCase }) {
 
   const changeDraft = (next: Draft) => {
     setDraft(next)
+    setRefusal('')
     setDraftKept(keepDraft(patient.id, next))
   }
 
   const save = () => {
+    // Another tab can save the same draft, or correct the same prescription, while this one is open.
+    const alreadySaved = own.find((row) => row.id === draft.id)
+    if (alreadySaved) {
+      changeDraft({ ...draft, id: newId(), correctsId: alreadySaved.id })
+      return setRefusal('Not saved. This prescription was already saved in another tab. What you typed here is kept below as a correction: check it, then save again.')
+    }
+    const newest = corrects && newestVersion(own, corrects)
+    if (newest && newest.id !== corrects.id) {
+      return setRefusal(`Not saved. Version ${newest.version} was saved in another tab after you started. Discard this draft, then correct version ${newest.version} instead.`)
+    }
     updateClinic((current) => {
       if (current.prescriptions.some((row) => row.id === draft.id)) return current
       const earlier = current.prescriptions.find((row) => row.id === draft.correctsId)
@@ -109,6 +121,7 @@ function PatientPrescriptions({ patient }: { patient: PatientCase }) {
   }
 
   return <>
+    {refusal && <p role="alert" className="mt-5 rounded-xl border border-terracotta-border bg-terracotta-light p-3 text-sm">{refusal}</p>}
     <div className="mt-5 flex flex-col gap-6 lg:flex-row lg:gap-10">
       <PrescriptionForm key={draft.id} draft={draft} corrects={corrects} draftKept={draftKept} onChange={changeDraft} onSave={save} onDiscard={() => changeDraft(emptyDraft())} />
       <PatientSafety patient={patient} />

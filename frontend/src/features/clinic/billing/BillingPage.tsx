@@ -43,6 +43,7 @@ function OpenBill({ bill, patient }: { bill: Bill; patient: PatientCase }) {
   const { problem, updateClinic } = useClinic()
   const location = useLocation()
   const [cancelling, setCancelling] = useState(false)
+  const [kept, setKept] = useState(false)
   const { paid, due } = billAmounts(bill)
 
   const changeBill = (change: (current: Bill) => Bill) =>
@@ -76,12 +77,12 @@ function OpenBill({ bill, patient }: { bill: Bill; patient: PatientCase }) {
         </>}
         <div className="mt-5 flex flex-wrap items-center gap-3">
           <button type="button" onClick={() => window.print()} className={due > 0 ? secondaryButton : primaryButton}>Print receipt</button>
-          {!bill.cancelledAt && !cancelling && <button type="button" onClick={() => setCancelling(true)} className={secondaryButton}>Cancel bill</button>}
+          {!bill.cancelledAt && !cancelling && <button type="button" autoFocus={kept} onClick={() => setCancelling(true)} className={secondaryButton}>Cancel bill</button>}
           <Link to={homeOf(patient.id)} className={textLink}>New bill and earlier ones</Link>
         </div>
         {cancelling && (
           <div className="mt-4 max-w-xl">
-            <Confirm confirmLabel="Yes, cancel bill" keepLabel="Keep bill" onConfirm={cancel} onKeep={() => setCancelling(false)}
+            <Confirm confirmLabel="Yes, cancel bill" keepLabel="Keep bill" onConfirm={cancel} onKeep={() => { setKept(true); setCancelling(false) }}
               question={<>
                 <p>Cancel receipt {bill.receiptNo}? This cannot be undone. It keeps its number, stays in the list as cancelled, and is left out of all totals and dues.</p>
                 {paid > 0 && <p className="mt-2 font-semibold">{formatRupees(paid)} has already been paid. Cancelling does not return it: give it back to the patient yourself.</p>}

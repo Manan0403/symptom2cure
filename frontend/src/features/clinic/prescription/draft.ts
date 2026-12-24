@@ -57,6 +57,14 @@ export function keepDraft(caseId: string, draft: Draft) {
   }
 }
 
+export function forgetDraft(caseId: string) {
+  try {
+    window.localStorage.removeItem(KEY_PREFIX + caseId)
+  } catch {
+    // Nothing was kept if storage is unavailable.
+  }
+}
+
 /** Newest version of the series this prescription belongs to. */
 export function newestVersion(prescriptions: Prescription[], row: Prescription) {
   return prescriptions.reduce((newest, other) => other.seriesId === row.seriesId && other.version > newest.version ? other : newest, row)

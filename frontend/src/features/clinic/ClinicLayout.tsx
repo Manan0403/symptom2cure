@@ -24,7 +24,7 @@ function DemoControls() {
 }
 
 function ClinicFrame() {
-  const { problem } = useClinic()
+  const { problem, demoResets } = useClinic()
   const { storageFailed } = useCaseWorkspace()
   return (
     <div className="min-h-screen bg-paper font-sans text-ink">
@@ -42,7 +42,7 @@ function ClinicFrame() {
           </p>
         )}
         <ClinicNav />
-        <Outlet />
+        <Outlet key={demoResets} />
         <p className="mt-10 text-xs text-ink-subtle print:hidden"><Link to="/cases" className="underline underline-offset-2">All case records</Link></p>
       </main>
     </div>

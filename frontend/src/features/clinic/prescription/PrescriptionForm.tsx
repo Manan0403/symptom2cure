@@ -125,11 +125,11 @@ export default function PrescriptionForm({ draft, corrects, draftKept, onChange,
       <p role="alert" className="mt-3 text-sm text-terracotta">{message}</p>
       {discarding ? (
         <Confirm question={<p>Discard this unfinished prescription? It cannot be brought back.</p>} confirmLabel="Discard draft" keepLabel="Keep draft"
-          onConfirm={onDiscard} onKeep={() => setDiscarding(false)} />
+          onConfirm={onDiscard} onKeep={() => { focusNext.current = 'discard-draft'; setDiscarding(false) }} />
       ) : (
         <div className="mt-3 flex flex-wrap items-center gap-3">
           <button type="button" onClick={save} className={primaryButton}>{corrects ? 'Save correction' : 'Save prescription'}</button>
-          {hasContent(draft) && <button type="button" onClick={() => setDiscarding(true)} className={secondaryButton}>Discard draft</button>}
+          {hasContent(draft) && <button id="discard-draft" type="button" onClick={() => setDiscarding(true)} className={secondaryButton}>Discard draft</button>}
         </div>
       )}
       {hasContent(draft) && (draftKept
