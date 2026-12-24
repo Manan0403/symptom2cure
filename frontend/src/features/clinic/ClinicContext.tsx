@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useMemo, useRef, useState, type R
 import { useCaseWorkspace } from '../cases/CaseWorkspaceContext'
 import { dayInIndia } from './dates'
 import { demoCases, withDemoRecords } from './demoData'
+import { forgetDraft } from './prescription/draft'
 import type { ClinicState } from './types'
 
 const STORAGE_KEY = 'symptom2cure.clinic.v1'
@@ -14,6 +15,8 @@ interface ClinicValue extends ClinicState {
   updateClinic: (updater: (current: ClinicState) => ClinicState) => void
   /** Adds the made-up patients, or puts them back to their starting state. */
   loadDemo: () => void
+  /** Goes up with each demo reset, so open screens can start again without what was typed before. */
+  demoResets: number
 }
 
 const ClinicContext = createContext<ClinicValue | null>(null)
@@ -36,6 +39,7 @@ export function ClinicProvider({ children }: { children: ReactNode }) {
   const [initial] = useState(readClinic)
   const [state, setState] = useState(initial.state)
   const [problem, setProblem] = useState(initial.problem)
+  const [demoResets, setDemoResets] = useState(0)
   const latest = useRef(initial.state)
 
   // Another tab saved clinic records. Take them over, so the next change here does not erase them.
@@ -66,11 +70,14 @@ export function ClinicProvider({ children }: { children: ReactNode }) {
     }
     const loadDemo = () => {
       const today = dayInIndia()
-      replaceCases(demoCases(today))
+      const cases = demoCases(today)
+      cases.forEach((row) => forgetDraft(row.id))
+      replaceCases(cases)
       updateClinic((current) => withDemoRecords(current, today))
+      setDemoResets((count) => count + 1)
     }
-    return { ...state, problem, updateClinic, loadDemo }
-  }, [state, problem, replaceCases])
+    return { ...state, problem, updateClinic, loadDemo, demoResets }
+  }, [state, problem, demoResets, replaceCases])
 
   return <ClinicContext.Provider value={value}>{children}</ClinicContext.Provider>
 }
