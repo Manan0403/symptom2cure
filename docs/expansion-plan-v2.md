@@ -909,5 +909,5 @@ Append-only. Format: `YYYY-MM-DD · who · finding/decision · impact`.
 - 2026-12-24 · Claude · A clinic patient is a saved case, not a second record, so name, allergies, visits
   and next-review date are entered once. Demo patients are added only when asked for · P7.0, P7.1–P7.4
 - 2026-12-24 · Claude · The backend refuses requests (503) when more than 10 arrive at the same moment,
-  because the connection pool does not wait for a free one. Seen while testing with three browsers;
-  not fixed yet · P5.3
+  because the connection pool does not wait for a free one. Seen while testing with three browsers.
+  Fixed the same day: 8 reused connections, and extra requests wait up to 10 seconds · P5.3
