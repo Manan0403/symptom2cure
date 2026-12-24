@@ -480,6 +480,7 @@ are turned into links using the alias table.
 | P2.3 | Boericke repertory parser per Data Spec §3.4 (heading level by colour, ` -- ` separator, italic = grade 2). | P0.5 | M | 🤖 | ✅ Codex 2026-10-30 — 31 pages; heading levels within ±5%; continuations joined | Fixture tests on `ears.htm` and the `head.htm` Modalities block (5 levels deep); heading counts per level are within ±5% of the spec's sanity bounds; continuation pages (`respiratory2/3.htm` etc.) parse as part of their section. |
 | P2.4 | Load Boericke plus a validation report (as P1.4). | P2.1–P2.3 | S | 🤖 | ✅ Codex 2026-10-30 — 4,028 rubrics and 31,011 canonical links committed; 0 duplicate rubric keys, 0 unresolved active aliases; 174 links excluded by explicit Defer/Reject choices | Report shows 0 duplicate keys and 0 unresolved remedies in scope. |
 | P2.5 | **Single-repertory mode in the UI**: a repertory switcher in the navigator and search; the basket can hold rubrics from both books; analysis `mode=single` per repertory. | P1.7, P2.4 | M | 🤖 | 🔄 Codex 2026-12-07 — standalone Kent/Boericke switch, search, navigation, ranking, and 2-grade display implemented; basket resets on source change to prevent accidental cross-book scoring. Mixed-source basket behavior remains pending until concordance is reviewed. | Boericke browsing and single-source repertorization work with Italic/Plain grades; cross-repertory selection stays disabled until reviewed links exist. |
+| P2.6 | ⭐ **Important (before P4.6): full-depth rubric browsing.** The navigator drew only two levels below a chapter, hiding 27,619 of 41,338 Kent and 2,491 of 4,028 Boericke rubrics that were already loaded. Show every level in both books and label deep rubrics with their parent. | P1.7, P2.4 | S | 🤖 | ✅ Claude 2026-12-24 — recursive, lazily loaded tree; checked in the browser to Kent level 7 and Boericke level 5; no data or API change | `MIND > ANGER, irascibility > cough, before > from the` can be opened, added and ranked (5 remedies); the deepest level of each book opens; chapter or book switch resets the tree; failed loads can be retried; usable at 375 px. |
 
 ## Phase 3 — Materia Medica library (W1–W4: 29 Oct – 25 Nov, parallel track)
 
@@ -797,3 +798,14 @@ Append-only. Format: `YYYY-MM-DD · who · finding/decision · impact`.
 - 2026-10-30 · Codex · Re-applied the user-authorized MM identity decisions and reloaded P3.3:
   688/688 monographs linked, 6,386 sections, 169 newly named remedy rows, and the Ars. Stomach FTS
   check passed. Supabase now contains 1,077 remedies and 2,498 source alias rows · P3.3
+- 2026-12-24 · Claude · Kent rankings in the UI were inverted: the page sent weights 3/2/1 for
+  grades 1/2/3, the legacy CSV order. The shared default is now 1/2/3 and cases saved with the
+  exact old default are repaired on load (their stored ranking is cleared) · P1.7
+- 2026-12-24 · Claude · Sub-sub-rubrics were never missing from the data. Parsing and loading keep
+  every level (Kent 7, Boericke 5 below the chapter); only the navigator stopped at two. Choosing a
+  parent does not include its sub-rubrics' remedies · P2.6
+- 2026-12-24 · Claude · Needs the doctor: 10 remedies each carry two Boericke MM monographs, most of
+  them apparently wrong links (Abrus → Ambr., Chelone → Chel., Sempervivum → Sep., Diosma → Dios.).
+  Also confirm who made the 1,077 alias decisions signed "Dr. AI (BHMS)" · P2.2, P3.3
+- 2026-12-24 · Claude · `concordance_scope.yaml` selects about 6,479 Kent rubrics against the
+  400 cap (about 3,450 at depth 1, 64 at depth 0), so it must be trimmed with the doctor · P4.2

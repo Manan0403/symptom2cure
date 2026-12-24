@@ -32,7 +32,7 @@ team's **BHMS doctor** — agents prepare review files, never decide these thems
 
 If the plan and an older doc disagree, **the Expansion Plan v2 wins** for anything it covers.
 
-## 3. Current state of the code (as of 7 Dec 2026)
+## 3. Current state of the code (as of 24 Dec 2026)
 
 ```
 backend/app/      FastAPI app, layered (P0.1 ✅):
@@ -58,8 +58,10 @@ frontend/        React 18 + Vite 6 + Tailwind 3; React Router and TS config adde
                  source credits and current/planned grading methodology; `/materia-medica` has the
                  dynamic book library, `/materia-medica/search` supports FTS filters/syntax, and
                  `/materia-medica/{book}/{title}` renders sections with a TOC.
-  src/App.jsx, src/components/{Header, ChapterNavigator, OmniSearchModal, SymptomBasket,
+  src/App.jsx, src/components/{Header, OmniSearchModal, SymptomBasket,
   RepertorizationResults, MateriaMedicaDrawer, DatabaseModal}.jsx
+  src/components/ChapterNavigator.tsx + RubricTreeNode.tsx P2.6 ✅ → every rubric level of both books,
+                 loaded on open; `src/lib/rubricPath.ts` adds the parent to deep rubric labels.
   src/features/cases/CaseWorkspaceContext.tsx keeps the active case above route changes; `/cases`
   stores coded demo cases, optional age/language/occupation, first/follow-up clinic visit notes,
   selected rubrics and analysis history in browser localStorage. Small clinics can use the
@@ -210,6 +212,7 @@ uvicorn backend.app.main:app --reload --port 8000      # or the old: uvicorn ser
 python db/apply.py --status && python db/apply.py
 # frontend
 cd frontend && npm install && npm run dev
+# if port 8000 is taken: run the backend on 8010, then S2C_API_TARGET=http://127.0.0.1:8010 npm run dev
 # both
 ./start.sh
 # download all source pages into data/raw/homeoint/ (once per machine, ~20–25 min, resumable)
