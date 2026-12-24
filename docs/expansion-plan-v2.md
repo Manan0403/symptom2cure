@@ -272,6 +272,14 @@ weights (3/2/1 by default).
 }
 ```
 
+As built (P4.6): `path` and `importance` appear once per rubric in a top-level `rubrics` list, with its
+verified equivalents, instead of being repeated for every remedy. A rubric that a remedy does not cover
+is left out of its `per_rubric`. A chosen rubric must
+belong to an enabled repertory; otherwise the request is refused (422) instead of being answered from its
+equivalent alone. `agreement_avg` is the sum of `agree` divided by `coverage_total`.
+`overlaps` lists pairs of chosen rubrics that are verified equivalents of each other: that symptom counts
+twice, so the UI should offer to remove one.
+
 ## 4.4 Worked example (invented numbers, for understanding only)
 
 Take one Kent rubric with grades Bell 3, Cham 3, Puls 2, Merc 1. Its verified Boericke equivalent
@@ -509,7 +517,7 @@ are turned into links using the alias table.
 | P4.3 | Gold set: the reviewer hand-maps 50 Kent rubrics (`data/curated/concordance_gold.csv`); an evaluation script reports recall@1 and recall@5. | P4.1 | M | 👤🤖 | ⬜ | recall@5 ≥ 80% (tune the weights in P4.2 until it is). |
 | P4.4 | Review UI `/admin/concordance` plus PATCH API, and the `export_links.py` / `import_links.py` round-trip to `rubric_links.csv`. | P0.4, P4.2 | M | 🤖 | ⬜ | Keyboard-driven review (1–5 for the relation, R to reject, N for next); export → rebuild → import reproduces identical links. |
 | P4.5 | **Review sprint (BHMS doctor, 16–25 Nov)**: verify mappings for every Kent rubric in the concordance scope. | P4.4 | L | 👤 | ⬜ | Every concordance-scope Kent rubric is either linked or marked "no counterpart"; progress is shown in the review UI. |
-| P4.6 | Combined analysis service (§4) plus unit tests. | P1.5, P4.2 | M | 🤖 | ⬜ | Tests: (a) Kent-only combined ordering (all importance = 1) equals classic single-mode ordering with default grade weights 3/2/1; (b) the §4.4 example reproduces exactly; (c) eliminative filter; (d) unverified links are ignored. |
+| P4.6 | Combined analysis service (§4) plus unit tests. | P1.5, P4.2 | M | 🤖 | ✅ Claude 2026-12-24 — `POST /api/v1/analysis`; all four rules tested, the SQL on a real PostgreSQL. No verified links exist yet, so results show one book per rubric until P4.2–P4.5 | Tests: (a) Kent-only combined ordering (all importance = 1) equals classic single-mode ordering with default grade weights 3/2/1; (b) the §4.4 example reproduces exactly; (c) eliminative filter; (d) unverified links are ignored. |
 | P4.7 | Combined results UI (§7.2). | P4.6, P2.5 | M | 🤖 | ⬜ | Per-repertory badges, agreement dots, explanation popover; "Kent only" tags. |
 | P4.8 | Doctor/faculty validation: run the 3 demo cases in Kent-only and combined mode and record how the BHMS doctor (and faculty advisor, if available) judges the rankings. | P4.5, P4.7 | S | 👤 | ⬜ | Written notes saved in `docs/validation/`. |
 
@@ -624,9 +632,9 @@ This replaces the dates in the table above, which are kept as history.
 
 | Dates | Pathways, clinic and learning | Repertory and combined analysis | Doctor / team |
 |---|---|---|---|
-| Thu 24 – Sun 27 Dec | P8.0 and P7.0 first, then P7.1, P7.2, P8.1 in parallel | P4.6 (**on hold until the team starts it**) | Trim the matching scope to 400 rubrics or fewer; approve the prescription fields |
-| Mon 28 – Thu 31 Dec | P7.2, P7.3, P7.4, P8.2 | P4.2, P4.4, once P4.6 is released | Write or approve the 3 practice cases; start reviewing matches |
-| Fri 1 – Sat 2 Jan | Join the parts together, fixes | P4.7 with P2.5, once P4.6 is released | Approve the demo cases |
+| Thu 24 – Sun 27 Dec | P8.0 and P7.0 first, then P7.1, P7.2, P8.1 in parallel | P4.6 (started 24 Dec) | Trim the matching scope to 400 rubrics or fewer; approve the prescription fields |
+| Mon 28 – Thu 31 Dec | P7.2, P7.3, P7.4, P8.2 | P4.2, P4.4, now that P4.6 is ready | Write or approve the 3 practice cases; start reviewing matches |
+| Fri 1 – Sat 2 Jan | Join the parts together, fixes | P4.7 with P2.5, now that P4.6 is ready | Approve the demo cases |
 | Sun 3 – Wed 6 Jan | P7.6, fixes | P0.3 offline copy, P5.2, P5.3, P5.5 | Walkthrough with the doctor (P4.8). **Feature freeze at the end of Wed 6 Jan** |
 | Thu 7 – Fri 8 Jan | Rehearsal with Wi-Fi off, on the exhibit laptop | Serious fixes only | Practise the 3-minute demo |
 | **Sat 9 – Sun 10 Jan** | **Exhibit** | | |
@@ -911,3 +919,6 @@ Append-only. Format: `YYYY-MM-DD · who · finding/decision · impact`.
 - 2026-12-24 · Claude · The backend refuses requests (503) when more than 10 arrive at the same moment,
   because the connection pool does not wait for a free one. Seen while testing with three browsers.
   Fixed the same day: 8 reused connections, and extra requests wait up to 10 seconds · P5.3
+- 2026-12-24 · Claude · Combined analysis adds scores as exact fractions, because thirds as decimals can
+  change the order of tied remedies. Choosing the same symptom in both books counts it twice, as §4.2
+  says, and is reported in `overlaps` · P4.6, P4.7
