@@ -82,3 +82,38 @@ def test_contradictions_and_repeats_are_refused(tmp_path):
             links.read_answers(write(tmp_path / "a.csv", GOOD, extra))
     with pytest.raises(links.InvalidFile):
         links.read_answers(write(tmp_path / "a.csv", GOOD, columns=["wrong"] + links.COLUMNS[1:]))
+
+
+def test_a_cut_off_file_is_refused(tmp_path):
+    with pytest.raises(links.InvalidFile, match="cut off"):
+        links.read_answers(write(tmp_path / "a.csv", GOOD, GOOD[:3]))
+
+
+@pytest.mark.parametrize("options, expected", [([], ["rollback", "close"]), (["--commit"], ["commit", "close"])])
+def test_only_commit_saves(tmp_path, monkeypatch, options, expected):
+    calls = []
+
+    class Connection:
+        def __getattr__(self, name):
+            return lambda: calls.append(name)
+
+    monkeypatch.setattr("pipeline.load.db.connect", Connection)
+    monkeypatch.setattr(links, "import_answers", lambda connection, rows: len(rows))
+    links.main([str(write(tmp_path / "a.csv", GOOD)), *options])
+    assert calls == expected
+
+
+def test_remedies_are_matched_without_dots_and_held_ones_are_left_out(tmp_path, monkeypatch):
+    def table(path, *rows):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        write(path, *rows[1:], columns=rows[0])
+
+    monkeypatch.setattr(g, "PROCESSED", tmp_path)
+    monkeypatch.setattr(g, "CURATED", tmp_path)
+    monkeypatch.setattr(g, "read_csv", lambda path: list(csv.DictReader(path.open(encoding="utf-8-sig"))))
+    table(tmp_path / "boericke_alias_exclusions.csv", ["source_code", "alias_norm"], ["BOERICKE_REP", "bad"])
+    table(tmp_path / "boericke_alias_resolutions.csv", ["source_code", "alias", "alias_norm", "canonical_abbrev"],
+          ["BOERICKE_REP", "Rhus t.", "rhus-t", "Rhus-t."], ["BOERICKE_REP", "Bad.", "bad", "Bad."])
+    table(tmp_path / "kent" / "rubric_remedies.csv", ["rubric_key", "remedy_abbrev", "grade"], ["K", "Rhus-t.", "3"])
+    table(tmp_path / "boericke_rep" / "rubric_remedies.csv", ["rubric_key", "remedy_abbrev", "grade"], ["B", "Rhus t", "2"], ["B", "Bad.", "1"])
+    assert g.load_remedies({"K", "B"}) == {"K": {"Rhus-t.": 3}, "B": {"Rhus-t.": 2}}

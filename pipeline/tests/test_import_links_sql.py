@@ -43,11 +43,21 @@ def stored(cursor):
 
 def test_answers_replace_suggestions_and_a_second_import_changes_nothing(cursor):
     cursor.execute("INSERT INTO public.rubric_link (rubric_a, rubric_b, relation, status, method) VALUES (1, 2, 'related', 'candidate', 'auto-v1')")
-    rows = [answer("BOERICKE_REP|A", "equivalent"), answer("BOERICKE_REP|B", "rejected"), answer("", "none", "KENT|X")]
+    rows = [answer("BOERICKE_REP|A", "equivalent"), answer("BOERICKE_REP|B", "rejected"), answer("", "note", "KENT|X")]
     expected = [(1, 2, "equivalent", "verified", "manual", "Dr Test"), (1, 3, "related", "rejected", "manual", "Dr Test")]
     for _ in range(2):
         assert import_answers(cursor.connection, rows) == 2
         assert stored(cursor) == expected
+
+
+def test_changed_mind_withdraws_the_earlier_link(cursor):
+    import_answers(cursor.connection, [answer("BOERICKE_REP|A", "equivalent"), answer("BOERICKE_REP|B", "equivalent")])
+    import_answers(cursor.connection, [answer("", "note")])
+    assert [row[3] for row in stored(cursor)] == ["verified", "verified"]
+    import_answers(cursor.connection, [answer("BOERICKE_REP|B", "equivalent")])
+    assert [row[3] for row in stored(cursor)] == ["rejected", "verified"]
+    import_answers(cursor.connection, [answer("", "none")])
+    assert [row[3] for row in stored(cursor)] == ["rejected", "rejected"]
 
 
 def test_an_unknown_entry_stops_the_whole_import(cursor):

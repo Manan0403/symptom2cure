@@ -18,6 +18,7 @@ from typing import List, Optional
 COLUMNS = ["kent_key", "boericke_key", "relation", "reviewed_by", "reviewed_on", "note"]
 LINKS = {"equivalent", "a_broader", "a_narrower", "related"}
 NO_COUNTERPART = "none"
+NO_LINK = {NO_COUNTERPART, "note"}  # rows about the Kent entry alone
 
 
 class InvalidFile(ValueError):
@@ -30,17 +31,19 @@ def read_answers(path: Path) -> List[dict]:
         if reader.fieldnames != COLUMNS:
             raise InvalidFile(f"Expected the columns {', '.join(COLUMNS)}.")
         rows = list(reader)
+    if any(None in row or None in row.values() for row in rows):
+        raise InvalidFile("A line has too many or too few columns. The file may be cut off.")
     problems, seen = [], set()
     linked = {row["kent_key"] for row in rows if row["relation"] in LINKS}
     for line, row in enumerate(rows, 2):
         relation, pair = row["relation"], (row["kent_key"], row["boericke_key"])
-        if relation not in LINKS | {"rejected", NO_COUNTERPART}:
+        if relation not in LINKS | NO_LINK | {"rejected"}:
             problems.append(f"line {line}: unknown answer {relation!r}")
         if not row["kent_key"].startswith("KENT|"):
             problems.append(f"line {line}: not a Kent entry")
-        if relation == NO_COUNTERPART:
+        if relation in NO_LINK:
             if row["boericke_key"] or row["kent_key"] in linked:
-                problems.append(f"line {line}: 'no match' conflicts with a link")
+                problems.append(f"line {line}: {relation!r} conflicts with a link")
         elif not row["boericke_key"].startswith("BOERICKE_REP|"):
             problems.append(f"line {line}: not a Boericke entry")
         if pair in seen:
@@ -58,9 +61,14 @@ def read_answers(path: Path) -> List[dict]:
 
 
 def import_answers(connection, rows: List[dict]) -> int:
-    """Insert or update every reviewed pair. The caller commits. Links that the file does not name are left alone."""
-    pairs = [row for row in rows if row["relation"] != NO_COUNTERPART]
-    keys = sorted({row[side] for row in pairs for side in ("kent_key", "boericke_key")})
+    """Make the reviewed links of every Kent entry in the file match the file. The caller commits.
+
+    A link that an earlier file had and this one no longer has is rejected. Kent entries that the file does
+    not mention are left alone, because a file may cover only part of the scope.
+    """
+    pairs = [row for row in rows if row["relation"] not in NO_LINK]
+    decided = {row["kent_key"] for row in rows if row["relation"] != "note"}
+    keys = sorted(decided | {row["boericke_key"] for row in pairs})
     with connection.cursor() as cursor:
         cursor.execute("SELECT rubric_key, rubric_id FROM public.rubric WHERE rubric_key = ANY(%s)", (keys,))
         ids = dict(cursor.fetchall())
@@ -77,6 +85,20 @@ def import_answers(connection, rows: List[dict]) -> int:
                   reviewed_by = EXCLUDED.reviewed_by, reviewed_at = EXCLUDED.reviewed_at, note = EXCLUDED.note""",
                 (ids[row["kent_key"]], ids[row["boericke_key"]], "related" if rejected else row["relation"],
                  "rejected" if rejected else "verified", row["reviewed_by"].strip(), row["reviewed_on"], row["note"] or None))
+        cursor.execute("""
+            UPDATE public.rubric_link SET status = 'rejected'
+            WHERE method = 'manual' AND status = 'verified' AND rubric_a = ANY(%s)
+              AND NOT (rubric_a::text || ':' || rubric_b::text) = ANY(%s)""",
+            ([ids[key] for key in decided], [f"{ids[row['kent_key']]}:{ids[row['boericke_key']]}" for row in pairs]))
+        withdrawn = cursor.rowcount
+        cursor.execute("""
+            SELECT kent.rubric_key FROM public.rubric_link AS link JOIN public.rubric AS kent ON kent.rubric_id = link.rubric_a
+            WHERE link.method = 'manual' AND link.status = 'verified' AND NOT link.rubric_a = ANY(%s)
+            GROUP BY kent.rubric_key ORDER BY kent.rubric_key""", ([ids[key] for key in decided],))
+        untouched = [key for (key,) in cursor.fetchall()]
+    print(f"{withdrawn} earlier links withdrawn")
+    if untouched:
+        print("Still linked from earlier files, not in this one: " + ", ".join(untouched))
     return len(pairs)
 
 

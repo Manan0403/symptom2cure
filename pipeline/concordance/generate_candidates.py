@@ -24,7 +24,7 @@ import yaml
 
 from pipeline.load.boericke_repertory_to_db import select_scope as select_boericke
 from pipeline.load.kent_to_db import select_in_scope as select_kent
-from pipeline.normalize.remedy_names import fold
+from pipeline.normalize.remedy_names import alias_norm, fold
 
 ROOT = Path(__file__).resolve().parents[2]
 CURATED, PROCESSED = ROOT / "data" / "curated", ROOT / "data" / "processed"
@@ -134,14 +134,16 @@ def suggest(kent: dict, pool: List[dict], remedies: Dict[str, dict], words: Word
 
 def load_remedies(keys: set) -> Dict[str, Dict[str, int]]:
     """{rubric_key: {shared remedy name: grade}} for both books."""
-    names = {row["alias"]: row["canonical_abbrev"] for row in read_csv(PROCESSED / "boericke_alias_resolutions.csv")
-             if row["source_code"] == "BOERICKE_REP"}
+    # Same rule as the loader: printed forms are compared without dots and spaces ("Puls" is "Puls.").
+    held = {row["alias_norm"] for row in read_csv(CURATED / "boericke_alias_exclusions.csv") if row["source_code"] == "BOERICKE_REP"}
+    names = {row["alias_norm"]: row["canonical_abbrev"] for row in read_csv(PROCESSED / "boericke_alias_resolutions.csv")
+             if row["source_code"] == "BOERICKE_REP" and row["alias_norm"] not in held}
     result = defaultdict(dict)
     for book, translate in (("kent", None), ("boericke_rep", names)):
         for row in read_csv(PROCESSED / book / "rubric_remedies.csv"):
             if row["rubric_key"] not in keys:
                 continue
-            name = row["remedy_abbrev"] if translate is None else translate.get(row["remedy_abbrev"])
+            name = row["remedy_abbrev"] if translate is None else translate.get(alias_norm(row["remedy_abbrev"]))
             if name:
                 grades = result[row["rubric_key"]]
                 grades[name] = max(int(row["grade"]), grades.get(name, 0))

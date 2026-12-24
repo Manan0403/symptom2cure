@@ -65,7 +65,7 @@ summary { cursor:pointer; font-size:14px; padding:4px 0 }
     <div id="results"></div>
   </div>
   <div class="card" id="nomatch"></div>
-  <div class="card"><label>Note, saved with your answer (optional)<br><textarea id="note" rows="2" cols="60"></textarea></label></div>
+  <div class="card"><label>Note (optional, saved even without an answer)<br><textarea id="note" rows="2" cols="60"></textarea></label></div>
 </main>
 <script id="data" type="application/json">__REVIEW_DATA__</script>
 <script>
@@ -93,6 +93,7 @@ function store() {
 function change(edit) {
   const key = state.at
   const next = JSON.parse(JSON.stringify(answer(key)))
+  delete next.by
   edit(next)
   state.answers[key] = next
   unsaved = true
@@ -181,7 +182,8 @@ function toCsv() {
   for (const entry of DATA.entries) {
     const a = answer(entry.key)
     for (const [key, link] of Object.entries(a.links)) rows.push([entry.key, key, link.relation, link.by || state.reviewer, link.on, a.note])
-    if (a.none) rows.push([entry.key, '', 'none', state.reviewer, a.none, a.note])
+    if (a.none) rows.push([entry.key, '', 'none', a.by || state.reviewer, a.none, a.note])
+    else if (a.note && !Object.keys(a.links).length) rows.push([entry.key, '', 'note', a.by || state.reviewer, today(), a.note])
   }
   return rows.map(row => row.map(value => /[",\r\n]/.test(value) ? `"${value.replace(/"/g, '""')}"` : value).join(',')).join('\r\n') + '\r\n'
 }
@@ -200,9 +202,9 @@ function fromCsv(text) {
   if (!head || head.join() !== COLUMNS.join()) throw new Error('This is not a file saved from this page.')
   const answers = {}; let reviewer = ''
   for (const [kent, boericke, relation, by, on, note] of body) {
-    if (!byKey.has(kent) || (relation !== 'none' && (!DATA.boericke[boericke] || !RELATIONS.some(([name]) => name === relation)))) throw new Error('This file belongs to a different version of the review page.')
+    if (!byKey.has(kent) || (!['none', 'note'].includes(relation) && (!DATA.boericke[boericke] || !RELATIONS.some(([name]) => name === relation)))) throw new Error('This file belongs to a different version of the review page.')
     const a = answers[kent] ||= blank()
-    if (relation === 'none') a.none = on; else a.links[boericke] = { relation, by, on }
+    if (relation === 'none') { a.none = on; a.by = by } else if (relation === 'note') a.by = by; else a.links[boericke] = { relation, by, on }
     a.note = note; reviewer = by
   }
   return { answers, reviewer }
@@ -230,15 +232,12 @@ $('file').onchange = async event => {
   if (!file) return
   try {
     const opened = fromCsv(await file.text())
-    if (Object.keys(state.answers).length && !$('open').dataset.sure) {
-      $('open').dataset.sure = 'yes'; say('Opening a file replaces the answers on this page. Choose the file again to go ahead.'); return
-    }
-    delete $('open').dataset.sure
+    if (Object.keys(state.answers).length && !confirm('Replace the answers on this page with the ones in this file?')) return
     state.answers = opened.answers; state.reviewer = opened.reviewer; $('reviewer').value = opened.reviewer
     unsaved = false; store(); say(''); draw(false)
   } catch (error) { say(error.message) }
 }
-window.addEventListener('beforeunload', event => { if (unsaved) event.preventDefault() })
+window.addEventListener('beforeunload', event => { if (unsaved) { event.preventDefault(); event.returnValue = 'unsaved' } })
 window.addEventListener('storage', event => { if (event.key === KEY) say('This page is open in another tab. Use only one, or answers can be lost.') })
 document.addEventListener('keydown', event => {
   if (/INPUT|TEXTAREA|SELECT/.test(event.target.tagName) || event.metaKey || event.ctrlKey || event.altKey) return
