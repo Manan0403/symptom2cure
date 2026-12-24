@@ -12,7 +12,8 @@ export default function Header({
   onUpdateWeights,
   selectedCount,
   repertoryCode = 'KENT',
-  gradeMax = 3
+  gradeMax = 3,
+  showWeights = true
 }) {
   const [showWeightsMenu, setShowWeightsMenu] = useState(false)
 
@@ -81,7 +82,7 @@ export default function Header({
             </button>
 
             {/* Grade Weights Quick Dropdown */}
-            <div className="relative">
+            {showWeights && <div className="relative">
               <button
                 onClick={() => setShowWeightsMenu(!showWeightsMenu)}
                 className={`flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-mono rounded-lg border transition-colors ${
@@ -178,7 +179,7 @@ export default function Header({
                   </div>
                 </div>
               )}
-            </div>
+            </div>}
 
             {/* Database Connection Status Button */}
             <button

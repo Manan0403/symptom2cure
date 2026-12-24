@@ -2,6 +2,8 @@ import { FormEvent, useState } from 'react'
 import { ArrowLeft, BookOpen, ClipboardList, Plus, Save } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
 import { hasCaseWork, useCaseWorkspace, type CaseHistoryEntry, type PatientCase } from '../features/cases/CaseWorkspaceContext'
+import { COMBINED_CODE, bookName } from '../features/analysis/books'
+import { currentRubrics } from '../features/analysis/combinedCase'
 
 function formatDate(value: string) {
   return new Date(value).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })
@@ -177,7 +179,7 @@ export default function CaseRecordsPage() {
             <div className="flex items-center justify-between gap-3"><h2 className="font-serif text-xl font-bold">Saved cases</h2><span className="rounded-full border border-archival bg-paper-100 px-2 py-1 font-mono text-[10px] text-ink-muted">{savedCases.length}</span></div>
             {savedCases.length ? <ul className="mt-4 space-y-2">{savedCases.map((row) => (
               <li key={row.id} className={`rounded-xl border p-3 ${row.id === activeCase.id ? 'border-sage bg-sage-light/40' : 'border-archival bg-paper-100'}`}>
-                <div className="flex items-start justify-between gap-3"><div className="min-w-0"><p className="truncate font-serif text-sm font-semibold">{row.caseLabel}</p><p className="mt-0.5 font-mono text-[10px] text-ink-subtle">{row.patientCode}{row.age ? ` · ${row.age}` : ''}</p><p className="mt-1 text-[11px] text-ink-muted">{row.history.length} history entries · {row.basket.length} current rubrics</p></div>
+                <div className="flex items-start justify-between gap-3"><div className="min-w-0"><p className="truncate font-serif text-sm font-semibold">{row.caseLabel}</p><p className="mt-0.5 font-mono text-[10px] text-ink-subtle">{row.patientCode}{row.age ? ` · ${row.age}` : ''}</p><p className="mt-1 text-[11px] text-ink-muted">{row.history.length} history entries · {currentRubrics(row).length} current rubrics</p></div>
                   <button type="button" onClick={() => openSaved(row)} className="shrink-0 rounded-lg border border-archival bg-paper-50 px-2.5 py-1.5 text-[11px] font-semibold hover:border-sage">{row.id === activeCase.id ? 'Current' : 'Open'}</button>
                 </div>
                 <p className="mt-2 text-[10px] text-ink-subtle">Updated {formatDate(row.updatedAt)}</p>
@@ -190,7 +192,7 @@ export default function CaseRecordsPage() {
           <div className="flex flex-wrap items-end justify-between gap-3"><div><p className="font-mono text-[10px] uppercase tracking-widest text-sage">Past symptoms & work</p><h2 className="mt-1 font-serif text-xl font-bold">{activeCase.caseLabel} timeline</h2></div><Link to="/repertory" className="text-xs font-medium text-cobalt underline underline-offset-2">Continue repertorization</Link></div>
           {history.length ? <ol className="mt-4 space-y-3">{history.map((entry) => (
             <li key={entry.id} className="rounded-xl border border-archival bg-paper-100 p-4">
-                <div className="flex flex-wrap items-center justify-between gap-2"><span className="font-mono text-[10px] uppercase tracking-wider text-sage">{entry.kind === 'analysis' ? `${entry.repertoryCode === 'KENT' ? 'Kent' : 'Boericke'} repertorization` : entry.kind === 'visit' ? `${entry.visitType === 'follow-up' ? 'Follow-up' : 'First'} clinic visit` : 'Symptom note'}</span><time className="text-[10px] text-ink-subtle">{formatDate(entry.createdAt)}</time></div>
+                <div className="flex flex-wrap items-center justify-between gap-2"><span className="font-mono text-[10px] uppercase tracking-wider text-sage">{entry.kind === 'analysis' ? `${entry.repertoryCode === COMBINED_CODE ? 'Kent and Boericke' : bookName(entry.repertoryCode ?? 'BOERICKE_REP')} repertorization` : entry.kind === 'visit' ? `${entry.visitType === 'follow-up' ? 'Follow-up' : 'First'} clinic visit` : 'Symptom note'}</span><time className="text-[10px] text-ink-subtle">{formatDate(entry.createdAt)}</time></div>
                 {entry.kind === 'visit' && <div className="mt-2 space-y-1.5 text-xs leading-5 text-ink-muted">
                   {entry.chiefComplaint && <p><strong className="text-ink">Main complaint:</strong> {entry.chiefComplaint}</p>}
                   {entry.duration && <p><strong className="text-ink">Duration:</strong> {entry.duration}</p>}

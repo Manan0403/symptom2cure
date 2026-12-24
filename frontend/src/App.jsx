@@ -9,19 +9,34 @@ import OmniSearchModal from './components/OmniSearchModal'
 import DatabaseModal from './components/DatabaseModal'
 import { api } from './lib/api/client'
 import { DEFAULT_GRADE_WEIGHTS, useCaseWorkspace } from './features/cases/CaseWorkspaceContext'
+import CombinedResults from './features/analysis/CombinedResults'
+import RubricEvidence from './features/analysis/RubricEvidence'
+import { COMBINED_CODE, bookName } from './features/analysis/books'
+import { DEFAULT_SETTING, EMPTY_SETUP, addRubric, addToBasket, changeSetting, combinedRubrics, keepForCombined, mergeOverlap, removeRubric } from './features/analysis/combinedCase'
+import { useCombinedAnalysis } from './features/analysis/useCombinedAnalysis'
 import { Link } from 'react-router-dom'
 import { Sparkles, BookOpen, Layers, Info } from 'lucide-react'
 
 export default function App() {
   const location = useLocation()
   const [status, setStatus] = useState(null)
-  const { activeCase, updateActiveCase } = useCaseWorkspace()
+  const { activeCase, updateActiveCase, updateCase } = useCaseWorkspace()
   const { repertoryCode, weights, basket, resultsData } = activeCase
   const setRepertoryCode = (value) => updateActiveCase({ repertoryCode: value })
   const setWeights = (value) => updateActiveCase((current) => ({ weights: typeof value === 'function' ? value(current.weights) : value }))
   const setBasket = (value) => updateActiveCase((current) => ({ basket: typeof value === 'function' ? value(current.basket) : value }))
   const setResultsData = (value) => updateActiveCase((current) => ({ resultsData: typeof value === 'function' ? value(current.resultsData) : value }))
+  const combined = activeCase.combined ?? EMPTY_SETUP
+  // In combined mode, choosing a book only changes which chapters are shown.
+  const [browseCode, setBrowseCode] = useState(repertoryCode)
+  const bookCode = combined.enabled ? browseCode : repertoryCode
+  const chosenRubrics = combined.enabled ? combinedRubrics(activeCase) : basket
+  const analysis = useCombinedAnalysis(activeCase.id, chosenRubrics.map(({ rubric_id }) => {
+    const { importance, mustHave } = combined.settings[rubric_id] ?? DEFAULT_SETTING
+    return { rubric_id, importance, eliminative: mustHave }
+  }), combined.enabled)
   const [selectedRemedyId, setSelectedRemedyId] = useState(null)
+  const [remedyBook, setRemedyBook] = useState(null)
   const [isSearchOpen, setIsSearchOpen] = useState(false)
   const [isDbModalOpen, setIsDbModalOpen] = useState(false)
   const [loading, setLoading] = useState(false)
@@ -30,24 +45,31 @@ export default function App() {
     if (location.state?.remedyId) setSelectedRemedyId(Number(location.state.remedyId))
     const rubricId = Number(location.state?.addRubricId)
     const sourceCode = location.state?.repertoryCode || repertoryCode
+    if (combined.enabled) {
+      if (rubricId > 0) api.rubric(rubricId, sourceCode).then((item) => updateCase(activeCase.id, (current) => addRubric(current, item, sourceCode))).catch((err) => console.error('Could not add repertory rubric:', err))
+      return
+    }
     if (sourceCode !== repertoryCode) setRepertoryCode(sourceCode)
     if (rubricId > 0) {
-      api.rubric(rubricId, sourceCode).then((item) => setBasket((current) => current.some((row) => row.rubric_id === item.rubric_id) ? current : [...current, item])).catch((err) => console.error('Could not add repertory rubric:', err))
+      api.rubric(rubricId, sourceCode).then((item) => updateCase(activeCase.id, (current) => addToBasket(current, item, sourceCode))).catch((err) => console.error('Could not add repertory rubric:', err))
     }
   }, [location.key])
 
 
   // Load initial engine status through the typed API client.
   useEffect(() => {
+    let current = true
     async function fetchStatus() {
       try {
-        setStatus(await api.status(repertoryCode))
+        const next = await api.status(bookCode)
+        if (current) setStatus(next)
       } catch (err) {
         console.error('Error fetching status:', err)
       }
     }
     fetchStatus()
-  }, [repertoryCode])
+    return () => { current = false }
+  }, [bookCode])
 
   // Keyboard shortcut for Command+K and Command+Enter
   useEffect(() => {
@@ -57,37 +79,64 @@ export default function App() {
         setIsSearchOpen(true)
       }
       if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
-        if (basket.length > 0) {
+        if (chosenRubrics.length > 0) {
           e.preventDefault()
-          handleRepertorize()
+          if (combined.enabled) handleShowCombined()
+          else handleRepertorize()
         }
       }
     }
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [basket, weights])
+  }, [activeCase, analysis])
 
   // Helper to add rubric to basket
-  const handleAddRubric = async (rubricId) => {
-    if (basket.some((item) => item.rubric_id === rubricId)) return
+  const handleAddRubric = async (rubricId, code = bookCode) => {
+    if (chosenRubrics.some((item) => item.rubric_id === rubricId)) return
 
     try {
-      const item = await api.rubric(rubricId, repertoryCode)
-      setBasket((prev) => [...prev, item])
+      const item = await api.rubric(rubricId, code)
+      // The reply can arrive after another case was opened, so it goes to the case that asked for it.
+      updateCase(activeCase.id, (current) => (combined.enabled ? addRubric : addToBasket)(current, item, code))
     } catch (err) {
       console.error('Failed to add rubric:', err)
     }
   }
 
   // Helper to remove rubric from basket
-  const handleRemoveRubric = (rubricId) => {
-    setBasket((prev) => prev.filter((item) => item.rubric_id !== rubricId))
-  }
+  const handleRemoveRubric = (rubricId) => updateActiveCase((current) => removeRubric(current, rubricId))
 
   // Clear entire basket
   const handleClearBasket = () => {
     setBasket([])
     setResultsData(null)
+    if (combined.enabled) updateActiveCase({ combined: { ...EMPTY_SETUP, enabled: true } })
+  }
+
+  const scrollToResults = () => setTimeout(() => {
+    document.getElementById('repertorization-results')?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start'
+    })
+  }, 100)
+
+  const analysisEntry = (code, rubrics, topRemedies) => ({
+    id: globalThis.crypto?.randomUUID?.() ?? `analysis-${Date.now()}`,
+    createdAt: new Date().toISOString(),
+    kind: 'analysis',
+    repertoryCode: code,
+    rubrics,
+    topRemedies,
+  })
+
+  // The combined ranking is already up to date, so this records it in the case and moves to it.
+  const handleShowCombined = () => {
+    if (analysis.loading) return
+    if (analysis.result) {
+      const entry = analysisEntry(COMBINED_CODE, chosenRubrics, analysis.result.remedies.slice(0, 5).map((row) => row.remedy.abbrev))
+      updateActiveCase((current) => ({ history: [entry, ...current.history] }))
+    }
+    scrollToResults()
   }
 
   // Execute repertorization
@@ -100,24 +149,13 @@ export default function App() {
         weights,
         repertoryCode,
       )
-      setResultsData({ ...data, rubrics: basket })
-      const entry = {
-        id: globalThis.crypto?.randomUUID?.() ?? `analysis-${Date.now()}`,
-        createdAt: new Date().toISOString(),
-        kind: 'analysis',
-        repertoryCode,
-        rubrics: basket,
-        topRemedies: data.remedies.slice(0, 5).map((remedy) => remedy.abbreviation),
-      }
-      updateActiveCase((current) => ({ history: [entry, ...current.history] }))
+      const entry = analysisEntry(repertoryCode, basket, data.remedies.slice(0, 5).map((remedy) => remedy.abbreviation))
+      // The reply can arrive after another case or book was opened. It belongs only where it was asked for.
+      updateCase(activeCase.id, (current) => current.repertoryCode === repertoryCode && current.basket.length
+        ? { resultsData: { ...data, rubrics: basket }, history: [entry, ...current.history] } : {})
 
       // Smooth scroll down to results section
-      setTimeout(() => {
-        document.getElementById('repertorization-results')?.scrollIntoView({
-          behavior: 'smooth',
-          block: 'start'
-        })
-      }, 100)
+      scrollToResults()
     } catch (err) {
       console.error('Repertorization error:', err)
     } finally {
@@ -126,13 +164,27 @@ export default function App() {
   }
 
   const switchRepertory = (code) => {
+    if (combined.enabled) {
+      setBrowseCode(code)
+      return
+    }
     if (code === repertoryCode) return
+    updateActiveCase(keepForCombined)
     setBasket([])
     setResultsData(null)
     setRepertoryCode(code)
     setWeights({ ...DEFAULT_GRADE_WEIGHTS })
   }
-  const repertoryTitle = repertoryCode === 'KENT' ? 'Kent' : 'Boericke Repertory'
+  const switchMode = (enabled) => {
+    if (enabled) setBrowseCode(repertoryCode)
+    updateActiveCase((current) => ({ combined: { ...(current.combined ?? EMPTY_SETUP), enabled } }))
+  }
+  const repertoryTitle = combined.enabled ? 'Kent and Boericke' : repertoryCode === 'KENT' ? 'Kent' : 'Boericke Repertory'
+  // The status of a newly chosen book arrives a moment later.
+  const gradeMax = (status?.code === repertoryCode ? status.grade_max : null) ?? (repertoryCode === 'KENT' ? 3 : 2)
+  const drawerBook = (combined.enabled && remedyBook) || bookCode
+  const combinedNote = analysis.error ? 'The ranking could not be calculated. See the message below.'
+    : analysis.loading ? 'Changes are being ranked.' : 'The ranking below follows every change. The button also records it in the case.'
 
   return (
     <div className="min-h-screen bg-paper flex flex-col font-sans selection:bg-sage/15 selection:text-sage">
@@ -144,9 +196,10 @@ export default function App() {
         onOpenDbModal={() => setIsDbModalOpen(true)}
         weights={weights}
         onUpdateWeights={setWeights}
-        selectedCount={basket.length}
-        repertoryCode={repertoryCode}
-        gradeMax={status?.grade_max ?? (repertoryCode === 'KENT' ? 3 : 2)}
+        selectedCount={chosenRubrics.length}
+        repertoryCode={bookCode}
+        gradeMax={gradeMax}
+        showWeights={!combined.enabled}
       />
 
       {/* Main Container */}
@@ -162,7 +215,7 @@ export default function App() {
               Repertory Study & Remedy Coverage
             </h2>
             <p className="text-xs sm:text-sm text-ink-muted mt-1 max-w-2xl font-sans leading-relaxed">
-              Browse one repertory at a time. Rankings use that source's grades; cross-repertory hybrid grading is still in progress.
+              Browse one repertory at a time. Rank remedies on that book alone, or on Kent and Boericke together.
             </p>
           </div>
 
@@ -177,30 +230,44 @@ export default function App() {
         </div>
 
         <section className="mb-6 rounded-2xl border border-archival bg-paper-50 p-4 sm:p-5" aria-label="Choose repertory">
+          <fieldset className="mb-4 border-b border-archival pb-4">
+            <legend className="font-serif text-sm font-semibold text-ink">Rank remedies on</legend>
+            <div className="mt-2 grid gap-2 sm:grid-cols-2">
+              {[
+                [false, 'One book', 'Uses one repertory and its own grades.'],
+                [true, 'Both books combined', 'Uses rubrics from Kent and Boericke in one ranking.'],
+              ].map(([enabled, label, note]) => (
+                <label key={label} className={`flex cursor-pointer items-start gap-3 rounded-xl border px-4 py-3 focus-within:ring-2 focus-within:ring-sage ${combined.enabled === enabled ? 'border-sage bg-sage-light' : 'border-archival bg-paper-100 hover:bg-paper-200'}`}>
+                  <input type="radio" name="ranking-mode" checked={combined.enabled === enabled} onChange={() => switchMode(enabled)} className="mt-1 accent-sage focus:outline-none" />
+                  <span><span className="block text-sm font-semibold text-ink">{label}</span><span className="block text-xs text-ink-muted">{note}</span></span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h3 className="font-serif text-sm font-semibold text-ink">Choose a repertory</h3>
-              <p className="mt-1 text-xs text-ink-muted">Each analysis uses rubrics from one source only. Boericke has not yet been cross-mapped to Kent.</p>
+              <h3 className="font-serif text-sm font-semibold text-ink">{combined.enabled ? 'Choose a book to browse' : 'Choose a repertory'}</h3>
+              <p className="mt-1 text-xs text-ink-muted">{combined.enabled ? 'Changing the book keeps your chosen rubrics. Add rubrics from either one.' : 'This analysis uses rubrics from one source only. Changing the book clears them.'}</p>
             </div>
             <div className="flex gap-2" role="group" aria-label="Active repertory">
               {[
                 ['KENT', 'Kent'],
                 ['BOERICKE_REP', 'Boericke'],
               ].map(([code, label]) => (
-                <button key={code} type="button" aria-pressed={repertoryCode === code} onClick={() => switchRepertory(code)}
-                  className={`rounded-xl border px-4 py-2 text-sm font-serif font-semibold transition-colors ${repertoryCode === code ? 'border-sage bg-sage text-paper-50' : 'border-archival bg-paper-100 text-ink-muted hover:bg-paper-200'}`}>
+                <button key={code} type="button" aria-pressed={bookCode === code} onClick={() => switchRepertory(code)}
+                  className={`rounded-xl border px-4 py-2 text-sm font-serif font-semibold transition-colors ${bookCode === code ? 'border-sage bg-sage text-paper-50' : 'border-archival bg-paper-100 text-ink-muted hover:bg-paper-200'}`}>
                   {label}
                 </button>
               ))}
             </div>
           </div>
-          {repertoryCode === 'BOERICKE_REP' && <p className="mt-3 rounded-lg bg-paper-100 px-3 py-2 text-xs text-ink-muted">Boericke-only study mode · 2 grades (italic / plain) · no Kent equivalence or hybrid score is implied.</p>}
+          {!combined.enabled && repertoryCode === 'BOERICKE_REP' && <p className="mt-3 rounded-lg bg-paper-100 px-3 py-2 text-xs text-ink-muted">Boericke-only study mode · 2 grades (italic / plain) · no Kent equivalence or hybrid score is implied.</p>}
         </section>
 
         <section className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-archival bg-paper-100 px-4 py-3">
           <div className="min-w-0"><p className="text-[10px] font-mono uppercase tracking-widest text-sage">Active case</p><p className="truncate text-sm font-semibold text-ink">{activeCase.caseLabel} · {activeCase.patientCode || 'Not assigned'}</p></div>
           <div className="flex items-center gap-2">
-            <span className="text-xs text-ink-subtle">{basket.length} current rubrics</span>
+            <span className="text-xs text-ink-subtle">{chosenRubrics.length} current rubrics</span>
             <Link to="/cases" className="rounded-lg border border-archival bg-paper-50 px-3 py-2 text-xs font-semibold text-ink hover:border-sage">Manage case</Link>
           </div>
         </section>
@@ -209,35 +276,57 @@ export default function App() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div className="lg:col-span-7">
             <ChapterNavigator
-              key={repertoryCode}
-              repertoryCode={repertoryCode}
+              key={bookCode}
+              repertoryCode={bookCode}
               onAddRubric={handleAddRubric}
               onRemoveRubric={handleRemoveRubric}
-              selectedRubricIds={basket.map((b) => b.rubric_id)}
+              selectedRubricIds={chosenRubrics.map((b) => b.rubric_id)}
             />
           </div>
 
           <div className="lg:col-span-5">
             <SymptomBasket
-              basket={basket}
+              basket={chosenRubrics}
               onRemoveRubric={handleRemoveRubric}
               onClearBasket={handleClearBasket}
-              onRepertorize={handleRepertorize}
-              loading={loading}
+              onRepertorize={combined.enabled ? handleShowCombined : handleRepertorize}
+              loading={combined.enabled ? analysis.loading : loading}
               repertoryTitle={repertoryTitle}
+              {...(combined.enabled && {
+                actionLabel: 'Go to combined ranking',
+                loadingLabel: 'Updating the ranking…',
+                footerNote: combinedNote,
+                renderDetails: (item) => (
+                  <RubricEvidence
+                    rubric={item}
+                    setting={combined.settings[item.rubric_id] ?? DEFAULT_SETTING}
+                    checked={analysis.result?.rubrics.find((row) => row.rubric_id === item.rubric_id)}
+                    failed={Boolean(analysis.error)}
+                    onChange={(change) => updateActiveCase((current) => changeSetting(current, item.rubric_id, change))}
+                  />
+                ),
+              })}
             />
           </div>
         </div>
 
         {/* Repertorization Results Section */}
         <div id="repertorization-results">
-          {resultsData && (
+          {combined.enabled && (
+            <CombinedResults
+              rubrics={chosenRubrics}
+              analysis={analysis}
+              onMergeOverlap={(removeId, keepId) => updateActiveCase((current) => mergeOverlap(current, removeId, keepId))}
+              onSelectRemedy={(id, code) => { setRemedyBook(code); setSelectedRemedyId(id) }}
+            />
+          )}
+          {!combined.enabled && resultsData && (
             <RepertorizationResults
               results={resultsData.remedies}
               rubrics={resultsData.rubrics}
               weights={weights}
               repertoryCode={repertoryCode}
-              gradeMax={status?.grade_max ?? (repertoryCode === 'KENT' ? 3 : 2)}
+              gradeMax={gradeMax}
               onSelectRemedy={(id) => setSelectedRemedyId(id)}
             />
           )}
@@ -249,9 +338,9 @@ export default function App() {
       <footer className="border-t border-archival bg-paper-100 py-6 mt-16 text-xs text-ink-subtle font-sans">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
-            <span className="font-serif font-bold text-ink">{repertoryTitle} · single-source analysis</span>
+            <span className="font-serif font-bold text-ink">{repertoryTitle} · {combined.enabled ? 'combined' : 'single-source'} analysis</span>
             <span>·</span>
-            <span>{status?.title || `${repertoryTitle} source data`}</span>
+            <span>{status?.title || `${bookName(bookCode)} source data`}</span>
           </div>
           <div className="font-mono text-[11px]">
             <Link to="/about" className="font-sans text-ink-muted underline underline-offset-2 hover:text-ink">About &amp; Sources</Link>
@@ -263,8 +352,8 @@ export default function App() {
       <MateriaMedicaDrawer
         remedyId={selectedRemedyId}
         onClose={() => setSelectedRemedyId(null)}
-        onAddRubric={handleAddRubric}
-        repertoryCode={repertoryCode}
+        onAddRubric={(rubricId) => handleAddRubric(rubricId, drawerBook)}
+        repertoryCode={drawerBook}
       />
 
       {/* OmniSearch Modal (⌘K) */}
@@ -273,8 +362,8 @@ export default function App() {
         onClose={() => setIsSearchOpen(false)}
         onAddRubric={handleAddRubric}
         onRemoveRubric={handleRemoveRubric}
-        selectedRubricIds={basket.map((b) => b.rubric_id)}
-        repertoryCode={repertoryCode}
+        selectedRubricIds={chosenRubrics.map((b) => b.rubric_id)}
+        repertoryCode={bookCode}
       />
 
       {/* Database Modal */}

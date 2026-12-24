@@ -8,7 +8,11 @@ export default function SymptomBasket({
   onClearBasket,
   onRepertorize,
   loading,
-  repertoryTitle = 'Kent'
+  repertoryTitle = 'Kent',
+  renderDetails,
+  actionLabel = 'Compare Remedy Coverage',
+  loadingLabel = 'Analyzing Materia Medica Totality...',
+  footerNote
 }) {
   const count = basket.length
 
@@ -87,6 +91,7 @@ export default function SymptomBasket({
                     <div className="font-serif text-sm font-semibold text-ink leading-snug">
                       {leafSymptom}
                     </div>
+                    {renderDetails?.(item)}
                   </div>
 
                   <button
@@ -117,17 +122,18 @@ export default function SymptomBasket({
           {loading ? (
             <>
               <div className="w-4 h-4 border-2 border-paper-50/40 border-t-paper-50 rounded-full animate-spin" />
-              <span>Analyzing Materia Medica Totality...</span>
+              <span>{loadingLabel}</span>
             </>
           ) : (
             <>
-              <span>Compare Remedy Coverage</span>
+              <span>{actionLabel}</span>
               <ArrowRight className="w-4 h-4" />
             </>
           )}
         </button>
 
-        {count > 0 && (
+        {count > 0 && footerNote && <p className="px-1 text-xs text-ink-muted">{footerNote}</p>}
+        {count > 0 && !footerNote && (
           <div className="flex items-center justify-between text-[11px] text-ink-subtle font-mono px-1">
             <span>Kent Weight Scoring</span>
             <span className="text-sage font-medium">Ready for synthesis</span>
