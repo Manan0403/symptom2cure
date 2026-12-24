@@ -6,12 +6,18 @@ import { textLink } from './ui'
 
 const SHOWN = 8
 
-function shortLabel(rubric: SelectedRubric) {
-  const { parent, leaf } = rubricLabel(rubric)
-  return parent ? `${parent} › ${leaf}` : leaf
+/** Leaves out a parent that several rubrics share, unless two of them would then read the same. */
+function shortLabels(picks: SelectedRubric[]) {
+  const labels = picks.map(rubricLabel)
+  return labels.map(({ parent, leaf }) => {
+    const shared = labels.filter((row) => row.parent === parent).length > 1
+    const unique = labels.filter((row) => row.leaf === leaf).length === 1
+    return !parent || (shared && unique) ? leaf : `${parent} › ${leaf}`
+  })
 }
 
 function ScoreSum({ remedy, picks }: { remedy: RemedyResult; picks: SelectedRubric[] }) {
+  const labels = shortLabels(picks)
   return (
     <p className="mt-1 text-sm leading-6 text-ink-muted">
       {picks.map((rubric, index) => {
@@ -19,7 +25,7 @@ function ScoreSum({ remedy, picks }: { remedy: RemedyResult; picks: SelectedRubr
         return (
           <Fragment key={rubric.rubric_id}>
             {index > 0 && ' + '}
-            {shortLabel(rubric)} <strong className="font-semibold tabular-nums text-ink">{grade ?? 0}</strong>{grade === undefined && ' (not listed)'}
+            {labels[index]} <strong className="font-semibold tabular-nums text-ink">{grade ?? 0}</strong>{grade === undefined && ' (not listed)'}
           </Fragment>
         )
       })}

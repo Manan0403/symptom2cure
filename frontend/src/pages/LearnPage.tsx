@@ -4,6 +4,7 @@ import PageHeader from '../components/PageHeader'
 import GuidedCase from '../features/learning/GuidedCase'
 import { LearningProvider, useLearning } from '../features/learning/LearningContext'
 import LearnHome from '../features/learning/LearnHome'
+import PracticeCase from '../features/learning/PracticeCase'
 
 function StorageProblem() {
   const { problem } = useLearning()
@@ -27,6 +28,7 @@ export default function LearnPage() {
           <Routes>
             <Route index element={<LearnHome />} />
             <Route path="guided" element={<GuidedCase />} />
+            <Route path="cases/:caseId" element={<PracticeCase />} />
             <Route path="*" element={<Navigate to="/learn" replace />} />
           </Routes>
         </main>
