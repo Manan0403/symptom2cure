@@ -30,8 +30,9 @@ def connection():
         assert cursor.fetchone()[0] is None, "Refusing: this database is not empty."
         for file in sorted(MIGRATIONS.glob("*.sql")):
             cursor.execute(file.read_text(encoding="utf-8"))
-        cursor.execute("""INSERT INTO public.repertory (repertory_id, code, title, author, grade_max, grade_labels, attribution)
-                          VALUES (1, 'KENT', 'k', 'k', 3, '{}', 'k'), (2, 'BOERICKE_REP', 'b', 'b', 2, '{}', 'b')""")
+        # The migrations already add the two repertories and the Materia Medica books.
+        cursor.execute("SELECT code, repertory_id, grade_max FROM public.repertory ORDER BY code")
+        assert cursor.fetchall() == [("BOERICKE_REP", 2, 2), ("KENT", 1, 3)]
         # Mixed case and punctuation, so that a different sort order in Python would show up in ties.
         names = [f"{'Ab' if n % 2 else 'aB'}{'-' if n % 3 else ''}{n % 7}{'c' * (n % 4)}{n}." for n in range(1, 61)]
         for remedy_id, name in enumerate(names, 1):
@@ -56,8 +57,6 @@ def connection():
                 if grade:
                     cursor.execute("INSERT INTO public.rubric_remedy VALUES (%s, %s, %s)", (rubric_id, remedy_id, grade))
         cursor.execute("INSERT INTO public.rubric_link (rubric_a, rubric_b, relation, status, method) VALUES (201, 202, 'equivalent', 'verified', 'manual')")
-        cursor.execute("""INSERT INTO public.mm_book (book_id, code, title, author, attribution)
-                          VALUES (1, 'KENT_LECT', 't', 'a', 'x'), (2, 'BOERICKE_MM', 't', 'a', 'x')""")
         cursor.execute("INSERT INTO public.mm_monograph (book_id, remedy_id, title, sort_order) VALUES (1, 902, 't1', 1), (2, 902, 't2', 1)")
     yield connection
     connection.rollback()
