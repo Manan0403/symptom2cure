@@ -32,10 +32,12 @@ def test_scope_validation_and_alias_hold_prevent_bad_load(tmp_path, monkeypatch)
     link_fields = ["rubric_key", "remedy_abbrev", "grade"]
     write_csv(loader.PROCESSED / "rubric_remedies.csv", link_fields, [
         dict(zip(link_fields, ["BOERICKE_REP|stomach>PAIN", "Acon.", "2"])),
+        dict(zip(link_fields, ["BOERICKE_REP|stomach>PAIN", "New.", "1"])),
         dict(zip(link_fields, ["BOERICKE_REP|stomach>PAIN", "Unknown.", "1"])),
     ])
     write_csv(loader.RESOLUTIONS, ["source_code", "alias", "alias_norm", "canonical_abbrev"], [
         {"source_code": "BOERICKE_REP", "alias": "Acon.", "alias_norm": "acon", "canonical_abbrev": "Acon."},
+        {"source_code": "BOERICKE_REP", "alias": "New.", "alias_norm": "new", "canonical_abbrev": "New."},
     ])
     write_csv(tmp_path / "processed/kent/remedies.csv", ["canonical_abbrev", "full_name"], [
         {"canonical_abbrev": "Acon.", "full_name": "Aconitum Napellus"},
@@ -44,9 +46,17 @@ def test_scope_validation_and_alias_hold_prevent_bad_load(tmp_path, monkeypatch)
 
     result = loader.validate_inputs()
     assert len(result["rubrics"]) == 2
-    assert len(result["load_links"]) == 1
+    assert len(result["load_links"]) == 2
+    assert any("canonical remedy targets missing" in error for error in result["errors"])
     assert result["unresolved"] == {"Unknown.": 1}
     assert any("unresolved in-scope remedy aliases" in error for error in result["errors"])
+
+    # Holding undecided remedies leaves out only their links, says so, and still blocks on other faults.
+    held = loader.validate_inputs(hold_undecided=True)
+    assert [row["remedy_abbrev"] for row in held["load_links"]] == ["Acon."]
+    assert [row["remedy_abbrev"] for row in held["held_links"]] == ["New."] and held["unknown_targets"] == ["New."]
+    assert len(held["errors"]) == 1 and "unresolved in-scope remedy aliases" in held["errors"][0]
+    assert "held back until the remedy is decided: **1**" in loader.render(held)
 
 
 def test_continuation_pages_belong_to_their_section():
