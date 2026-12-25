@@ -193,8 +193,7 @@ frontend/src/lib/api/             # typed API client; components never call fetc
 - Fetching: one polite downloader (`pipeline/fetch/`) with on-disk cache in `data/raw/`,
   ≥1 s between requests, custom User-Agent naming the project. Parsers read only from the cache.
 - No secrets in code. DB URL comes from `SUPABASE_DB_URL` (see `.env.example`).
-- Keep the demo working offline: the MakerFest laptop runs a local PostgreSQL loaded from the
-  same pipeline output. Do not add new features to the legacy CSV/pandas fallback path.
+- The MakerFest demo uses Supabase over the internet; there is no offline copy. Do not add new features to the legacy CSV/pandas fallback path.
 
 ## 7. How to work on a task
 
