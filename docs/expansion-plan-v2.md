@@ -463,7 +463,7 @@ are turned into links using the alias table.
 |---|---|---|---|---|---|---|
 | P0.1 | Restructure the backend into `backend/app/` (api/v1, schemas, services, repositories, core/config). Move the existing endpoints to `/api/v1/...` and keep the old paths as thin aliases. | – | M | 🤖 | ⬜ | App starts; old and new routes return identical JSON for chapters, children, search, and repertorize; `start.sh` and README are updated. **✅ Claude 2026-10-29:** `backend/app/` layered; 47 recorded cases × (legacy + v1) pass; `server.py` is a shim. `start.sh` is not in the repo; README run commands updated instead. |
 | P0.2 | Write `db/migrations/001_multi_repertory.sql` (§3), plus `db/apply.py` to apply migrations in order. | – | S | 🤖 | ✅ Claude 2026-10-29 — applied to Supabase `symptom2cure` (001 + 002 parent index); tested on PostgreSQL 16 incl. re-run and rollback | Applies cleanly to an empty local Postgres and to Supabase; re-running is a no-op (tracked in a `schema_migrations` table). |
-| P0.3 | ~~Local Postgres for development~~ → **Decision D9: develop on Supabase.** Remaining part, moved to W5: one-command offline copy for the demo (`pg_dump` from Supabase → local Postgres.app), plus README section. | P5.3 | S | 🤖 | ⬜ (W5) | `docker compose up` followed by `python db/apply.py` gives an empty schema; `SUPABASE_DB_URL` can point at local or cloud. |
+| P0.3 | ~~Local Postgres for development~~ → **Decision D9: develop on Supabase.** Remaining part, moved to W5: one-command offline copy for the demo (`pg_dump` from Supabase → local Postgres.app), plus README section. | P5.3 | S | 🤖 | ✂️ Removed 2026-12-25: the exhibit has internet on both days | `docker compose up` followed by `python db/apply.py` gives an empty schema; `SUPABASE_DB_URL` can point at local or cloud. |
 | P0.4 | Frontend: add TypeScript (`tsconfig`, Vite TS), `react-router-dom`, a typed API client in `src/lib/api/`, and move the current workspace to route `/`. | – | M | 🤖 | ✅ Codex 2026-10-30 — typed client centralizes legacy API calls; React Router mounts workspace at `/`; production build passes | `npm run build` passes; existing UI works unchanged at `/`; no component calls `fetch` directly. |
 | P0.5 | Pipeline skeleton plus a polite fetcher (`pipeline/fetch/homeoint.py`): cache, ≥1 s delay, windows-1252 decoding, crawl lists for all 5 sources. **Run it and cache everything.** | – | M | 🤖 | ✅ Claude 2026-10-29 — 1,277 pages, 0 failed, all minimums met | `data/raw/homeoint/` holds every Kent content page (pp. 1–1423), all 31 Boericke Repertory pages (found by crawling, including the `*2.htm`/`*3.htm` continuations), 688 Boericke MM pages, Kent Lectures, and Allen Keynotes. A manifest CSV lists URL, path, bytes, and fetched_at. |
 | P0.6 | Remove the Streamlit `app.py` from the run path (archive to `legacy/`), subject to decision D7. | – | S | 🤖 | ✅ Claude 2026-10-29 — moved to `legacy/` with a note; streamlit + matplotlib dropped | The repo runs without Streamlit; `requirements.txt` is trimmed. |
@@ -487,7 +487,7 @@ are turned into links using the alias table.
 | P2.1 | Fill in `data/curated/boericke_scope.yaml`: the sections and headings matching the Kent scope. | P1.1 | S | 👤 | ✅ 2026-10-29 | Committed (12 sections, keyed by page file stem). |
 | P2.2 | **Remedy alias resolution** for Boericke Repertory and Boericke MM abbreviations. Match by (1) normalized alias, (2) full name from `boericmm/remedies.htm` against Kent full names, (3) `rapidfuzz` suggestions. Produce a review CSV. New remedies not in Kent get canonical rows. | P1.2, P0.5 | M | 🤖👤 | ✅ Codex 2026-10-30 — applied workbook choices under user's explicit authorization; 473 normalized decisions reconciled, explicit Defer/Reject choices retained as exclusions; P2.2/P3.3 gates pass | `data/processed/alias_review.csv` lists every unresolved or fuzzy match with its top 3 suggestions. Workbook-authorized decisions are in `data/curated/remedy_aliases.csv`; explicit exclusions in `data/curated/boericke_alias_exclusions.csv`. |
 | P2.3 | Boericke repertory parser per Data Spec §3.4 (heading level by colour, ` -- ` separator, italic = grade 2). | P0.5 | M | 🤖 | ✅ Codex 2026-10-30 — 31 pages; heading levels within ±5%; continuations joined | Fixture tests on `ears.htm` and the `head.htm` Modalities block (5 levels deep); heading counts per level are within ±5% of the spec's sanity bounds; continuation pages (`respiratory2/3.htm` etc.) parse as part of their section. |
-| P2.4 | Load Boericke plus a validation report (as P1.4). | P2.1–P2.3 | S | 🤖 | ⚠️ **Reload needed (found 2026-12-25): 1,110 of 5,138 rubrics are missing, see the log.** Codex 2026-10-30 — 4,028 rubrics and 31,011 canonical links committed; 0 duplicate rubric keys, 0 unresolved active aliases; 174 links excluded by explicit Defer/Reject choices | Report shows 0 duplicate keys and 0 unresolved remedies in scope. |
+| P2.4 | Load Boericke plus a validation report (as P1.4). | P2.1–P2.3 | S | 🤖 | ✅ **Reloaded 2026-12-25: 5,138 rubrics and 41,273 links,** with 158 links to 91 undecided remedies held back. Codex 2026-10-30 — 4,028 rubrics and 31,011 canonical links committed; 0 duplicate rubric keys, 0 unresolved active aliases; 174 links excluded by explicit Defer/Reject choices | Report shows 0 duplicate keys and 0 unresolved remedies in scope. |
 | P2.5 | **Single-repertory mode in the UI**: a repertory switcher in the navigator and search; the basket can hold rubrics from both books; analysis `mode=single` per repertory. | P1.7, P2.4 | M | 🤖 | 🔄 Codex 2026-12-07 — standalone Kent/Boericke switch, search, navigation, ranking, and 2-grade display implemented; basket resets on source change to prevent accidental cross-book scoring. Mixed-source basket behavior remains pending until concordance is reviewed. | Boericke browsing and single-source repertorization work with Italic/Plain grades; cross-repertory selection stays disabled until reviewed links exist. |
 | P2.6 | ⭐ **Important (before P4.6): full-depth rubric browsing.** The navigator drew only two levels below a chapter, hiding 27,619 of 41,338 Kent and 2,491 of 4,028 Boericke rubrics that were already loaded. Show every level in both books and label deep rubrics with their parent. | P1.7, P2.4 | S | 🤖 | ✅ Claude 2026-12-24 — recursive, lazily loaded tree; checked in the browser to Kent level 7 and Boericke level 5; no data or API change | `MIND > ANGER, irascibility > cough, before > from the` can be opened, added and ranked (5 remedies); the deepest level of each book opens; chapter or book switch resets the tree; failed loads can be retried; usable at 375 px. |
 
@@ -527,7 +527,7 @@ are turned into links using the alias table.
 |---|---|---|---|---|---|---|
 | P5.1 | Symptom importance (1–4) and eliminative flag in the basket UI (if not already done in P2.5). | P4.7 | S | 🤖 | ⬜ | Both persist in the case and affect results. |
 | P5.2 | About/Sources page: book list, attribution, Médi-T and Séror credits, methodology, disclaimer. | P3.5 | S | 🤖 | 🔄 Codex 2026-10-30 — `/about` page and footer link added with credits, method, and disclaimer; source catalog is static until P3.5/API data is available | Linked from the footer; disclaimer also shown on the results page. |
-| P5.3 | Demo pack: 3 prepared cases (one per showcased disease), a one-command demo start, and an offline rehearsal on the demo laptop with Wi-Fi off. | all | S | 👤🤖 | ⬜ | The demo runs fully offline from local Postgres. |
+| P5.3 | Demo pack: 3 prepared cases (one per showcased disease), a one-command demo start, and a rehearsal on the demo laptop. | all | S | 👤🤖 | ⬜ | The demo starts with one command and runs all 3 cases on the exhibit laptop, using Supabase. |
 | P5.4 | *Cut for December:* semantic search for rubrics and MM (`pgvector` plus the same MiniLM model, embeddings computed in the pipeline). | P4.2, P3.3 | L | 🤖 | ⬜ | Queries in plain patient language ("ringing in ears at night") find the right rubric in the top 5 for 15 of 20 test phrases. |
 | P5.5 | Docs: update README, Architecture doc §5, and `AGENTS.md` §3/§8 to the final state. | all | S | 🤖 | ⬜ | A new contributor can run the project from the README alone. |
 
@@ -558,7 +558,7 @@ prescription → bill → follow-up.
 | P7.2 | **Prescription**: remedy (from the loaded list), potency, dose, duration and advice; print with a clinic letterhead. | P7.0 | M | 🤖👤 | ✅ Claude 2026-12-24 — checked in the browser at 1440 px and 375 px; the doctor still has to approve the fields | Remedy starts empty; the patient's allergies are visible while prescribing; a saved prescription is not overwritten, a correction makes a new version; prints on one A4 page; the doctor approves the fields and wording. |
 | P7.3 | **Follow-up tracker**: due today, overdue and upcoming; better / same / worse at each follow-up, shown over time. | P7.0 | S | 🤖 | ✅ Claude 2026-12-24 — checked in the browser at 1440 px and 375 px | Dates are correct in Indian time, including the day boundary; a completed follow-up leaves the due list; earlier visits without a better/same/worse value still show. |
 | P7.4 | **Billing (simple)**: consultation and medicine fees, cash or UPI recorded by hand, paid or due, printed receipt. | P7.0 | S | 🤖 | ✅ Claude 2026-12-24 — checked in the browser at 1440 px and 375 px | Totals are exact to the paisa; part payments and dues add up; receipt numbers never repeat; a cancelled bill stays visible as cancelled. No online payment is taken. |
-| P7.6 | **Exhibit check**: automatic browser test of the full visit, from queue to follow-up, plus the doctor's walkthrough. | P7.1–P7.4 | S | 🤖👤 | ⬜ | The test passes offline and fails when a bill total or grade weight is broken on purpose; the walkthrough takes under 3 minutes. |
+| P7.6 | **Exhibit check**: automatic browser test of the full visit, from queue to follow-up, plus the doctor's walkthrough. | P7.1–P7.4 | S | 🤖👤 | ⬜ | The test passes and fails when a bill total or grade weight is broken on purpose; the walkthrough takes under 3 minutes. |
 
 **After the exhibit** (not started before 11 Jan 2027)
 
@@ -635,13 +635,13 @@ This replaces the dates in the table above, which are kept as history.
 | Thu 24 – Sun 27 Dec | P8.0 and P7.0 first, then P7.1, P7.2, P8.1 in parallel | P4.6 (started 24 Dec) | Trim the matching scope to 400 rubrics or fewer; approve the prescription fields |
 | Mon 28 – Thu 31 Dec | P7.2, P7.3, P7.4, P8.2 | P4.2, P4.4, now that P4.6 is ready | Write or approve the 3 practice cases; start reviewing matches |
 | Fri 1 – Sat 2 Jan | Join the parts together, fixes | P4.7 with P2.5, now that P4.6 is ready | Approve the demo cases |
-| Sun 3 – Wed 6 Jan | P7.6, fixes | P0.3 offline copy, P5.2, P5.3, P5.5 | Walkthrough with the doctor (P4.8). **Feature freeze at the end of Wed 6 Jan** |
-| Thu 7 – Fri 8 Jan | Rehearsal with Wi-Fi off, on the exhibit laptop | Serious fixes only | Practise the 3-minute demo |
+| Sun 3 – Wed 6 Jan | P7.6, fixes | P5.2, P5.3, P5.5 | Walkthrough with the doctor (P4.8). **Feature freeze at the end of Wed 6 Jan** |
+| Thu 7 – Fri 8 Jan | Rehearsal on the exhibit laptop | Serious fixes only | Practise the 3-minute demo |
 | **Sat 9 – Sun 10 Jan** | **Exhibit** | | |
 
 **If time runs short,** cut in this order: P5.1 → P7.3 follow-up history (keep the due list) → P4.7
 combined screen → the third practice case. P3.9, P7.5 and P8.6 are already outside this window. Never
-cut P8.0, P7.0–P7.2, the tests, the disclaimer or the offline rehearsal. Unreviewed Kent–Boericke
+cut P8.0, P7.0–P7.2, the tests, the disclaimer or the rehearsal. Unreviewed Kent–Boericke
 matches are never scored; if none are approved in time,
 combined analysis is shown only as a labelled preview using the made-up example in §4.4.
 
@@ -662,10 +662,10 @@ accessible, existing tokens only.
 3. Combined analysis passes the P4.6 tests and the doctor's validation in P4.8.
 4. MM library: Boericke complete (Kent's Lectures as second book if W4 holds); search under
    300 ms; compare and repertory↔MM links working.
-5. The demo runs offline on the presentation laptop.
+5. The demo runs on the presentation laptop, using Supabase over the internet.
 6. Attribution and disclaimer are visible.
-7. One fictional patient can go from queue to follow-up offline, and P7.6 passes.
-8. A learner can finish a practice case and see feedback offline.
+7. One fictional patient can go from queue to follow-up, and P7.6 passes.
+8. A learner can finish a practice case and see feedback.
 
 ---
 
@@ -708,7 +708,7 @@ doctor has time.
 | Review time underestimated | Medium | High | Concordance scope capped at ~400 rubrics (generator enforces it), keyboard-driven review UI, nightly export of decisions |
 | Only ~4½ weeks to MakerFest | High | High | Dated schedule (§9), cut order defined, feature freeze 26 Nov |
 | homeoint.org down or changed | Low | High | Fetch everything in week 1 (P0.5); parsers use only the cache |
-| Venue Wi-Fi fails | Medium | High | Offline local Postgres demo (P0.3, P5.3) |
+| Venue Wi-Fi fails | Medium | High | The exhibit is planned with internet on both days (2026-12-25), so there is no offline copy. Keep a phone hotspot ready |
 | Agents diverge in style or decisions | Medium | Medium | `AGENTS.md`, task protocol, Decisions log below |
 | Clinic work crowds out the combined analysis | High | High | Only the tasks in §9.1 before the exhibit; cut order and freeze in §9.1 |
 | Real patient details typed into the demo | Medium | High | Fictional data and a visible label; no real patients before P7.8 |
@@ -729,7 +729,7 @@ doctor has time.
 | D5 | Email Médi-T for courtesy permission? | Yes, short note, non-commercial academic use |
 | D6 | Colour tokens: current editorial palette vs the Design System doc's navy/teal | Keep the current `tailwind.config.js` palette |
 | D7 | Remove the Streamlit prototype? | ✅ **Decided 29 Oct:** yes, archived to `legacy/` |
-| D9 | Development database | ✅ **Decided 29 Oct:** Supabase project `symptom2cure` (Mumbai, free plan) in HetSagar's Org; offline copy for the demo in W5 (P0.3) |
+| D9 | Development database | ✅ **Decided 29 Oct:** Supabase project `symptom2cure` (Mumbai, free plan) in HetSagar's Org; no offline copy for the demo (changed 2026-12-25) |
 | D8 | MM books beyond Boericke | Kent's Lectures after the exhibit; Allen's Keynotes only as a stretch |
 | D10 | Rights for paid use: the books are public domain, but the web pages used carry a Médi-T copyright notice | No paid launch until permission is given or the text is re-sourced from the original books |
 | D11 | Where real patient data would be stored, and who is responsible for it | No real patient data |
@@ -930,3 +930,7 @@ Append-only. Format: `YYYY-MM-DD · who · finding/decision · impact`.
 - 2026-12-25 · Claude · First link review covers main headings only (`--depth 0`): 64 in scope, 62 to answer,
   because Kent's GOUT and REST list no remedies of their own. The scope also names `STOOL > BLOODY`, which is
   not a main heading in Kent · P4.1, P4.2, P4.5
+- 2026-12-25 · Claude · Loaded Boericke's continuation pages with `--hold-undecided`: 1,110 rubrics and 10,262
+  links added, and no existing rubric or link changed (compared with a full backup). 158 links wait for a
+  decision on 91 abbreviations · P2.2, P2.4
+- 2026-12-25 · Team decision · The exhibit has internet on both days, so the offline copy is removed · P0.3, P5.3, D9
