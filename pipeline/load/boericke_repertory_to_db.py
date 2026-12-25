@@ -68,7 +68,7 @@ def select_scope(rubrics: list[dict], scope: dict) -> list[dict]:
     return selected
 
 
-def validate_inputs() -> dict:
+def validate_inputs(hold_undecided: bool = False) -> dict:
     rubrics = select_scope(read_csv(PROCESSED / "rubrics.csv"), yaml.safe_load(SCOPE.read_text()))
     keys = {row["rubric_key"] for row in rubrics}
     duplicate_keys = [key for key, count in Counter(r["rubric_key"] for r in rubrics).items() if count > 1]
@@ -121,7 +121,7 @@ def validate_inputs() -> dict:
     errors = []
     if duplicate_keys: errors.append(f"duplicate rubric keys: {len(duplicate_keys)}")
     if unresolved: errors.append(f"unresolved in-scope remedy aliases: {sum(unresolved.values())} occurrences across {len(unresolved)} aliases")
-    if unknown_targets: errors.append(f"canonical remedy targets missing from Kent/approved remedy records: {len(unknown_targets)}")
+    if unknown_targets and not hold_undecided: errors.append(f"canonical remedy targets missing from Kent/approved remedy records: {len(unknown_targets)}")
     if conflicting_names: errors.append(f"approved new remedy abbreviations have conflicting full names: {len(set(conflicting_names))}")
     if invalid_grades: errors.append(f"invalid grades (expected 1 or 2): {len(invalid_grades)}")
     if orphans: errors.append(f"rubrics with missing parents: {len(orphans)}")
@@ -142,8 +142,12 @@ def validate_inputs() -> dict:
             resolved_by_rubric_remedy[key] = grade
     collapsed = [{"rubric_key": key[0], "remedy_abbrev": key[1], "grade": grade}
                  for key, grade in resolved_by_rubric_remedy.items()]
+    held = set(unknown_targets) if hold_undecided else set()
+    held_links = [row for row in collapsed if row["remedy_abbrev"] in held]
+    collapsed = [row for row in collapsed if row["remedy_abbrev"] not in held]
     return {"rubrics": rubrics, "links": active_links, "source_links": links,
             "excluded_links": excluded_links, "exclusions": exclusions, "load_links": collapsed,
+            "held_links": held_links,
             "canonical_duplicates": canonical_duplicates, "resolutions": resolutions,
             "unresolved": unresolved, "unknown_targets": unknown_targets,
             "new_remedy_candidates": new_remedy_candidates,
@@ -165,6 +169,8 @@ def render(report: dict, load_stats: dict | None = None) -> str:
              f"- Invalid grades: **{len(report['invalid_grades'])}**",
              f"- Canonical remedies needing approved master records: **{len(report['unknown_targets'])}**",
              f"- Missing rubric parents: **{len(report['orphans'])}**"]
+    if report["held_links"]:
+        lines.append(f"- Links held back until the remedy is decided: **{len(report['held_links'])}** (their rubrics are loaded)")
     if report["errors"]:
         lines += ["", "## Blocking validation findings", ""] + [f"- {error}" for error in report["errors"]]
     if report["unresolved"]:
@@ -235,8 +241,10 @@ def main(argv=None) -> int:
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--dry-run", action="store_true")
     mode.add_argument("--validate-only", action="store_true")
+    parser.add_argument("--hold-undecided", action="store_true",
+                        help="load everything except links to remedies that still need a decision")
     args = parser.parse_args(argv)
-    report = validate_inputs()
+    report = validate_inputs(args.hold_undecided)
     NEW_REMEDIES_REVIEW.parent.mkdir(parents=True, exist_ok=True)
     with NEW_REMEDIES_REVIEW.open("w", newline="", encoding="utf-8") as handle:
         fields = ["canonical_abbrev", "printed_aliases", "occurrences", "example_rubrics",
@@ -276,7 +284,7 @@ def main(argv=None) -> int:
         pass
     REPORT.parent.mkdir(parents=True, exist_ok=True)
     REPORT.write_text(render(report), encoding="utf-8")
-    if report["errors"] or report["unknown_targets"]:
+    if report["errors"]:
         print(REPORT.read_text(encoding="utf-8"))
         raise SystemExit("Boericke validation failed; database was not modified.")
     if args.validate_only:
