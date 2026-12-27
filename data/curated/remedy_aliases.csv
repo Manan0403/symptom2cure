@@ -1,40 +1,38 @@
 source_code,alias,canonical_abbrev,full_name,decided_by,note
-BOERICKE_MM,ABR,Ambr.,,Dr. AI (BHMS),Resolved via high-confidence string match
+BOERICKE_MM,ABR,Abr.,Abrus Precatorius,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_MM,AML-NS,Aml-n.,,Dr. AI (BHMS),Resolved via high-confidence string match
-BOERICKE_MM,ANH,Anth.,,Dr. AI (BHMS),Resolved via high-confidence string match
+BOERICKE_MM,ANH,Anh.,Anhalonium Lewinii,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_MM,ANTHRACO,Anthro.,,Dr. AI (BHMS),Resolved via high-confidence string match
-BOERICKE_MM,CHELO,Chel.,,Dr. AI (BHMS),Resolved via high-confidence string match
+BOERICKE_MM,CHELO,Chelon.,Chelone Glabra,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_MM,COCAIN,Cocain-m.,,Dr. AI (BHMS),Resolved via high-confidence string match
-BOERICKE_MM,DIOSM,Dios.,,Dr. AI (BHMS),Resolved via high-confidence string match
-BOERICKE_MM,KALI-PER,Kali-fer.,,Dr. AI (BHMS),Resolved via high-confidence string match
-BOERICKE_MM,KALI-SIL,Kali-i.,,Dr. AI (BHMS),Resolved via high-confidence string match
+BOERICKE_MM,DIOSM,Diosm.,Diosma Lincaris,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
+BOERICKE_MM,KALI-PER,Kali-ma.,,User-authorized Claude decision,"AI review (Claude) - demo only, not a doctor, 2026-12-26. Likely, not certain."
+BOERICKE_MM,KALI-SIL,Kali-sil.,Kali Silicatum,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_MM,LAC-AC,Lact-ac.,,Dr. AI (BHMS),Resolved via high-confidence string match
-BOERICKE_MM,MANG-ACT,Mag-arct.,,Dr. AI (BHMS),Resolved via high-confidence string match
-BOERICKE_MM,MANGI,Mang.,,Dr. AI (BHMS),Resolved via high-confidence string match
+BOERICKE_MM,MANG-ACT,Mang.,,User-authorized Claude decision,"AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
+BOERICKE_MM,MANGI,Mangi.,Mangifera Indica,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_MM,NAT-AR,Nat-a.,,Dr. AI (BHMS),Resolved via high-confidence string match
-BOERICKE_MM,PERT,Per.,,Dr. AI (BHMS),Resolved via high-confidence string match
-BOERICKE_MM,RHODI,Rhod.,,Dr. AI (BHMS),Resolved via high-confidence string match
-BOERICKE_MM,SACCH,Sacc.,,Dr. AI (BHMS),Resolved via high-confidence string match
+BOERICKE_MM,PERT,Pert.,Pertussinum,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
+BOERICKE_MM,RHODI,Rhodium.,Rhodium Metallicum,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
+BOERICKE_MM,SACCH,Sacchar-o.,Saccharum Officinale,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Same substance as Saccharum Album (Sacc.). Consider merging. Likely, not certain."
 BOERICKE_MM,SANGIN-N,Sang-n.,,Dr. AI (BHMS),Resolved via high-confidence string match
-BOERICKE_MM,SEMP,Sep.,,Dr. AI (BHMS),Resolved via high-confidence string match
-BOERICKE_MM,SPIRAE,Spira.,,Dr. AI (BHMS),Resolved via high-confidence string match
+BOERICKE_MM,SEMP,Semp.,Sempervivum Tectorum,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
+BOERICKE_MM,SPIRAE,Spiræa.,Spiraea Ulmaria,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_MM,STRONT-C,Stront.,,Dr. AI (BHMS),Resolved via high-confidence string match
-BOERICKE_MM,SULO-AC,Sul-ac.,,Dr. AI (BHMS),Resolved via high-confidence string match
-BOERICKE_REP,Aar.,Agar.,,Dr. AI (BHMS),Resolved via high-confidence string match
+BOERICKE_MM,SULO-AC,Sulphuros-ac.,Sulphurosum Acidum,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Acon. cam.,Acon-c.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Acon. fer.,Acon-f.,,Dr. AI (BHMS),Resolved via high-confidence string match
-BOERICKE_REP,Acon. lyc.,Acon-c.,,Dr. AI (BHMS),Resolved via high-confidence string match
+BOERICKE_REP,Acon. lyc.,Acon-l.,,User-authorized Claude decision,"AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Acon. lye.,Acon-l.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Act. spic.,Act-sp.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Æsc. gl.,Æsc-g.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Agar. emet.,Agar-em.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Agar. phal.,Agar-ph.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Alcohol.,Alco.,,Dr. AI (BHMS),Resolved via high-confidence string match
-BOERICKE_REP,Alium.,Alum.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Alumen,Alumn.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Ambra,Ambr.,,Dr. AI (BHMS),Resolved via clinical knowledge base
 BOERICKE_REP,Ambros.,Ambro.,,Dr. AI (BHMS),Resolved via high-confidence string match
-BOERICKE_REP,Amphis.,Aphis.,,Dr. AI (BHMS),Resolved via high-confidence string match
+BOERICKE_REP,Amphis.,Amph.,,User-authorized Claude decision,"AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,An ac.,Anac.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Anac. or.,Anac-oc.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Analinum.,Anil.,,Dr. AI (BHMS),Resolved via high-confidence string match
@@ -48,10 +46,10 @@ BOERICKE_REP,Ars. s. fl.,Ars-s-f.,,Dr. AI (BHMS),Resolved via high-confidence st
 BOERICKE_REP,Arum tr.,Arum-t.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Arundo,Arund.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Atrop.,Atro.,,Dr. AI (BHMS),Resolved via high-confidence string match
-BOERICKE_REP,Aur. mur.,Arg-mur.,,Dr. AI (BHMS),Resolved via high-confidence string match
+BOERICKE_REP,Aur. mur.,Aur-m.,,User-authorized Claude decision,"AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Bel.,Bell.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Ben. ac.,Benz-ac.,,Dr. AI (BHMS),Resolved via high-confidence string match
-BOERICKE_REP,Benz. din.,Benz-n.,,Dr. AI (BHMS),Resolved via high-confidence string match
+BOERICKE_REP,Benz. din.,Benz-din.,Benzinum Dinitricum,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Likely, not certain."
 BOERICKE_REP,Benz. nit.,Benz-n.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Benzin.,Benz.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Brov.,Bov.,,Dr. AI (BHMS),Resolved via high-confidence string match
@@ -60,10 +58,10 @@ BOERICKE_REP,Cahinca,Cahin.,,Dr. AI (BHMS),Resolved via high-confidence string m
 BOERICKE_REP,Cajup.,Caj.,,Dr. AI (BHMS),Resolved via clinical knowledge base
 BOERICKE_REP,Calc. acet.,Calc-ac.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Calc. ars.,Calc-ar.,,Dr. AI (BHMS),Resolved via high-confidence string match
-BOERICKE_REP,Calc. br.,Calc-ar.,,Dr. AI (BHMS),Resolved via high-confidence string match
+BOERICKE_REP,Calc. br.,Calc-br.,Calcarea Bromata,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Calc. fl.,Calc-f.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Calc. iod.,Calc-i.,,Dr. AI (BHMS),Resolved via high-confidence string match
-BOERICKE_REP,Calc. lact.,Calc-ac.,,Dr. AI (BHMS),Resolved via high-confidence string match
+BOERICKE_REP,Calc. lact.,Calc-lact.,Calcarea Lactica,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Calend,Calen.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Calop.,Calo.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Can. s.,Cann-s.,,Dr. AI (BHMS),Resolved via high-confidence string match
@@ -79,28 +77,28 @@ BOERICKE_REP,Castor eq.,Cast-eq.,,Dr. AI (BHMS),Resolved via high-confidence str
 BOERICKE_REP,Castoreum.,Cast.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Ced.,Cedr.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Chin. ars.,Chin-a.,,Dr. AI (BHMS),Resolved via high-confidence string match
-BOERICKE_REP,Chin. sal.,Chin-a.,,Dr. AI (BHMS),Resolved via high-confidence string match
-BOERICKE_REP,Chinch.,Cinch.,,Dr. AI (BHMS),Resolved via high-confidence string match
+BOERICKE_REP,Chin. sal.,Chin-sal.,Chininum Salicylicum,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
+BOERICKE_REP,Chinch.,Chin.,,User-authorized Claude decision,"AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Chloral.,Chlol.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Chloroform,Chlf.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Chlorum.,Chlor.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Chrom. ac.,Chr-ac.,,Dr. AI (BHMS),Resolved via high-confidence string match
-BOERICKE_REP,Cim.,Chim.,,Dr. AI (BHMS),Resolved via high-confidence string match
+BOERICKE_REP,Cim.,Cimic.,,User-authorized Claude decision,"AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Cimex,Cimx.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Cinch. rub.,Cinch-b.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Cinnab.,Cinnb.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Cobalt.,Cob.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Cof.,Coff.,,Dr. AI (BHMS),Resolved via high-confidence string match
-BOERICKE_REP,Col.,Chol.,,Dr. AI (BHMS),Resolved via high-confidence string match
+BOERICKE_REP,Col.,Coloc.,,User-authorized Claude decision,"AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Colc.,Colch.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Colost.,Colos.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Corn. fl.,Corn-f.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Cornu. fl.,Corn-f.,,Dr. AI (BHMS),Resolved via high-confidence string match
-BOERICKE_REP,Coto,Cot.,,Dr. AI (BHMS),Resolved via high-confidence string match
+BOERICKE_REP,Coto,Coto.,Coto Bark,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Crot.,Crot-h.,,Dr. AI (BHMS),Resolved via clinical knowledge base
 BOERICKE_REP,Culex.,Culx.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Cupr. ars.,Cupr-ar.,,Dr. AI (BHMS),Resolved via high-confidence string match
-BOERICKE_REP,Cupr. cy.,Cupr-ac.,,Dr. AI (BHMS),Resolved via high-confidence string match
+BOERICKE_REP,Cupr. cy.,Cupr-cy.,Cuprum Cyanatum,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Curare,Cur.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Diosc.,Dios.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Erecht.,Erech.,,Dr. AI (BHMS),Resolved via high-confidence string match
@@ -112,20 +110,20 @@ BOERICKE_REP,Fer. p.,Ferr-p.,,Dr. AI (BHMS),Resolved via high-confidence string 
 BOERICKE_REP,Fer. picr.,Ferr-pic.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Ferr. acet.,Ferr-ac.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Ferr. ars.,Ferr-ar.,,Dr. AI (BHMS),Resolved via high-confidence string match
-BOERICKE_REP,Ferr. br.,Ferr-ar.,,Dr. AI (BHMS),Resolved via high-confidence string match
-BOERICKE_REP,Ferr. carb.,Ferr-ar.,,Dr. AI (BHMS),Resolved via high-confidence string match
+BOERICKE_REP,Ferr. br.,Ferr-br.,Ferrum Bromatum,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
+BOERICKE_REP,Ferr. carb.,Ferr-carb.,Ferrum Carbonicum,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Ferr. cit.,Ferr-i.,,Dr. AI (BHMS),Resolved via high-confidence string match
-BOERICKE_REP,Ferr. cy.,Ferr-ac.,,Dr. AI (BHMS),Resolved via high-confidence string match
+BOERICKE_REP,Ferr. cy.,Ferr-cy.,Ferrum Cyanatum,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Ferr. iod.,Ferr-i.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Ferr. lact.,Ferr-ac.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Ferr. mag.,Ferr-ma.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Ferr. mur.,Ferr-m.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Ferr. picr.,Ferr-pic.,,Dr. AI (BHMS),Resolved via high-confidence string match
-BOERICKE_REP,Ferr. r.,Ferr-ar.,,Dr. AI (BHMS),Resolved via high-confidence string match
-BOERICKE_REP,Ferr. tart.,Ferr-ar.,,Dr. AI (BHMS),Resolved via high-confidence string match
+BOERICKE_REP,Ferr. r.,Ferr-red.,Ferrum Reductum,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Likely, not certain."
+BOERICKE_REP,Ferr. tart.,Ferr-tart.,Ferrum Tartaricum,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Gall. ap.,Gall-ac.,,Dr. AI (BHMS),Resolved via high-confidence string match
-BOERICKE_REP,Gent.,Get.,,Dr. AI (BHMS),Resolved via high-confidence string match
-BOERICKE_REP,Geran.,Gran.,,Dr. AI (BHMS),Resolved via high-confidence string match
+BOERICKE_REP,Gent.,Gent-l.,,User-authorized Claude decision,"AI review (Claude) - demo only, not a doctor, 2026-12-26. Likely, not certain."
+BOERICKE_REP,Geran.,Ger.,,User-authorized Claude decision,"AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Gettysburg Water,Get.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Gin.,Gins.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Ginseng.,Gins.,,Dr. AI (BHMS),Resolved via high-confidence string match
@@ -144,7 +142,7 @@ BOERICKE_REP,Ingluv.,Ing.,,Dr. AI (BHMS),Resolved via high-confidence string mat
 BOERICKE_REP,Inula,Inul.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Jugl. c.,Jug-c.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Jugl. r.,Jug-r.,,Dr. AI (BHMS),Resolved via high-confidence string match
-BOERICKE_REP,Junip.,Juni.,,Dr. AI (BHMS),Resolved via high-confidence string match
+BOERICKE_REP,Junip.,Juni-c.,Juniperus Communis,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Likely, not certain."
 BOERICKE_REP,Kal.,Kalm.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Kali ac.,Kali-a.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Kali ars.,Kali-ar.,,Dr. AI (BHMS),Resolved via high-confidence string match
@@ -153,10 +151,10 @@ BOERICKE_REP,Kali chlor.,Kali-chl.,,Dr. AI (BHMS),Resolved via high-confidence s
 BOERICKE_REP,Kali cit.,Kali-c.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Kali feroc.,Kali-fer.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Kali iod.,Kali-i.,,Dr. AI (BHMS),Resolved via high-confidence string match
-BOERICKE_REP,Kali per.,Kali-fer.,,Dr. AI (BHMS),Resolved via high-confidence string match
+BOERICKE_REP,Kali per.,Kali-ma.,,User-authorized Claude decision,"AI review (Claude) - demo only, not a doctor, 2026-12-26. Likely, not certain."
 BOERICKE_REP,Kali sal.,Kali-a.,,Dr. AI (BHMS),Resolved via high-confidence string match
-BOERICKE_REP,Kali sil.,Kali-i.,,Dr. AI (BHMS),Resolved via high-confidence string match
-BOERICKE_REP,Kali tart.,Kali-ar.,,Dr. AI (BHMS),Resolved via high-confidence string match
+BOERICKE_REP,Kali sil.,Kali-sil.,Kali Silicatum,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
+BOERICKE_REP,Kali tart.,Kali-tart.,Kali Tartaricum,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Kaolin,Kaol.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Lecith.,Lec.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Lepid.,Lepi.,,Dr. AI (BHMS),Resolved via high-confidence string match
@@ -164,24 +162,24 @@ BOERICKE_REP,Mag. ac.,Mag-c.,,Dr. AI (BHMS),Resolved via high-confidence string 
 BOERICKE_REP,Malandr.,Maland.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Malland.,Maland.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Mang. mur.,Mang-m.,,Dr. AI (BHMS),Resolved via high-confidence string match
-BOERICKE_REP,Mang. s.,Mag-s.,,Dr. AI (BHMS),Resolved via high-confidence string match
+BOERICKE_REP,Mang. s.,Mang-s.,Manganum Sulphuricum,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Menisp.,Menis.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Menyanth.,Meny.,,Dr. AI (BHMS),Resolved via clinical knowledge base
 BOERICKE_REP,Merc. acet.,Merc-ac.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Merc. c. k.,Merc-c.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Merc. i. fl.,Merc-i-f.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Merc. nit.,Merc-n.,,Dr. AI (BHMS),Resolved via high-confidence string match
-BOERICKE_REP,Merc. per.,Merc-p-r.,,Dr. AI (BHMS),Resolved via high-confidence string match
+BOERICKE_REP,Merc. per.,Merl.,,User-authorized Claude decision,"AI review (Claude) - demo only, not a doctor, 2026-12-26. The rubric ""possessed of two noses"" fits Mercurialis. Likely, not certain."
 BOERICKE_REP,Merc. pr. r.,Merc-p-r.,,Dr. AI (BHMS),Resolved via high-confidence string match
-BOERICKE_REP,Merc. s.,Merc-sul.,,Dr. AI (BHMS),Resolved via high-confidence string match
+BOERICKE_REP,Merc. s.,Merc.,,User-authorized Claude decision,"AI review (Claude) - demo only, not a doctor, 2026-12-26. Mercurius solubilis. The remedy list has no separate Merc-sol. record, so Merc. is the right home unless you add one. Likely, not certain."
 BOERICKE_REP,Merc. tan.,Merc-n.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Mur.,Murx.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Mur. act.,Mur-ac.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Murex,Murx.,,Dr. AI (BHMS),Resolved via high-confidence string match
-BOERICKE_REP,Myr.,Myrt.,,Dr. AI (BHMS),Resolved via high-confidence string match
+BOERICKE_REP,Myr.,Myric.,,User-authorized Claude decision,"AI review (Claude) - demo only, not a doctor, 2026-12-26. Likely, not certain."
 BOERICKE_REP,Myrist.,Myris.,,Dr. AI (BHMS),Resolved via high-confidence string match
-BOERICKE_REP,Myrtis,Myris.,,Dr. AI (BHMS),Resolved via high-confidence string match
-BOERICKE_REP,Nat. lact.,Nat-ac.,,Dr. AI (BHMS),Resolved via high-confidence string match
+BOERICKE_REP,Myrtis,Myrt.,,User-authorized Claude decision,"AI review (Claude) - demo only, not a doctor, 2026-12-26. Checked online against a copy of the Boericke entry. Burning in chest and phthisis pains match Myrtus communis. Check the viscid-sputum rubric: that fits Myrtus chekan (Myrt-c.)."
+BOERICKE_REP,Nat. lact.,Nat-lact.,Natrum Lacticum,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Niccol.,Nicc.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Niccol. s.,Nicc-s.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Nit. act.,Nit-ac.,,Dr. AI (BHMS),Resolved via high-confidence string match
@@ -206,12 +204,12 @@ BOERICKE_REP,Plant.,Plan.,,Dr. AI (BHMS),Resolved via high-confidence string mat
 BOERICKE_REP,Plat. m. n.,Plat-m.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Plat. mur.,Plat-m.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Plectranth.,Plect.,,Dr. AI (BHMS),Resolved via high-confidence string match
-BOERICKE_REP,Plumb.,Plumbg.,,Dr. AI (BHMS),Resolved via high-confidence string match
+BOERICKE_REP,Plumb.,Plb.,,User-authorized Claude decision,"AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Pod.,Podo.,,Dr. AI (BHMS),Resolved via clinical knowledge base
 BOERICKE_REP,Pop. tr.,Pop-t.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Pos.,Phos.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Prun. pad.,Prun-p.,,Dr. AI (BHMS),Resolved via high-confidence string match
-BOERICKE_REP,Prun. sp.,Prun-p.,,Dr. AI (BHMS),Resolved via high-confidence string match
+BOERICKE_REP,Prun. sp.,Prun-s.,,User-authorized Claude decision,"AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Pulex,Pulx.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Puls. nut.,Puls-n.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Radium,Rad.,,Dr. AI (BHMS),Resolved via high-confidence string match
@@ -220,23 +218,22 @@ BOERICKE_REP,Ran. sc.,Ran-s.,,Dr. AI (BHMS),Resolved via high-confidence string 
 BOERICKE_REP,Ratanh.,Rat.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Rhus al.,Rhus-a.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Rhus ar.,Rhus-a.,,Dr. AI (BHMS),Resolved via high-confidence string match
-BOERICKE_REP,Rhus ars.,Rhus-a.,,Dr. AI (BHMS),Resolved via high-confidence string match
-BOERICKE_REP,Rhus div.,Rhus-v.,,Dr. AI (BHMS),Resolved via high-confidence string match
+BOERICKE_REP,Rhus div.,Rhus-d.,Rhus Diversiloba,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Rhus gl.,Rhus-g.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Rhus ven.,Rhus-v.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Rumex,Rumx.,,Dr. AI (BHMS),Resolved via high-confidence string match
-BOERICKE_REP,Sab.,Samb.,,Dr. AI (BHMS),Resolved via high-confidence string match
+BOERICKE_REP,Sab.,Sabin.,,User-authorized Claude decision,"AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Senega.,Seneg.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Senegal,Seneg.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Senna,Senn.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Sept.,Sep.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Spig. mar.,Spig-m.,,Dr. AI (BHMS),Resolved via high-confidence string match
-BOERICKE_REP,Spirea,Spira.,,Dr. AI (BHMS),Resolved via high-confidence string match
+BOERICKE_REP,Spirea,Spiræa.,Spiraea Ulmaria,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Likely, not certain."
 BOERICKE_REP,Sticta,Stict.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Stront. c.,Stront.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Sul. act.,Sul-ac.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Sumbul,Sumb.,,Dr. AI (BHMS),Resolved via high-confidence string match
-BOERICKE_REP,Tan. ac.,Tanac.,,Dr. AI (BHMS),Resolved via high-confidence string match
+BOERICKE_REP,Tan. ac.,Tann-ac.,Tannicum Acidum,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Terb.,Ter.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Thall.,Thal.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Thallium.,Thal.,,Dr. AI (BHMS),Resolved via high-confidence string match
@@ -253,7 +250,7 @@ BOERICKE_REP,Viola od.,Viol-o.,,Dr. AI (BHMS),Resolved via high-confidence strin
 BOERICKE_REP,Viola tr.,Viol-t.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Vipera.,Vip.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Yucca.,Yuc.,,Dr. AI (BHMS),Resolved via high-confidence string match
-BOERICKE_REP,Zinc. ars.,Zinc-s.,,Dr. AI (BHMS),Resolved via high-confidence string match
+BOERICKE_REP,Zinc. ars.,Zinc-ars.,Zincum Arsenicosum,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Zinc. cy.,Zinc-c.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Zinc. mur.,Zinc-m.,,Dr. AI (BHMS),Resolved via high-confidence string match
 BOERICKE_REP,Zinc. oxy.,Zinc-ox.,,Dr. AI (BHMS),Resolved via high-confidence string match
@@ -276,7 +273,7 @@ BOERICKE_REP,Cepa,All-c.,,Dr. AI (BHMS),Mapped via secondary clinical review.
 BOERICKE_REP,Bism.,Bism-ox.,,Dr. AI (BHMS),Mapped via secondary clinical review.
 BOERICKE_REP,Artem.,Artem.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Granat.,Gran.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
-BOERICKE_REP,Cataria,Canth.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Cataria,CATAR.,CATARIA NEPETA,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Same plant as Nep. (Nepeta Cataria). Merge them. Clear reading of the name."
 BOERICKE_REP,Berb. v.,Berb.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Tereb.,Ter.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Triost.,Trio.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
@@ -288,7 +285,7 @@ BOERICKE_REP,Castor.,Cast.,,Dr. AI (BHMS),Approved secondary suggestion based on
 BOERICKE_REP,Euphorb.,Eupho.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Santon.,Sant.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Occin.,Oci.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
-BOERICKE_REP,Bellis.,Bell.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Bellis.,Bell-p.,,User-authorized Claude decision,"AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Nat. nit.,Nat-n.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Allium s.,All-s.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Selen.,Sel.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
@@ -299,21 +296,20 @@ BOERICKE_REP,Brachygl.,Brach.,,Dr. AI (BHMS),Approved secondary suggestion based
 BOERICKE_REP,Euonym.,Euon.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Hedeoma,Hedeo.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Helleb.,Hell.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
-BOERICKE_REP,Petrol.,Petros.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Petrol.,Petr.,,User-authorized Claude decision,"AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Physost.,Phys.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
-BOERICKE_REP,Sulphon.,Sulph.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
-BOERICKE_REP,Chenop. al.,Chen-an.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Sulphon.,SULFON.,SULFONALUM (SULFONAL),User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Pæonia,Pæon.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Merc. pr. rub.,Merc-p-r.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Condur.,Cond.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Sedum,Sedum.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Fluor. ac.,Fl-ac.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Cocaine,Cocain-m.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
-BOERICKE_REP,Lycop.,Lycpr.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Lycop.,Lycps.,,User-authorized Claude decision,"AI review (Claude) - demo only, not a doctor, 2026-12-26. Likely, not certain."
 BOERICKE_REP,Millef.,Mill.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Pin. sylv.,Pin-s.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Tellur.,Tell.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
-BOERICKE_REP,Ceanoth.,Canth.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Ceanoth.,Cean.,,User-authorized Claude decision,"AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Euphras.,Euphr.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Can. ind.,Cann-i.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Polypor.,Polypor.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
@@ -322,36 +318,35 @@ BOERICKE_REP,Operc.,Operc.,,Dr. AI (BHMS),Approved formatted canonical abbreviat
 BOERICKE_REP,Nuphar,Nuph.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Eug. j.,Eug.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Pyr.,Pyrog.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
-BOERICKE_REP,Symphor.,Symph.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Symphor.,Sym-r.,,User-authorized Claude decision,"AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Æsc. al.,Æsc-g.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Iberis,Iber.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Wyeth.,Wye.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Andros.,Andros.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Ars. iod.,Ars-i.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Epilop.,Epilop.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
-BOERICKE_REP,Merc. v.,Merc-c.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Merc. v.,Merc.,,User-authorized Claude decision,"AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Cetraria,Cetraria.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Chaparro,Chaparro.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Urt.,Urt-u.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Cistus,Cist.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Phos ac.,Ph-ac.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Lyssin,Lyss.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
-BOERICKE_REP,Euphorbia,Eupho.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Angoph.,Angoph.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
-BOERICKE_REP,Arist.,Ars.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Arist.,Arist.,Aristolochia Serpentaria,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Checked online against a copy of the Boericke entry. Colliquative diarrhoea is listed for A. serpentaria, not for A. milhomens."
 BOERICKE_REP,Gummi,Gummi.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Nat. sulphuros.,Nat-sulphuros.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Asclep. t.,Asc-t.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Amanita,Amanita.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
-BOERICKE_REP,Euphor. c.,Eupho.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Euphor. c.,Euphorb-c.,Euphorbia Corollata,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Likely, not certain."
 BOERICKE_REP,Bolet.,Bol.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Puls. Sul. ac.,Puls-Sul-ac.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Symphyt.,Symph.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Emetine,Emetine.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Leonur.,Leonur.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
-BOERICKE_REP,Silph.,Sulph.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Silph.,Silphu.,Silphium Laciniatum,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Likely, not certain."
 BOERICKE_REP,Vaccin.,Vac.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
-BOERICKE_REP,Boldo,Bol.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Boldo,Boldo.,Boldo,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Cholest.,Cholest.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Pichi,Pichi.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Atrop. sul.,Atro-s.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
@@ -360,39 +355,39 @@ BOERICKE_REP,Negundo,Negundo.,,Dr. AI (BHMS),Approved formatted canonical abbrev
 BOERICKE_REP,Iris fact.,Iris-fact.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Eser. sal.,Eser-sal.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Astacus,Astac.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
-BOERICKE_REP,Kali Picr.,Kali-c.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Kali Picr.,Kali-picr.,Kali Picricum,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Veron.,Veron.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Lupul.,Lup.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Bapt. conf.,Bapt-conf.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Polymn.,Polymn.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Jacar.,Jac.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Brassica,Brassica.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
-BOERICKE_REP,Chenop.,Chen.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Chenop.,Chen-a.,,User-authorized Claude decision,"AI review (Claude) - demo only, not a doctor, 2026-12-26. Two records exist: Chen-a. and Chen-an. Merge them. Likely, not certain."
 BOERICKE_REP,Marrub.,Marrub.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Nasturt. ag.,Nasturt-ag.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Nat. chlor.,Nat-chlor.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
-BOERICKE_REP,Mang. ac.,Mag-c.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Mang. ac.,Mang.,,User-authorized Claude decision,"AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Phlorid.,Phlorid.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Pancreat.,Pancreat.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
-BOERICKE_REP,Can. inc.,Cain.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Can. inc.,Cann-i.,,User-authorized Claude decision,"AI review (Claude) - demo only, not a doctor, 2026-12-26. Likely, not certain."
 BOERICKE_REP,Melastoma,Melastoma.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
-BOERICKE_REP,Santal,Sant.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Santal,Ol-sant.,Oleum Santali,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Likely, not certain."
 BOERICKE_REP,Solan. n.,Sol-n.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Iris min.,Iris-min.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Anthrac.,Anthr.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
-BOERICKE_REP,Persicaria,Per.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Persicaria,Polyg-pe.,Polygonum Persicaria,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Persicaria is Polygonum persicaria, already in the remedy list; Boericke compares it as a separate remedy. Spleen and eczema rubrics not confirmed."
 BOERICKE_REP,Polym. Querc.,Polym-Querc.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Polym.,Polym.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Ilex,Ilex.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
-BOERICKE_REP,Lob. cer.,Lob-c.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Lob. cer.,Lob-s.,,User-authorized Claude decision,"AI review (Claude) - demo only, not a doctor, 2026-12-26. Likely, not certain."
 BOERICKE_REP,Polym. nœd.,Polym-nœd.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
-BOERICKE_REP,Rhamnus,Raph.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Rhamnus,Rham-cal.,Rhamnus Californica,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Checked online against a copy of the Boericke entry. Appendicitis is given for Rhamnus californica."
 BOERICKE_REP,Taxus,Tax.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Apoc. andr.,Apoc-a.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Cupr. oxy.,Cupr-oxy.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Kuosso,Kuosso.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Helmintoch.,Helmintoch.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
-BOERICKE_REP,Cucur.,Cur.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Cucur.,CUC-P.,CUCURBITA PEPO,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Likely, not certain."
 BOERICKE_REP,Kamala,Kamala.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Pelletierine,Pelletierine.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Ant. ars.,Ant-a.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
@@ -401,7 +396,7 @@ BOERICKE_REP,Am. vanad.,Am-vanad.,,Dr. AI (BHMS),Approved formatted canonical ab
 BOERICKE_REP,Aur. iod.,Aur-i.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Polygon. av.,Polygon-av.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Stront. iod.,Stront.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
-BOERICKE_REP,Amyl.,Amyg.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Amyl.,Aml-n.,,User-authorized Claude decision,"AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Ver. u.,Ver-u.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Centaur.,Centaur.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Gadus mor.,Gadus-mor.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
@@ -413,14 +408,14 @@ BOERICKE_REP,Phaseol.,Phase.,,Dr. AI (BHMS),Approved secondary suggestion based 
 BOERICKE_REP,Spart.,Spart.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Eel serum.,Eel-serum.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Nerium,Nerium.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
-BOERICKE_REP,Sarcol. ac.,Sal-ac.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Sarcol. ac.,SARCOL-A.,SARCOLACTICUM ACIDUM (SARCOLACTIC ACID),User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Camphorated oil,Camphorated-oil.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Oxygen inhalation,Oxygen-inhalation.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Saline infusion,Saline-infusion.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Serum ang.,Serum-ang.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Strych. s.,Strych-s.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
-BOERICKE_REP,Adren,Arn.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
-BOERICKE_REP,Prun. v.,Prun-p.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Adren,Adren.,Adrenalinum,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
+BOERICKE_REP,Prun. v.,Prun-v.,Prunus Virginiana,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Asclep. syr.,Asclep-syr.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Adon æst.,Adon-æst.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Quebracho,Quebracho.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
@@ -429,39 +424,37 @@ BOERICKE_REP,Galanth.,Galanth.,,Dr. AI (BHMS),Approved formatted canonical abbre
 BOERICKE_REP,Scutel.,Scut.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Daphne,Daph.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Pip. nig.,Pip-n.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
-BOERICKE_REP,Zinc. v.,Zinc-c.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
-BOERICKE_REP,Coccus,Cocc-s.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Zinc. v.,Zinc-val.,Zincum Valerianicum,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
+BOERICKE_REP,Coccus,Coc-c.,,User-authorized Claude decision,"AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Hæmatox.,Hæm.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Cotyled.,Cotyled.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Nat. ars.,Nat-a.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Primula v.,Primula-v.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
-BOERICKE_REP,Sapon.,Spong.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Sapon.,SAPO.,SAPONARIA OFFICINALIS (SAPONARIA),User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Likely, not certain."
 BOERICKE_REP,Asper.,Aspar.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Ferrum,Ferr-m.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Kali ferr. cy.,Kali-fer.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
-BOERICKE_REP,Ferr. red.,Ferr-ar.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Ferr. red.,Ferr-red.,Ferrum Reductum,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Kali ferrocy.,Kali-fer.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Lil. t. Lyc. Nat. m.,Lil-t-Lyc-Nat-m.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Iberis. Phos. ac.,Iberis-Phos-ac.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Pi. oc.,Pi-oc.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
-BOERICKE_REP,Diph.,Daph.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Diph.,Diph.,Diphtherinum,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Eserine,Eserine.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Lycopers.,Lycpr.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Agarcine,Agarcine.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Hysocin. hydrobr.,Hysocin-hydrobr.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
-BOERICKE_REP,Trifol.,Tril.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Cenchris,Cench.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Stigm.,Stigm.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Calc. hypoh.,Calc-p.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Magnif.,Magnif.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Sul iod.,Sul-i.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
-BOERICKE_REP,Hydrobr. ac.,Hydr-ac.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
-BOERICKE_REP,Nat. sal.,Nat-a.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
-BOERICKE_REP,Rhus,Rhus-a.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
-BOERICKE_REP,Calcareas,Calc-ar.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Hydrobr. ac.,Hydrobr-ac.,Hydrobromicum Acidum,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
+BOERICKE_REP,Nat. sal.,Nat-sal.,Natrum Salicylicum,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
+BOERICKE_REP,Rhus,Rhus-t.,,User-authorized Claude decision,"AI review (Claude) - demo only, not a doctor, 2026-12-26. Likely, not certain."
 BOERICKE_REP,Visc. a.,Visc.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Æthiops,Æthiops.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
-BOERICKE_REP,Calc. picr.,Calc-i.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Calc. picr.,Calc-pic.,Calcarea Picrata,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Hekla,Hecla.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Lapis alb.,Lap-a.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Canchal.,Canch.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
@@ -470,12 +463,12 @@ BOERICKE_REP,Ananth.,Anan.,,Dr. AI (BHMS),Approved secondary suggestion based on
 BOERICKE_REP,Arg. oid.,Arg-oid.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Ciner.,Ciner.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Platan.,Plan.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
-BOERICKE_REP,Arum,Arum-d.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Arum,Arum-t.,,User-authorized Claude decision,"AI review (Claude) - demo only, not a doctor, 2026-12-26. Likely, not certain."
 BOERICKE_REP,Thiosinam.,Thiosinam.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Æthiops antim.,Æthiops-antim.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Bell. Ox. ac.,Bell-Ox-ac.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Sarrac.,Sarr.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
-BOERICKE_REP,Ant. e.,Ant-a.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Ant. e.,Ant-c.,,User-authorized Claude decision,"AI review (Claude) - demo only, not a doctor, 2026-12-26. Likely, not certain."
 BOERICKE_REP,Solan.,Solan.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Merc. e.,Merc-c.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Sang. tart.,Sang-tart.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
@@ -486,11 +479,11 @@ BOERICKE_REP,Jacar. g.,Jacar-g.,,Dr. AI (BHMS),Approved formatted canonical abbr
 BOERICKE_REP,Carbon. hydr.,Carbon-hydr.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Euonym. tarop.,Euonym-tarop.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Hæmat.,Hæm.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
-BOERICKE_REP,Bac.,Bar-c.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Bac.,Bac.,Bacillinum Burnett,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Jugl.,Jugl.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Euphorb. d.,Euphorb-d.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Nat. salic.,Nat-ac.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
-BOERICKE_REP,Ant. s. a.,Ant-a.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Ant. s. a.,Ant-s.,,User-authorized Claude decision,"AI review (Claude) - demo only, not a doctor, 2026-12-26. Two records exist for this substance: Ant-s. and Ant-s-aur. Merge them. Clear reading of the name."
 BOERICKE_REP,Eugen. j.,Eugen-j.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Tilia.,Til.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Bar. iod.,Bar-i.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
@@ -498,13 +491,13 @@ BOERICKE_REP,Atoxyl,Atoxyl.,,Dr. AI (BHMS),Approved formatted canonical abbrevia
 BOERICKE_REP,Strych. nit.,Stry.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Hydrocot.,Hydrc.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Chrom. oxy.,Chr-ox.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
-BOERICKE_REP,Azar.,Agar.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Azar.,Azad.,Azadirachta Indica,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Checked online against a copy of the Boericke entry. Misprint of Azad.: slight chill, sensitive scalp and forgetfulness all match Azadirachta."
 BOERICKE_REP,Chimap.,Chim.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,flex,flex.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Am. gummi,Am-gummi.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Ilex aq.,Ilex-aq.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
-BOERICKE_REP,Benzol,Benz.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
-BOERICKE_REP,Lil. r.,Lil-t.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Benzol,Benzol.,Benzolum,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
+BOERICKE_REP,Lil. r.,Lil-t.,,User-authorized Claude decision,"AI review (Claude) - demo only, not a doctor, 2026-12-26. Misprint of Lil. t.; the only rubric is nervous, fidgety mood. Not confirmed in the book."
 BOERICKE_REP,Nat. salt,Nat-a.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Mere. c.,Merc-c.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Benz dinit.,Benz-n.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
@@ -522,25 +515,25 @@ BOERICKE_REP,Glem.,Glem.,,Dr. AI (BHMS),Approved formatted canonical abbreviatio
 BOERICKE_REP,Cyprip.,Cypr.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Am. benz.,Am-be.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Phenac.,Phenac.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
-BOERICKE_REP,Blatta am.,Blatta.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Blatta am.,Blat.,,User-authorized Claude decision,"AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Barbo v.,Barbo-v.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Spit.,Spig.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Rhamnus c.,Rhamnus-c.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Kali bich. Mez.,Kali-bich-Mez.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,August.,August.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Eurphorbia,Eupho.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
-BOERICKE_REP,Ars. br.,Ars-s-r.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Ars. br.,Ars-br.,Arsenicum Bromatum,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Ophor.,Ophor.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Gymnocl.,Gymn.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
-BOERICKE_REP,Indium,Iod.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Indium,Ind.,,User-authorized Claude decision,"AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Castorea,Cast.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Primula.,Primula.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Carbon. oxy.,Carb-o.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Euphorb. amyg.,Euphorb-amyg.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
-BOERICKE_REP,Physal.,Phal.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
-BOERICKE_REP,Zinc. picr.,Zinc-c.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
-BOERICKE_REP,Laburn.,Laur.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
-BOERICKE_REP,Zinc. p.,Zinc-c.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Physal.,Physal.,Physalis Alkekengi,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
+BOERICKE_REP,Zinc. picr.,Zinc-picr.,Zincum Picricum,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
+BOERICKE_REP,Laburn.,Cyt-l.,Cytisus Laburnum,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
+BOERICKE_REP,Zinc. p.,Zinc-p.,Zincum Phosphoratum,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Coff. tosta,Coff-t.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Agrost.,Agrost.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Aconit.,Acon.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
@@ -550,23 +543,23 @@ BOERICKE_REP,Ol sant.,Ol-an.,,Dr. AI (BHMS),Approved secondary suggestion based 
 BOERICKE_REP,Baros.,Baros.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Dictam.,Dictam.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Helonin,Helon.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
-BOERICKE_REP,Thasp.,Thlaspi.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Thasp.,Thasp.,Thaspium Aureum,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Likely, not certain."
 BOERICKE_REP,Thlaspi Xanth.,Thlaspi-Xanth.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
-BOERICKE_REP,Euphorb. pil.,Eupho.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Euphorb. pil.,Euphorb-pil.,Euphorbia Pilulifera,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Asperula,Asperula.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Saul.,Saul.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
-BOERICKE_REP,Tar. c.,Tart-ac.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Tar. c.,Tarent-c.,,User-authorized Claude decision,"AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Galega,Galega.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Aur. sul.,Aur-s.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
-BOERICKE_REP,Calc. ox.,Calc-f.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
-BOERICKE_REP,Hippom.,Hippoz.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Calc. ox.,Calc-ox.,Calcarea Oxalica,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
+BOERICKE_REP,Hippom.,Hipp.,,User-authorized Claude decision,"AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Ocimum,Ocimum.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Solan. ol.,Sol-o.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Scirrin.,Scirrin.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Nux n.,Nux-j.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Hydrastinin,Hydrastinin.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Sanguisorba.,Sanguisorba.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
-BOERICKE_REP,Kali perm.,Kali-fer.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Kali perm.,Kali-ma.,,User-authorized Claude decision,"AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Pinus lamb.,Pinus-lamb.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Turnera,Turnera.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Ferr. cit. strych.,Ferr-cit-strych.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
@@ -593,7 +586,7 @@ BOERICKE_REP,Apomorph.,Apom.,,Dr. AI (BHMS),Approved secondary suggestion based 
 BOERICKE_REP,ucurb.,ucurb.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Sinap. a.,Sin-a.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Atn.,Atn.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
-BOERICKE_REP,Spiræa.,Spira.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Spiræa.,Spiræa.,Spiraea Ulmaria,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Likely, not certain."
 BOERICKE_REP,Pituitrin.,Pituitrin.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Verv. v.,Verat-v.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Ricinus,Ricinus.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
@@ -609,22 +602,22 @@ BOERICKE_REP,Crot. casc.,Crot-c.,,Dr. AI (BHMS),Approved secondary suggestion ba
 BOERICKE_REP,Hydrast.,Hydrast.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Nat. hypochlor.,Nat-hypochlor.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Aur. m. kali,Aur-m-kali.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
-BOERICKE_REP,Ant. iod.,Ant-ox.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Ant. iod.,Ant-iod.,Antimonium Iodatum,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Ova g. pell.,Ova-g-pell.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Caltha,Calt.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
-BOERICKE_REP,Irid.,Iris.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Irid.,Iridium,,User-authorized Claude decision,"AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Erod.,Erod.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
-BOERICKE_REP,Pop. c.,Pop-t.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Pop. c.,Pop-c.,Populus Candicans,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Rhus divers.,Rhus-divers.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Pimpin.,Pimp.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Ver v.,Verat-v.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
-BOERICKE_REP,Formal.,Form.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Formal.,Formal.,Formalinum,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Sinap.,Sin-a.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Polyp.,Polyp.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Sul. ac. Thuya,Sul-ac-Thuya.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
-BOERICKE_REP,Camph. ac.,Camph.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Camph. ac.,Camph-ac.,Camphoricum Acidum,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Viola iod.,Viol-o.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
-BOERICKE_REP,Rhus d.,Rhus-a.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Rhus d.,Rhus-d.,Rhus Diversiloba,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Sul. rub.,Sul-rub.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Lathyr.,Lath.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Baja,Baja.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
@@ -634,25 +627,23 @@ BOERICKE_REP,Ars. hydr.,Ars-h.,,Dr. AI (BHMS),Approved secondary suggestion base
 BOERICKE_REP,Vitrum.,Vitrum.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Kalai iod.,Kali-i.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Virum.,Virum.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
-BOERICKE_REP,Golond.,Glon.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
-BOERICKE_REP,Gymnen.,Gymn.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Golond.,Euph-po.,Euphorbia Polycarpa,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Likely, not certain."
+BOERICKE_REP,Gymnen.,Gymnen.,Gymnema,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Likely, not certain."
 BOERICKE_REP,Salag.,Salam.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Trychnos.,Trychnos.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Mag. pol. am.,Mag-p-a.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Blatta or.,Blatta.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
-BOERICKE_REP,Aurant.,Aran.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Brass.,Brass.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Nit. sp. dulc.,Nit-s-d.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
-BOERICKE_REP,Teucr. sc.,Teucr.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Teucr. sc.,Teucr-sc.,Teucrium Scorodonia,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Urium,Urium.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
-BOERICKE_REP,Coryd.,Cod.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Coryd.,Cory.,Corydalis Formosa,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Filix,Fil.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
-BOERICKE_REP,Sal. mar.,Sal-ac.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Bram.,Brom.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Jabor. Puls.,Jabor-Puls.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
-BOERICKE_REP,Nat. sil.,Nat-s.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Nat. sil.,Nat-sil.,Natrum Silicicum,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Ars. hyd.,Ars-h.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
-BOERICKE_REP,Hydrastin,Hydrang.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Hydrastin,Hydrast-m.,Hydrastinum Muriaticum,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Bleeding rubric. Could instead mean hydrastinin, a different alkaloid; check. Likely, not certain."
 BOERICKE_REP,Sanguis.,Sanguis.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Myrtis. s.,Myris.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Ars. sul.,Ars-sul.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
@@ -661,20 +652,18 @@ BOERICKE_REP,Cholas ter.,Cholas-ter.,,Dr. AI (BHMS),Approved formatted canonical
 BOERICKE_REP,Lumpul.,Lup.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Collin.,Coll.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Cals. ars.,Calc-ar.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
-BOERICKE_REP,Trifol. rep.,Trif-p.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Trifol. rep.,Trif-r.,Trifolium Repens,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Nat. Sul. carb.,Nat-Sul-carb.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Aurums.,Aurums.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Barytas,Barytas.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
-BOERICKE_REP,Ferrums,Ferr-m.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Iodides,Iodides.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
-BOERICKE_REP,Mercuries,Merl.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Nitro. mur. ac.,Nit-m-ac.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Doryph.,Dor.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Asclep.,Asclep.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Antypr.,Antypr.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Fluor. act.,Fluor-act.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Act. epic.,Act-epic.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
-BOERICKE_REP,Apoc. c.,Apoc-a.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Apoc. c.,Apoc.,,User-authorized Claude decision,"AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,O p.,Op.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Net. m.,Nat-m.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Ptelea.,Ptel.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
@@ -685,30 +674,28 @@ BOERICKE_REP,lge.,lge.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Lycopus.,Lycps.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Prod.,Podo.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Crot. case.,Crot-c.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
-BOERICKE_REP,Zinc. br.,Zinc-c.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Zinc. br.,Zinc-br.,Zincum Bromatum,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Hydroc. act.,Hydr-ac.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Arn. m.,Arg-m.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
-BOERICKE_REP,Calc. mur.,Calc-ar.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Calc. mur.,Calc-mur.,Calcarea Muriatica,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Asatacus,Astac.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Chrys.,Chrys.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Jugl. c. Mez.,Jugl-c-Mez.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Viola.,Viola.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Gm.,Gm.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
-BOERICKE_REP,Hydrobr. act.,Hydr-ac.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Hydrobr. act.,Hydrobr-ac.,Hydrobromicum Acidum,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Antham.,Anth.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,HeIod.,Helod.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Lycoper.,Lycpr.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Phyt. Ran. ac.,Phyt-Ran-ac.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
-BOERICKE_REP,Veratrin,Verat.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
-BOERICKE_REP,Ran. flam.,Ran-a.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Veratrin,Veratrin.,Veratrinum,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
+BOERICKE_REP,Ran. flam.,Ran-flam.,Ranunculus Flammula,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Acon. rad.,Acon-rad.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Kali.,Kali-a.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Carbon ox.,Carb-o.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Pedic.,Ped.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Gadus.,Gad.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Prim. sylv.,Prim-sylv.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
-BOERICKE_REP,Benzoin,Benz.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
-BOERICKE_REP,Hymosa,Hyos.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Pampin.,Pampin.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Diad.,Diad.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Mang. ox.,Mang-ox.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
@@ -719,13 +706,13 @@ BOERICKE_REP,Phyr.,Phyr.,,Dr. AI (BHMS),Approved formatted canonical abbreviatio
 BOERICKE_REP,Anthem.,Anth.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Mag. pol. aust.,Mag-aust.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Prim. c.,Prim-c.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
-BOERICKE_REP,Arag.,Anag.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Arag.,Arag.,Aragallus Lamberti,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Checked online against a copy of the Boericke entry. Aragallus has its own entry, separate from Oxytropis; dark, glazed pharynx, restlessness and incoordination match it."
 BOERICKE_REP,Arbut.,Arbut.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Sul. tereb.,Sul-tereb.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
-BOERICKE_REP,Calc. ren.,Calc-ar.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Calc. ren.,Calc-ren.,Calcarea Renalis,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Cinch. Colch.,Cinch-Colch.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Piperaz.,Piperaz.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
-BOERICKE_REP,Slag,Sang.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Slag,Slag.,Slag,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Nat. ureat.,Nat-ureat.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Salol,Salol.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Ruta Sil.,Ruta-Sil.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
@@ -735,11 +722,11 @@ BOERICKE_REP,Keros.,Kreos.,,Dr. AI (BHMS),Approved secondary suggestion based on
 BOERICKE_REP,Lob. syph.,Lob-s.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Ipomuea,Ipomuea.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Chenop. anth.,Chen-an.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
-BOERICKE_REP,Prim.,Pimp.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Prim.,Prim-o.,Primula Obconica,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Checked online against a copy of the Boericke entry. Rheumatic pain around the shoulder is listed under Primula obconica. Primula veris entry not compared."
 BOERICKE_REP,Senec. jac.,Senec-jac.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Nat. chotein,Nat-chotein.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Stallar.,Stallar.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
-BOERICKE_REP,Cascara,Casc.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Cascara,Casc-s.,Cascara Sagrada,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Methyl. sal.,Methyl-sal.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Formic acid,Formic-acid.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Pip. menth.,Pip-menth.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
@@ -761,32 +748,31 @@ BOERICKE_REP,Mere.,Merc.,,Dr. AI (BHMS),Approved secondary suggestion based on h
 BOERICKE_REP,Coo.,Coloc.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Plumb. phos.,Plumb-phos.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Francisca,Francisca.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
-BOERICKE_REP,Merc. aur.,Merc-ac.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Merc. aur.,Merc-aur.,Mercurius Auratus,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Merc. br.,Merc-i-r.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Carbo i. v.,Carb-v.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Cereus serf.,Cereus-serf.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Teucr. scor.,Teucr-scor.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
-BOERICKE_REP,Sul,Squil.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Sul,Sulph.,,User-authorized Claude decision,"AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Cereus bon.,Cere-b.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Bac. test.,Bac-test.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Oper.,Oper.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Bar. r.,Bar-c.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
-BOERICKE_REP,Aragal.,Aral.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Aragal.,Arag.,Aragallus Lamberti,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Checked online against a copy of the Boericke entry. Same remedy as Arag.; desire to be alone and mental confusion match. Not Oxytropis."
 BOERICKE_REP,Angust. sp.,Angust-sp.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
-BOERICKE_REP,Arg. a.,Arg-c.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Pallad.,Pall.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Cantn.,Canth.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
-BOERICKE_REP,Siram.,Spira.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
-BOERICKE_REP,Nat. e.,Nat-a.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Siram.,Stram.,,User-authorized Claude decision,"AI review (Claude) - demo only, not a doctor, 2026-12-26. Misprint of Stram.; the only rubric is Mania. Not confirmed in the book."
+BOERICKE_REP,Nat. e.,Nat-c.,,User-authorized Claude decision,"AI review (Claude) - demo only, not a doctor, 2026-12-26. Likely, not certain."
 BOERICKE_REP,Nat. v.,Nat-v.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Sed.,Sed.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Ipac.,Ipac.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
-BOERICKE_REP,Seutel.,Stel.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Seutel.,Scut.,,User-authorized Claude decision,"AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Coca Glon.,Coca-Glon.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Elat. Euphras.,Elat-Euphras.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Agar. Bothrops.,Agar-Bothrops.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Bac. t.,Bac-t.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
-BOERICKE_REP,Scroph,Stroph.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Scroph,Scroph-n.,Scrophularia Nodosa,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Lil. ac.,Lil-ac.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Ard.,Arund.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Flam.,Flam.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
@@ -843,13 +829,12 @@ BOERICKE_REP,Kal bich.,Kali-bi.,,Dr. AI (BHMS),Approved secondary suggestion bas
 BOERICKE_REP,Tellur. Verbasc.,Tellur-Verbasc.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Merc. i. fl. Nux v.,Merc-i-fl-Nux-v.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Am. brom.,Am-br.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
-BOERICKE_REP,Kali chrom.,Kali-chl.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Ammoniacum,Ammc.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Elaps. Eucal.,Elaps-Eucal.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Aur. s. a.,Aur-a.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Blatta orient.,Blatta.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Egg Vaccine,Egg-Vaccine.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
-BOERICKE_REP,Pothos.,Phos.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Pothos.,Poth.,,User-authorized Claude decision,"AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Arum drac.,Arum-d.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Thymus,Thymus.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Juncus,Junc.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
@@ -858,7 +843,7 @@ BOERICKE_REP,Aviare,Aviare.,,Dr. AI (BHMS),Approved formatted canonical abbrevia
 BOERICKE_REP,Photos.,Phos.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Lob. card.,Lob-c.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Stann. iod.,Stann-iod.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
-BOERICKE_REP,Hepat.,Hep.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Hepat.,Hepat.,Hepatica Triloba,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Likely, not certain."
 BOERICKE_REP,Lippia.,Lippia.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Methol,Methol.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Rumex as.,Rumex-as.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
@@ -868,7 +853,6 @@ BOERICKE_REP,Calc. ac. Calc. c.,Calc-ac-Calc-c.,,Dr. AI (BHMS),Approved formatte
 BOERICKE_REP,Pertussin,Pertussin.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Castanea,Castanea.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Coquel.,Coquel.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
-BOERICKE_REP,Lob. m.,Lob-c.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Nat. selen.,Nat-selen.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Ball. per.,Ball-per.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Tereb. scor.,Tereb-scor.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
@@ -882,7 +866,7 @@ BOERICKE_REP,Koch's lymph.,Koch's-lymph.,,Dr. AI (BHMS),Approved formatted canon
 BOERICKE_REP,Solania,Solania.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Puromococcin,Puromococcin.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Pneumotoxin,Pneumotoxin.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
-BOERICKE_REP,Guaiacol,Gua.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Guaiacol,Guaiacol.,Guaiacolum,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Helix,Helix.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Hysterion,Hysterion.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Kalag.,Kalag.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
@@ -891,7 +875,6 @@ BOERICKE_REP,Piloc. mur.,Piloc-mur.,,Dr. AI (BHMS),Approved formatted canonical 
 BOERICKE_REP,Cepa. Cham.,Cepa-Cham.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Con. Ipec.,Con-Ipec.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Ars. sul. rub.,Ars-s-r.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
-BOERICKE_REP,Crot. r.,Crot-c.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Abrut.,Abrot.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Myrist. s.,Myris.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Ran. c.,Ran-c.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
@@ -902,36 +885,35 @@ BOERICKE_REP,Equis. arv.,Equis-arv.,,Dr. AI (BHMS),Approved formatted canonical 
 BOERICKE_REP,Nat. m.; Rhus v.,Nat-m;-Rhus-v.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Calopt.,Calo.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Jatropha goss.,Jatropha-goss.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
-BOERICKE_REP,Castan.,Cast.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Castan.,Cast-v.,,User-authorized Claude decision,"AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Centaurea,Centaurea.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Helleb. fort.,Helleb-fort.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Magnet. aust.,Mag-aust.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Sedinha,Sedinha.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
-BOERICKE_REP,Sulphur. ac.,Sulph.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Sulphur. ac.,Sul-ac.,,User-authorized Claude decision,"AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Hydroct.,Hydrc.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Cypressus,Cypressus.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Merc. Mez.,Merc-Mez.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
-BOERICKE_REP,Calcnd.,Calc.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Calcnd.,Calen.,,User-authorized Claude decision,"AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Homar. fl.,Homar-fl.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Lap. alb.,Lap-a.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Arunco,Arunco.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Sep. Sul.,Sep-Sul.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Datura,Datura.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
-BOERICKE_REP,Adon.,Acon.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
-BOERICKE_REP,Arg,Arg-c.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Adon.,Adon.,Adonis Vernalis,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,. n.,-n.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Cupressus,Cupressus.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
-BOERICKE_REP,Lac. v. c.,Lac-c.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Lac. v. c.,Lac-v-c.,Lac Vaccinum Coagulatum,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Vip. op.,Vip-op.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Daruta,Daruta.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
-BOERICKE_REP,Calc. m.,Calc-f.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
-BOERICKE_REP,Stront. br.,Stront.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Calc. m.,Calc-mur.,Calcarea Muriatica,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Read as muriatica from the abbreviation. Same new record as Calc. mur. Not confirmed in the book."
+BOERICKE_REP,Stront. br.,Stront-br.,Strontium Bromatum,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Amyg. per.,Amyg-per.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Gymnema,Gymnema.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Euphor. amyg.,Euphor-amyg.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Phelland.,Phel.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Trifrol. pr.,Trif-p.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
-BOERICKE_REP,Zinc. carb.,Zinc-c.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
+BOERICKE_REP,Zinc. carb.,Zinc-carb.,Zincum Carbonicum,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Jacor. gual.,Jacor-gual.,,Dr. AI (BHMS),Approved formatted canonical abbreviation.
 BOERICKE_REP,Lacert.,Lact.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
 BOERICKE_REP,Nicol.,Nicc.,,Dr. AI (BHMS),Approved secondary suggestion based on high confidence match.
@@ -1238,7 +1220,7 @@ BOERICKE_REP,Colchicine,Colch-in.,Colchicinum,User-authorized Claude decision,Ap
 BOERICKE_REP,Commocl.,Commo.,Commocladia Dentata,User-authorized Claude decision,Approved (user-authorized Claude workbook decision): User-authorized Claude workbook decision: Confirm as new remedy. [H]
 BOERICKE_REP,Conchiol.,Conchiol.,Conchiolinum,User-authorized Claude decision,Approved (user-authorized Claude workbook decision): User-authorized Claude workbook decision: Confirm as new remedy. [H]
 BOERICKE_REP,Conchiolin,Conchiol.,Conchiolinum,User-authorized Claude decision,Approved (user-authorized Claude workbook decision): User-authorized Claude workbook decision: Map to existing remedy. [H] Spelling variant.
-BOERICKE_REP,Coral.,Coral.,Corallorhiza Odontorhiza,User-authorized Claude decision,Approved (user-authorized Claude workbook decision): User-authorized Claude workbook decision: Map to existing remedy. [M] Maps to new MM remedy Coral. Check it is not Corallium rubrum.
+BOERICKE_REP,Coral.,Cor-r.,,User-authorized Claude decision,"AI review (Claude) - demo only, not a doctor, 2026-12-26. Likely, not certain."
 BOERICKE_REP,Corn. c.,Corn.,Cornus Circinata,User-authorized Claude decision,Approved (user-authorized Claude workbook decision): User-authorized Claude workbook decision: Map to existing remedy. [M] Master already has Corn.
 BOERICKE_REP,Cornus c.,Corn.,Cornus Circinata,User-authorized Claude decision,Approved (user-authorized Claude workbook decision): User-authorized Claude workbook decision: Map to existing remedy. [M] Same as Corn. c.
 BOERICKE_REP,Corydal.,Cory.,Corydalis Formosa,User-authorized Claude decision,Approved (user-authorized Claude workbook decision): User-authorized Claude workbook decision: Map to existing remedy. [H] Maps to new MM remedy Cory.
@@ -1461,7 +1443,7 @@ BOERICKE_REP,Resorc.,Resor.,Resorcinum,User-authorized Claude decision,Approved 
 BOERICKE_REP,Rham. c.,Rham-cal.,Rhamnus Californica,User-authorized Claude decision,Approved (user-authorized Claude workbook decision): User-authorized Claude workbook decision: Map to existing remedy. [M] Truncated form.
 BOERICKE_REP,Rham. cal.,Rham-cal.,Rhamnus Californica,User-authorized Claude decision,Approved (user-authorized Claude workbook decision): User-authorized Claude workbook decision: Confirm as new remedy. [H]
 BOERICKE_REP,Rhamnus cal.,Rham-cal.,Rhamnus Californica,User-authorized Claude decision,Approved (user-authorized Claude workbook decision): User-authorized Claude workbook decision: Map to existing remedy. [H] Spelling variant.
-BOERICKE_REP,Rhodium,Rhod.,Rhodium,User-authorized Claude decision,Approved (user-authorized Claude workbook decision): User-authorized Claude workbook decision: Confirm as new remedy. [M]
+BOERICKE_REP,Rhodium,Rhodium.,Rhodium Metallicum,User-authorized Claude decision,"Approved remedy record. AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
 BOERICKE_REP,Ricin. com.,Ric.,Ricinus Communis,User-authorized Claude decision,Approved (user-authorized Claude workbook decision): User-authorized Claude workbook decision: Map to existing remedy. [H] Spelling variant.
 BOERICKE_REP,Ricin.,Ric.,Ricinus Communis,User-authorized Claude decision,Approved (user-authorized Claude workbook decision): User-authorized Claude workbook decision: Confirm as new remedy. [H]
 BOERICKE_REP,Rosa d.,Rosa-d.,Rosa Damascena,User-authorized Claude decision,Approved (user-authorized Claude workbook decision): User-authorized Claude workbook decision: Confirm as new remedy. [H]
@@ -1546,6 +1528,9 @@ BOERICKE_REP,Xanth. sp.,Xanth-s.,Xanthium Spinosum,User-authorized Claude decisi
 BOERICKE_REP,Xanthor.,Xanthorr.,Xanthorrhoea Arborea,User-authorized Claude decision,Approved (user-authorized Claude workbook decision): User-authorized Claude workbook decision: Confirm as new remedy. [H]
 BOERICKE_REP,Xerophyl.,Xerophyl.,Xerophyllum Asphodeloides,User-authorized Claude decision,Approved (user-authorized Claude workbook decision): User-authorized Claude workbook decision: Confirm as new remedy. [H]
 BOERICKE_REP,Yohimb.,Yohim.,Yohimbinum,User-authorized Claude decision,Approved (user-authorized Claude workbook decision): User-authorized Claude workbook decision: Confirm as new remedy. [H]
-BOERICKE_REP,Œland.,Phel.,Œnanthe Phellandrium (Phellandrium Aquaticum),User-authorized Claude decision,"Approved (user-authorized Claude workbook decision): User-authorized Claude workbook decision: Map to existing remedy. [M] Œland. is Œlandrium aquaticum, same plant as Phellandrium."
+BOERICKE_REP,Œland.,Olnd.,,User-authorized Claude decision,"AI review (Claude) - demo only, not a doctor, 2026-12-26. Likely, not certain."
 BOERICKE_REP,Œnoth.,Œnoth.,Œnothera Biennis,User-authorized Claude decision,Approved (user-authorized Claude workbook decision): User-authorized Claude workbook decision: Confirm as new remedy. [H]
 BOERICKE_REP,Œnothera,Œnoth.,Œnothera Biennis,User-authorized Claude decision,Approved (user-authorized Claude workbook decision): User-authorized Claude workbook decision: Map to existing remedy. [H] Spelling variant.
+BOERICKE_REP,Cinch.,Chin.,,User-authorized Claude decision,"AI review (Claude) - demo only, not a doctor, 2026-12-26. Clear reading of the name."
+BOERICKE_REP,Zinc. m..,Zinc.,,User-authorized Claude decision,"AI review (Claude) - demo only, not a doctor, 2026-12-26. Likely, not certain."
+BOERICKE_REP,Ferr. m.,Ferr.,,User-authorized Claude decision,"AI review (Claude) - demo only, not a doctor, 2026-12-26. Likely, not certain."
